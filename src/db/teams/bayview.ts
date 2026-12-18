@@ -43,7 +43,7 @@ const players: Player[] = BAYVIEW_PLAYERS.map((player, index) => {
 
   return {
     ...player,
-    id: slot.id + (Math.random()*2),    
+    id: slot.id + (Math.random()*2) + Math.random()*2,    
     position: slot.position,
     //attributes: debuff(player.attributes)
   };
@@ -62,13 +62,13 @@ export const BAYVIEW: Team = {
     color: "white",
     formation,   
     tactics: {
-        style: "GEGENPRESS",
-        mentality: "ATTACKING",
-        formationFluidity: "FLUID",
-        setPieceTakerId,
-        cornerAttackersInBox: 6,
-        pressing:"ALL_OVER_PITCH",
-        defensiveLine: "HIGH",
+      style: "POSSESSION",
+      mentality: "BALANCED",
+      formationFluidity: "FLUID",
+      setPieceTakerId,
+      cornerAttackersInBox: 6,
+      pressing: "MID_BLOCK",
+      defensiveLine: "STANDARD",
     },
     players: players,
 };

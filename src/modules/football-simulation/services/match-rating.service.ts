@@ -10,6 +10,8 @@ import { PositionInfluenceService } from "./position-influence.service.js";
 
 type RatingRole = PlayerRole | "GOALKEEPER";
 
+type TeamStatistics = MatchState["statistics"]["home"];
+
 interface RoleWeights {
   chanceCreation: number;
   duels: number;
@@ -43,7 +45,8 @@ export interface PlayerMatchRating {
 
 
 interface MatchContext {
-  interceptionAverage: Map<PlayerRole, number>;
+  interceptionAverage: Map<PlayerRole, { average: number; players: number }>;
+  outfieldInterceptionAverage: number;
   passRate: Record<PassKind, number>;
   blockValue: number;
 }
@@ -59,28 +62,64 @@ const ROLE_WEIGHTS: Record<PlayerRole, RoleWeights> = {
 };
 
 const TEAM_WEIGHTS: Record<RatingRole, TeamWeights> = {
-  GOALKEEPER: { scored: 0.12, conceded: 0.12, cleanSheet: 0.25 },
-  CENTRE_BACK: { scored: 0.12, conceded: 0.14, cleanSheet: 0.20 },
-  FULL_BACK: { scored: 0.14, conceded: 0.12, cleanSheet: 0.15 },
-  DEFENSIVE_MID: { scored: 0.15, conceded: 0.10, cleanSheet: 0.12 },
-  CENTRAL_MID: { scored: 0.17, conceded: 0.08, cleanSheet: 0.08 },
-  ATTACKING_MID: { scored: 0.20, conceded: 0.05, cleanSheet: 0.03 },
-  WINGER: { scored: 0.20, conceded: 0.04, cleanSheet: 0.02 },
-  STRIKER: { scored: 0.22, conceded: 0.03, cleanSheet: 0 },
+  GOALKEEPER: { scored: 0.08, conceded: 0.22, cleanSheet: 0.7 },
+  CENTRE_BACK: { scored: 0.12, conceded: 0.25, cleanSheet: 0.6 },
+  FULL_BACK: { scored: 0.15, conceded: 0.22, cleanSheet: 0.5 },
+  DEFENSIVE_MID: { scored: 0.15, conceded: 0.2, cleanSheet: 0.4 },
+  CENTRAL_MID: { scored: 0.18, conceded: 0.14, cleanSheet: 0.15 },
+  ATTACKING_MID: { scored: 0.2, conceded: 0.09, cleanSheet: 0.05 },
+  WINGER: { scored: 0.2, conceded: 0.07, cleanSheet: 0.05 },
+  STRIKER: { scored: 0.2, conceded: 0.06, cleanSheet: 0 },
 };
 
 export class MatchRatingService {
   private static readonly BASE_RATING = 6;
-  private static readonly CURVE_STEEPNESS = 0.35;
-
+  private static readonly RATING_SLOPE = 0.7;
+  private static readonly MAX_RATING = 10;
+  private static readonly MIN_RATING = 4;
   private static readonly MAX_GOALS_COUNTED = 6;
-  private static readonly RESULT_VALUE = 0.25;
 
+  private static readonly RESULT_VALUE = 0.25;
+  private static readonly FULL_RESULT_MARGIN = 2;
+
+  // --- Luck versus performance -------------------------------------------
+
+  // How many goals one shot on target is worth as a chance. Compare it with
+  // "goals per shot on target" in your headless run and adjust.
+  private static readonly SHOT_ON_TARGET_VALUE = 0.25;
+
+  // Share of a team's goal tally that comes from the chances behind it
+  // instead of the goals actually scored. An unlucky team is punished less
+  // than the scoreline says, and a lucky one rewarded less. 0 = scoreline only.
+  private static readonly TEAM_CHANCE_SHARE = 0.35;
+
+  // Share of the goals a shooter's chances deserved that he is credited with
+  // when they did not go in. Goals themselves always count in full.
+  private static readonly UNLUCKY_CHANCE_SHARE = 0.3;
+
+  // 1 = a bad performance counts in full, lower = more forgiving. Only
+  // negative impact is scaled, so good performances are untouched. It is
+  // off (1) now that the rating curve makes drops and gains equally hard;
+  // leaving it below 1 would soften only the bad side again.
+  private static readonly FORGIVENESS = 0.7;
+
+  // A role with fewer players than this is compared against the outfield
+  // average as well, so a lone attacking midfielder is not simply compared
+  // with himself.
+  private static readonly MIN_ROLE_PEERS = 3;
+
+  // --- Passing -----------------------------------------------------------
+
+  // Each completed pass above (or below) what the match average would give
+  // an attempt of that type is worth this much. The total is capped, and
+  // pass volume on its own earns nothing.
   private static readonly PASS_SURPLUS_VALUE = 0.02;
   private static readonly PASS_IMPACT_LIMIT = 0.6;
   private static readonly FALLBACK_PASS_RATE = 0.7;
 
+  // --- Defending ---------------------------------------------------------
 
+  // Each interception above (or below) the average for the player's role.
   private static readonly INTERCEPTION_VALUE = 0.08;
   private static readonly INTERCEPTION_MIN = -0.6;
   private static readonly INTERCEPTION_MAX = 0.8;
@@ -120,6 +159,7 @@ export class MatchRatingService {
     for (const player of [...match.homeTeam.players, ...match.awayTeam.players]) {
       const stats = match.statistics.players[player.id];
 
+      // One player without statistics must not stop everyone else being rated.
       if (!stats) continue;
 
       ratings.push(this.calculatePlayerRating(match, player, stats, context));
@@ -160,9 +200,20 @@ export class MatchRatingService {
       }
     }
 
-    const interceptionAverage = new Map<PlayerRole, number>();
+    const interceptionAverage = new Map<
+      PlayerRole,
+      { average: number; players: number }
+    >();
+    let allInterceptions = 0;
+    let allPlayers = 0;
+
     for (const [role, entry] of interceptionTotals) {
-      interceptionAverage.set(role, entry.interceptions / entry.players);
+      interceptionAverage.set(role, {
+        average: entry.interceptions / entry.players,
+        players: entry.players,
+      });
+      allInterceptions += entry.interceptions;
+      allPlayers += entry.players;
     }
 
     const passRate = Object.fromEntries(
@@ -180,6 +231,8 @@ export class MatchRatingService {
 
     return {
       interceptionAverage,
+      outfieldInterceptionAverage:
+        allPlayers === 0 ? 0 : allInterceptions / allPlayers,
       passRate,
       blockValue: this.clamp(
         this.GOAL_VALUE * conversion,
@@ -209,10 +262,23 @@ export class MatchRatingService {
 
     const attemptsOffTarget = Math.max(0, stats.shots - stats.shotsOnTarget);
 
+    // Goals count in full. Shots on target are also credited as chances: the
+    // goals they would normally produce, less the goals actually scored, so a
+    // striker who hit the target six times and was denied is not rated like
+    // one who never threatened.
+    const chanceGoals =
+      stats.shotsOnTarget * MatchRatingService.SHOT_ON_TARGET_VALUE;
+
+    const unluckyCredit =
+      Math.max(0, chanceGoals - stats.goals) *
+      MatchRatingService.GOAL_VALUE *
+      MatchRatingService.UNLUCKY_CHANCE_SHARE;
+
     const scoring =
-      stats.goals * 1.4 +
-      stats.shotsOnTarget * 0.1 -
-      attemptsOffTarget * 0.05;
+      stats.goals * MatchRatingService.GOAL_VALUE +
+      stats.shotsOnTarget * 0.05 +
+      unluckyCredit -
+      attemptsOffTarget * 0.03;
 
     const chanceCreation =
       stats.assists * 0.5 +
@@ -235,11 +301,7 @@ export class MatchRatingService {
       ? this.getGoalkeepingImpact(own, stats)
       : 0;
 
-    const teamResult = this.getTeamResult(
-      role,
-      own.goals,
-      opposition.goals,
-    );
+    const teamResult = this.getTeamResult(role, own, opposition);
 
     const roleWeights = outfieldRole ? ROLE_WEIGHTS[outfieldRole] : undefined;
 
@@ -256,13 +318,17 @@ export class MatchRatingService {
         goalkeeping +
         teamResult;
 
+    // Bad performances are softened a little; good ones are left alone.
+    const finalImpact =
+      impact < 0 ? impact * MatchRatingService.FORGIVENESS : impact;
+
     return {
       playerId: player.id,
       playerName: player.name,
       position: player.position,
       role,
-      rating: this.toRating(impact),
-      impact: this.round(impact, 2),
+      rating: this.toRating(finalImpact),
+      impact: this.round(finalImpact, 2),
       components: {
         scoring: this.round(scoring, 2),
         chanceCreation: this.round(chanceCreation, 2),
@@ -279,28 +345,44 @@ export class MatchRatingService {
   // role is affected, by different amounts.
   private static getTeamResult(
     role: RatingRole,
-    scored: number,
-    conceded: number,
+    own: TeamStatistics,
+    opposition: TeamStatistics,
   ): number {
     const weights = TEAM_WEIGHTS[role];
     const cap = MatchRatingService.MAX_GOALS_COUNTED;
+    const share = MatchRatingService.TEAM_CHANCE_SHARE;
+    const shotValue = MatchRatingService.SHOT_ON_TARGET_VALUE;
 
+    // Each side's goals are blended with the goals its chances deserved, so
+    // the scoreline counts for most but not all of the team result.
+    const scored =
+      own.goals + share * (own.shotsOnTarget * shotValue - own.goals);
+    const conceded =
+      opposition.goals +
+      share * (opposition.shotsOnTarget * shotValue - opposition.goals);
+
+    // The win/loss bonus grows with the margin, up to FULL_RESULT_MARGIN.
     const resultValue =
-      scored > conceded
-        ? MatchRatingService.RESULT_VALUE
-        : scored < conceded
-          ? -MatchRatingService.RESULT_VALUE
-          : 0;
+      MatchRatingService.RESULT_VALUE *
+      this.clamp(
+        (scored - conceded) / MatchRatingService.FULL_RESULT_MARGIN,
+        -1,
+        1,
+      );
 
     return (
       Math.min(scored, cap) * weights.scored -
       Math.min(conceded, cap) * weights.conceded +
-      (conceded === 0 ? weights.cleanSheet : 0) +
+      // A clean sheet is a fact, so it uses the goals actually conceded.
+      (opposition.goals === 0 ? weights.cleanSheet : 0) +
       resultValue
     );
   }
 
-  
+  // Completed passes above what the match average would give for the same
+  // number of attempts of each type. Hard passes (crosses) are expected to
+  // complete less often, and volume alone earns nothing. Keepers are judged
+  // on short passes only, because a punt is not a pass to a teammate.
   private static getPassingImpact(
     stats: PlayerMatchStatistics,
     context: MatchContext,
@@ -327,7 +409,21 @@ export class MatchRatingService {
     role: PlayerRole,
     context: MatchContext,
   ): number {
-    const average = context.interceptionAverage.get(role) ?? stats.interceptions;
+    // Interceptions are judged against the average for the role, because
+    // every defender and midfielder makes plenty and many come from a
+    // receiver's poor touch rather than the defender's skill.
+    const peers = context.interceptionAverage.get(role);
+    const minPeers = MatchRatingService.MIN_ROLE_PEERS;
+
+    // A role with only one or two players has little to be compared with, so
+    // the outfield average stands in for the missing peers.
+    const average = !peers
+      ? stats.interceptions
+      : peers.players >= minPeers
+        ? peers.average
+        : (peers.average * peers.players +
+            context.outfieldInterceptionAverage * (minPeers - peers.players)) /
+          minPeers;
 
     const interceptions = this.clamp(
       (stats.interceptions - average) * MatchRatingService.INTERCEPTION_VALUE,
@@ -352,7 +448,8 @@ export class MatchRatingService {
     return duel.kept * 0.18 - duel.dispossessed * 0.2 - duel.loose * 0.1;
   }
 
-  
+  // Saves above what the keeper was expected to make. Goals conceded and
+  // clean sheets are handled in the team result, so they are not counted twice.
   private static getGoalkeepingImpact(
     team: MatchState["statistics"]["home"],
     stats: PlayerMatchStatistics,
@@ -366,13 +463,20 @@ export class MatchRatingService {
     );
   }
 
+  // The slope at impact 0 is RATING_SLOPE on both sides. From there the
+  // curve bends towards MAX_RATING above the base and MIN_RATING below it,
+  // so a 9 is as hard to earn as a 3 is to fall to.
   private static toRating(impact: number): number {
-    const odds =
-      Math.exp(MatchRatingService.CURVE_STEEPNESS * impact) *
-      (MatchRatingService.BASE_RATING / (10 - MatchRatingService.BASE_RATING));
-    const rating = (10 * odds) / (1 + odds);
+    const base = MatchRatingService.BASE_RATING;
+    const range =
+      impact >= 0
+        ? MatchRatingService.MAX_RATING - base
+        : base - MatchRatingService.MIN_RATING;
 
-    return this.round(Math.max(0, Math.min(10, rating)), 1);
+    const shaped =
+      range * Math.tanh((impact * MatchRatingService.RATING_SLOPE) / range);
+
+    return this.round(this.clamp(base + shaped, 0, 10), 1);
   }
 
   private static clamp(value: number, min: number, max: number): number {

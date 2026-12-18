@@ -20,6 +20,7 @@ export type PlayerPersonality =
   | "CAUTIOUS"
   | "NORMAL";
 
+
 export interface PlayerAttributes {
   // Physical
   pace: number;
@@ -27,8 +28,11 @@ export interface PlayerAttributes {
   stamina: number;
   strength: number;
   agility: number;
-  jumping: number;
-
+  jumping: number; //not being used currently only for keepers
+  condition: number; // new
+  matchFitness: number; // new
+  injuryProneness: number; // new
+  
   // Technical
   passing: number;
   shooting: number;
@@ -36,6 +40,10 @@ export interface PlayerAttributes {
   dribbling: number;
   ballControl: number;
   tackling: number;
+  heading: number;//new
+  workRate: number;// new
+  setPiece: number; //new
+  longBalls: number;
 
   // Mental
   vision: number;
@@ -46,6 +54,7 @@ export interface PlayerAttributes {
   aggression: number;
   teamwork: number;
   concentration: number;
+  //leadership: number; //leave out for now 
 
   // Goalkeeping attributes
   reflexes: number;
@@ -54,6 +63,8 @@ export interface PlayerAttributes {
   aerialAbility: number;
   commandOfArea: number;
   communication: number;
+
+  
 }
 
 export interface Player {

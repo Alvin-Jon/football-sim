@@ -88,13 +88,10 @@ startSecondHalf(match: MatchState): MatchState {
 
   return {
     ...match,
-
     status: "IN_PROGRESS",
-
-    clock: MatchClockService.startSecondHalf(match.clock),
-
     homeDirection: "RIGHT_TO_LEFT",
     awayDirection: "LEFT_TO_RIGHT",
+    clock: MatchClockService.startSecondHalf(match.clock),
     homeTeamState: { ...match.homeTeamState, playerStates: recover(match.homeTeamState.playerStates) },
     awayTeamState: { ...match.awayTeamState, playerStates: recover(match.awayTeamState.playerStates) },
   };

@@ -164,10 +164,19 @@ this.awayPanel.key(["down", "j"], () => {
   private colorRating(rating: number): string {
   const text = this.pad(rating.toFixed(1), 4);
 
-  if (rating < 6) return `{red-fg}${text}{/red-fg}`;
-  if (rating < 7) return `{#ff8800-fg}${text}{/#ff8800-fg}`; // orange
-  if (rating < 8) return `{yellow-fg}${text}{/yellow-fg}`;
-  return `{green-fg}${text}{/green-fg}`;
+  if (rating < 3) return `{#ff0000-fg}${text}{/#ff0000-fg}`; // Dark red
+  if (rating < 4) return `{#ff3333-fg}${text}{/#ff3333-fg}`; // Red
+  if (rating < 5) return `{#ff5555-fg}${text}{/#ff5555-fg}`; // Light red
+  if (rating < 5.5) return `{#ff8844-fg}${text}{/#ff8844-fg}`; // Red-orange
+  if (rating < 6) return `{#ff9933-fg}${text}{/#ff9933-fg}`; // Orange
+  if (rating < 6.5) return `{#ffcc33-fg}${text}{/#ffcc33-fg}`; // Golden
+  if (rating < 7) return `{#e6e64c-fg}${text}{/#e6e64c-fg}`; // Yellow
+  if (rating < 7.5) return `{#b5e550-fg}${text}{/#b5e550-fg}`; // Yellow-green
+  if (rating < 8) return `{#80d65b-fg}${text}{/#80d65b-fg}`; // Light green
+  if (rating < 8.5) return `{#4dcc70-fg}${text}{/#4dcc70-fg}`; // Green
+  if (rating < 9) return `{#33cc99-fg}${text}{/#33cc99-fg}`; // Emerald
+  if (rating < 9.5) return `{#33ccbb-fg}${text}{/#33ccbb-fg}`; // Teal
+  return `{#33ccff-fg}${text}{/#33ccff-fg}`; // Cyan
 }
 
   private pad(value: string, width: number): string {

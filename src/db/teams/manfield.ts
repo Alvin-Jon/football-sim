@@ -6,6 +6,8 @@ import {
   FORMATION_433,
   FORMATION_4231_CM,
   FORMATION_4231_DM,
+  FORMATION_442_DIAMOND,
+  FORMATION_4123
 } from "../../modules/football-simulation/formations/index.js";
 
 import { PLAYERS } from "../players/players.js";
@@ -73,7 +75,7 @@ export const MANFIELD: Team = {
     setPieceTakerId,
     cornerAttackersInBox: 6,
     pressing: "OWN_HALF",
-    defensiveLine: "VERY_DEEP"
+    defensiveLine: "HIGH"
   },
 
   players,

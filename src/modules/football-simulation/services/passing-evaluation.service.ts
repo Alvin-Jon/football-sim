@@ -105,6 +105,13 @@ export class PassingEvaluationService {
     STRIKER: 0,
   };
 
+  // Very short passes between players standing next to each other are the
+  // cheapest way to inflate pass counts. Below this distance (metres), and
+  // when the passer is not under pressure, a short pass is penalised per
+  // metre it falls short.
+  private static readonly SHORT_HOP_DISTANCE = 8;
+  private static readonly SHORT_HOP_PENALTY_PER_METRE = 1.5;
+
   private readonly positionService = new DecisionPositionService();
 
   evaluate(context: DecisionContext, candidate: DecisionCandidate): number {
@@ -252,10 +259,19 @@ export class PassingEvaluationService {
     );
     const urgency = passerPressure * E.RELEASE_URGENCY;
 
+    const shortHop =
+      passType === "SHORT" &&
+      distance < PassingEvaluationService.SHORT_HOP_DISTANCE &&
+      passerPressure < 0.5
+        ? -(PassingEvaluationService.SHORT_HOP_DISTANCE - distance) *
+          PassingEvaluationService.SHORT_HOP_PENALTY_PER_METRE
+        : 0;
+
     let score =
       pPerceived * reward -
       (1 - pPerceived) * turnoverCost +
       fit +
+      shortHop +
       space +
       urgency +
       PassingEvaluationService.TYPE_PREFERENCE[passType] +
