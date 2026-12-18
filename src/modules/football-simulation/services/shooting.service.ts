@@ -6,6 +6,7 @@ import type { Vector2D } from "../types/pitch.types.js";
 import type {
   ShotOptions,
   ShotResult,
+  ShotTechnique,
 } from "../types/shooting.types.js";
 
 import { PitchService } from "./pitch.service.js";
@@ -52,6 +53,8 @@ export class ShootingService {
       player,
       distance,
       pressure,
+      options.technique ?? "FOOT",
+      options.executionSkill,
     );
 
     const actualTargetPosition = this.applyShotError(
@@ -67,10 +70,13 @@ export class ShootingService {
     const power = this.calculatePower(
       player,
       options.type,
+      options.technique ?? "FOOT",
+      options.executionSkill,
     );
 
     const verticalSpeed = this.getVerticalSpeed(
       options.type,
+      options.technique ?? "FOOT",
     );
 
     const released = this.ballInteractionService.releaseBall(
@@ -90,6 +96,11 @@ export class ShootingService {
       );
     }
 
+    if ((options.technique ?? "FOOT") === "HEADER") {
+      ball.height = options.contactHeight ?? 1.5;
+      ball.verticalVelocity = verticalSpeed;
+    }
+
     return {
       successful: true,
       type: options.type,
@@ -107,11 +118,16 @@ export class ShootingService {
     player: Player,
     distance: number,
     pressure: number,
+    technique: ShotTechnique,
+    executionSkillOverride?: number,
   ): number {
     const attributes = player.attributes;
+    const executionSkill =
+      executionSkillOverride ??
+      (technique === "HEADER" ? attributes.heading : attributes.shooting);
 
     const attributeBonus =
-      attributes.shooting *
+      executionSkill *
         SHOOTING_CONSTANTS.SHOOTING_ACCURACY_WEIGHT +
       attributes.composure *
         SHOOTING_CONSTANTS.COMPOSURE_ACCURACY_WEIGHT;
@@ -140,14 +156,19 @@ export class ShootingService {
   private calculatePower(
     player: Player,
     type: ShotOptions["type"],
+    technique: ShotTechnique,
+    executionSkillOverride?: number,
   ): number {
     const attributes = player.attributes;
 
     const normalizedStrength =
       (attributes.strength - 1) / 19;
 
-    const normalizedShooting =
-      (attributes.shooting - 1) / 19;
+    const executionSkill =
+      executionSkillOverride ??
+      (technique === "HEADER" ? attributes.heading : attributes.shooting);
+    const normalizedExecutionSkill =
+      (executionSkill - 1) / 19;
 
     const basePower =
       SHOOTING_CONSTANTS.MIN_SHOT_POWER +
@@ -157,12 +178,11 @@ export class ShootingService {
           SHOOTING_CONSTANTS.MIN_SHOT_POWER
         );
 
-    // Shooting ability contributes to execution power.
-    const shootingBonus = normalizedShooting * 2;
+    const executionBonus = normalizedExecutionSkill * 2;
 
     const multiplier = this.getPowerMultiplier(type);
 
-    return (basePower + shootingBonus) * multiplier;
+    return (basePower + executionBonus) * multiplier;
   }
 
   private getPowerMultiplier(
@@ -182,7 +202,10 @@ export class ShootingService {
 
   private getVerticalSpeed(
     type: ShotOptions["type"],
+    technique: ShotTechnique,
   ): number {
+    if (technique === "HEADER") return -1.5;
+
     switch (type) {
       case "PLACED":
         return SHOOTING_CONSTANTS.PLACED_VERTICAL_SPEED;

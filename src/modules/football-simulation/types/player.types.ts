@@ -28,7 +28,7 @@ export interface PlayerAttributes {
   stamina: number;
   strength: number;
   agility: number;
-  jumping: number; //not being used currently only for keepers
+  jumping: number; // Aerial reach and contest strength
   condition: number; // new
   matchFitness: number; // new
   injuryProneness: number; // new
@@ -40,10 +40,10 @@ export interface PlayerAttributes {
   dribbling: number;
   ballControl: number;
   tackling: number;
-  heading: number;//new
-  workRate: number;// new
+  heading: number; // Aerial contests and header execution
+  workRate: number; // Defensive timing and recovery
   setPiece: number; //new
-  longBalls: number;
+  //longBalls: number; // new
 
   // Mental
   vision: number;

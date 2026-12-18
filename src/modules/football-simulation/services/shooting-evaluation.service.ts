@@ -8,15 +8,6 @@ import { PitchService } from "./pitch.service.js";
 type Point = { x: number; y: number };
 
 export class ShootingEvaluationService {
-  // History: 14 with narrow bands meant nothing was shot from beyond about
-  // 11 m (players carried the ball into the six-yard box). 10 with wide bands
-  // fixed that but overshot: about 35 shots per team per match, half of them
-  // from 12-18 m. 13 with the bands below should land in between: clear
-  // chances out to about 14 m, and only players with SHOOTS_FROM_DISTANCE
-  // shoot from 14-18 m. That still left about 27 shots per team per match
-  // (real football about 12), 45% of them from 12-18 m, so it is now 16:
-  // players without the trait shoot from inside about 11 m, those with it
-  // from up to about 14 m, and from 14-18 m only when everything is clear.
   private static readonly MIN_SHOT_QUALITY = 13;
   private static readonly REJECTED_SHOT_SCORE = -60;
   private static readonly LONG_SHOOTER_BONUS = 10;

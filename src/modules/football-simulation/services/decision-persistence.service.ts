@@ -4,6 +4,7 @@ import type {
 } from "../types/decision.types.js";
 import { debugLog } from "../utils/debug-log.js";
 import type { DecisionMemory } from "../types/decision-memory.types.js";
+import { WorkRateService } from "./work-rate.service.js";
 
 export class DecisionPersistenceService {
   private readonly decisions = new Map<string, DecisionMemory>();
@@ -51,7 +52,7 @@ export class DecisionPersistenceService {
     const decision = calculateDecision();
     //if(context.ball.possessionPlayerId === playerId) debugLog(`inpossession ${playerId} action=${decision.action} rank=${context.formation?.ballRank}`);
 
-    this.storeDecision(playerId, decision);
+    this.storeDecision(context, decision);
 
     return decision;
   }
@@ -146,11 +147,20 @@ export class DecisionPersistenceService {
   }
 
   private storeDecision(
-    playerId: string,
+    context: DecisionContext,
     decision: DecisionResult,
   ): void {
-    const duration =
+    const playerId = context.player.player.id;
+    const baseDuration =
       this.decisionDurations[decision.action] ?? 5;
+    const duration = ["PRESS", "MARK", "TRACK_BACK"].includes(
+      decision.action,
+    )
+      ? WorkRateService.scaleTicks(
+          baseDuration,
+          context.player.player.attributes.workRate,
+        )
+      : baseDuration;
 
     this.decisions.set(playerId, {
       decision,

@@ -40,13 +40,17 @@ export class PassingService {
   // ---------------------------------------------------------------------
 
   /** Effective passing rating differs by pass type. */
-  static getAccuracy(attributes: PlayerAttributes, type: PassType): number {
-    const rating =
-      type === "SHORT"
+  static getAccuracy(
+    attributes: PlayerAttributes,
+    type: PassType,
+    executionSkill?: number,
+  ): number {
+    const rating = executionSkill ??
+      (type === "SHORT"
         ? attributes.passing
         : type === "THROUGH"
           ? attributes.passing * 0.6 + attributes.vision * 0.4
-          : attributes.passing * 0.75 + attributes.vision * 0.25;
+          : attributes.passing * 0.75 + attributes.vision * 0.25);
 
     return Math.min(
       0.98,
@@ -146,7 +150,11 @@ export class PassingService {
       return this.failedResult(options, "Pass target is too close.");
     }
 
-    const accuracy = PassingService.getAccuracy(passer.attributes, options.type);
+    const accuracy = PassingService.getAccuracy(
+      passer.attributes,
+      options.type,
+      options.executionSkill,
+    );
 
     const actualTargetPosition = this.applyPassingError(
       targetPosition,

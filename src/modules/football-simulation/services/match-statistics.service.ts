@@ -1,4 +1,5 @@
 import type { MatchState } from "../types/match.types.js";
+import type { PenaltyOutcome } from "../types/match.types.js";
 import {
   getPredictionBucket,
   getShotDistanceBand,
@@ -321,6 +322,120 @@ export class MatchStatisticsService {
 
     if (player) {
       player.saves++;
+    }
+  }
+
+  static recordFoul(
+    match: MatchState,
+    offendingTeamId: string,
+    foulerId: string,
+    fouledTeamId: string,
+    fouledPlayerId: string,
+  ): void {
+    const offendingTeam = this.getTeamStatistics(match, offendingTeamId);
+    const fouledTeam = this.getTeamStatistics(match, fouledTeamId);
+    const fouler = match.statistics.players[foulerId];
+    const fouled = match.statistics.players[fouledPlayerId];
+    if (!fouler || !fouled) {
+      throw new Error("Cannot record a foul for a player without match statistics");
+    }
+
+    offendingTeam.foulsCommitted++;
+    fouledTeam.foulsSuffered++;
+    fouler.foulsCommitted++;
+    fouled.foulsSuffered++;
+  }
+
+  static recordCard(
+    match: MatchState,
+    teamId: string,
+    playerId: string,
+    card: "YELLOW" | "RED",
+  ): void {
+    const team = this.getTeamStatistics(match, teamId);
+    const player = match.statistics.players[playerId];
+    if (!player) {
+      throw new Error("Cannot record a card for a player without match statistics");
+    }
+
+    if (card === "YELLOW") {
+      team.yellowCards++;
+      player.yellowCards++;
+    } else {
+      team.redCards++;
+      player.redCards++;
+    }
+  }
+
+  static recordPenaltyAward(
+    match: MatchState,
+    awardedTeamId: string,
+    awardedPlayerId: string,
+    offendingTeamId: string,
+    foulerId: string,
+  ): void {
+    const awardedTeam = this.getTeamStatistics(match, awardedTeamId);
+    const offendingTeam = this.getTeamStatistics(match, offendingTeamId);
+    const awardedPlayer = match.statistics.players[awardedPlayerId];
+    const fouler = match.statistics.players[foulerId];
+    if (!awardedPlayer || !fouler) {
+      throw new Error("Cannot record a penalty for a player without match statistics");
+    }
+
+    awardedTeam.penaltiesAwarded++;
+    offendingTeam.penaltiesConceded++;
+    awardedPlayer.penaltiesAwarded++;
+    fouler.penaltiesConceded++;
+  }
+
+  static recordPenaltyAttempt(
+    match: MatchState,
+    teamId: string,
+    takerId: string,
+  ): void {
+    const team = this.getTeamStatistics(match, teamId);
+    const taker = match.statistics.players[takerId];
+    if (!taker) {
+      throw new Error("Cannot record a penalty attempt for a player without match statistics");
+    }
+
+    team.penaltyAttempts++;
+    taker.penaltyAttempts++;
+  }
+
+  static recordPenaltyOutcome(
+    match: MatchState,
+    teamId: string,
+    takerId: string,
+    outcome: Exclude<PenaltyOutcome, "AWARDED">,
+  ): void {
+    const team = this.getTeamStatistics(match, teamId);
+    const taker = match.statistics.players[takerId];
+    if (!taker) {
+      throw new Error("Cannot record a penalty outcome for a player without match statistics");
+    }
+
+    switch (outcome) {
+      case "SCORED":
+        team.penaltiesScored++;
+        taker.penaltiesScored++;
+        break;
+      case "SAVED":
+        team.penaltiesSaved++;
+        taker.penaltiesSaved++;
+        break;
+      case "MISSED":
+        team.penaltiesMissed++;
+        taker.penaltiesMissed++;
+        break;
+      case "BLOCKED":
+        team.penaltiesBlocked++;
+        taker.penaltiesBlocked++;
+        break;
+      case "FAILED":
+        team.penaltiesFailed++;
+        taker.penaltiesFailed++;
+        break;
     }
   }
 

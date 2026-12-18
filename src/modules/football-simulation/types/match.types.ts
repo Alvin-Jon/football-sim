@@ -23,7 +23,12 @@ export interface BallState {
 }
 
 export interface SetPieceRestart {
-  type: "CORNER" | "THROW_IN" | "KICK_OFF";
+  type:
+    | "CORNER"
+    | "THROW_IN"
+    | "KICK_OFF"
+    | "FREE_KICK"
+    | "PENALTY";
   teamId: string;
   position: Vector2D;
   takerId?: string;
@@ -35,6 +40,19 @@ export interface MatchClock {
   second: number;
   elapsedSeconds: number;
   half: 1 | 2;
+  halfElapsedSeconds: number;
+  addedTimeSeconds: number;
+  halfEndSeconds: number;
+}
+
+export type RefereePersonality =
+  | "STRICT"
+  | "BALANCED"
+  | "LENIENT";
+
+export interface RefereeInstance {
+  id: string;
+  personality: RefereePersonality;
 }
 
 export interface GoalMatchEvent {
@@ -46,6 +64,57 @@ export interface GoalMatchEvent {
   scorerId: string | null;
   assistPlayerId: string | null;
 }
+
+export interface FoulMatchEvent {
+  type: "FOUL";
+  tick: number;
+  minute: number;
+  second: number;
+  offendingTeamId: string;
+  fouledTeamId: string;
+  foulerId: string;
+  fouledPlayerId: string;
+  position: Vector2D;
+  restartType: "FREE_KICK" | "PENALTY";
+  card: "YELLOW" | "RED" | null;
+}
+
+export interface CardMatchEvent {
+  type: "CARD";
+  tick: number;
+  minute: number;
+  second: number;
+  teamId: string;
+  playerId: string;
+  card: "YELLOW" | "RED";
+}
+
+export type PenaltyOutcome =
+  | "AWARDED"
+  | "SCORED"
+  | "SAVED"
+  | "MISSED"
+  | "BLOCKED"
+  | "FAILED";
+
+export interface PenaltyMatchEvent {
+  type: "PENALTY";
+  tick: number;
+  minute: number;
+  second: number;
+  teamId: string;
+  offendingTeamId: string;
+  foulerId: string;
+  fouledPlayerId: string;
+  takerId: string | null;
+  outcome: PenaltyOutcome;
+}
+
+export type MatchEvent =
+  | GoalMatchEvent
+  | FoulMatchEvent
+  | CardMatchEvent
+  | PenaltyMatchEvent;
 
 export interface MatchState {
   id: string;
@@ -62,6 +131,7 @@ export interface MatchState {
   status: MatchStatus;
 
   clock: MatchClock;
+  referee: RefereeInstance;
 
   tick: number;
 
@@ -69,7 +139,7 @@ export interface MatchState {
 
   restart: SetPieceRestart | null;
 
-  events: GoalMatchEvent[];
+  events: MatchEvent[];
 
   statistics: MatchStatistics;
 }

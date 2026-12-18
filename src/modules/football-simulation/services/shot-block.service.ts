@@ -9,6 +9,7 @@ import type { Vector2D } from "../types/pitch.types.js";
 import { INTERCEPTION_CONSTANTS } from "../constants/interception.constants.js";
 import { BallTrajectoryService } from "./ball-trajectory.service.js";
 import { PitchService } from "./pitch.service.js";
+import { PlayerTraitService } from "./player-traits.service.js";
 
 export interface ShotReference {
   shooterId: string;
@@ -42,6 +43,13 @@ export class ShotBlockService {
     private readonly trajectory: BallTrajectoryService,
     private readonly random: () => number = Math.random,
   ) {}
+
+  static getBlockRadius(player: Player): number {
+    return (
+      ShotBlockService.BLOCK_RADIUS +
+      PlayerTraitService.getBlockRadiusBonus(player.traits)
+    );
+  }
 
   assess(
     ball: BallState,
@@ -142,7 +150,7 @@ export class ShotBlockService {
       }))
       .filter(
         ({ defender, gap }) =>
-          gap <= ShotBlockService.BLOCK_RADIUS &&
+          gap <= ShotBlockService.getBlockRadius(defender.player) &&
           !record.players.has(defender.player.id),
       )
       .sort((a, b) => a.gap - b.gap);
@@ -213,6 +221,7 @@ export class ShotBlockService {
     shooterId: string,
   ): BlockOpportunity | null {
     const { player, state } = defender;
+    const blockRadius = ShotBlockService.getBlockRadius(player);
 
     const topSpeed =
       INTERCEPTION_CONSTANTS.MIN_PLAYER_SPEED +
@@ -232,7 +241,7 @@ export class ShotBlockService {
 
       const timeNeeded =
         ShotBlockService.REACTION_TIME +
-        Math.max(0, gap - ShotBlockService.BLOCK_RADIUS) / speed;
+        Math.max(0, gap - blockRadius) / speed;
 
       if (timeNeeded <= sample.time) {
         return {

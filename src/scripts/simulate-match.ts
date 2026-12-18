@@ -3,12 +3,12 @@ import { MatchInitializationService } from "../modules/football-simulation/servi
 import { MatchEngineService } from "../modules/football-simulation/services/match-engine.service.js";
 import { MatchTUI } from "../tui/match-tui.js";
 import { BAYVIEW, MANFIELD, VALENCIA, NORTHBRIDGE } from "../db/teams/index.js";
+import type { RefereeInstance } from "../modules/football-simulation/types/match.types.js";
 
 type Match = ReturnType<typeof MatchInitializationService.initialize>;
 
 
 const TICK_RATE = 20;
-const HALF_DURATION = 45 * 60;
 
 const FPS = 30;
 const FRAME_MS = 1000 / FPS;
@@ -16,6 +16,10 @@ const FRAME_MS = 1000 / FPS;
 const SIM_BUDGET_MS = FRAME_MS * 0.8;
 
 const engine = new MatchEngineService(TICK_RATE);
+const referee: RefereeInstance = {
+  id: "referee-match-001",
+  personality: "STRICT",
+};
 
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -25,12 +29,14 @@ async function runHalf(
   half: 1 | 2,
   tui: MatchTUI,
 ): Promise<Match> {
-  const targetElapsedSeconds = half * HALF_DURATION;
+  if (match.clock.half !== half) {
+    throw new Error(`Expected half ${half}, got half ${match.clock.half}`);
+  }
 
   let carry = 0;
   let last = performance.now();
 
-  while (match.clock.elapsedSeconds < targetElapsedSeconds) {
+  while (match.clock.halfElapsedSeconds < match.clock.halfEndSeconds) {
     const frameStart = performance.now();
 
     // Paused: do not advance the engine, just keep the UI alive.
@@ -51,7 +57,7 @@ async function runHalf(
     let done = 0;
     while (
       done < wanted &&
-      match.clock.elapsedSeconds < targetElapsedSeconds
+      match.clock.halfElapsedSeconds < match.clock.halfEndSeconds
     ) {
       match = engine.tick(match);
       done++;
@@ -78,8 +84,8 @@ async function simulateMatch() {
   const tui = new MatchTUI();
 
   try {
-    const homeTeam = BAYVIEW;
-    const awayTeam = NORTHBRIDGE;
+    const homeTeam = NORTHBRIDGE;
+    const awayTeam = VALENCIA;
 
     let match = MatchInitializationService.initialize(
       "test-match-001",
@@ -93,7 +99,7 @@ async function simulateMatch() {
     assert.equal(Object.keys(match.homeTeamState.playerStates).length, 11);
     assert.equal(Object.keys(match.awayTeamState.playerStates).length, 11);
 
-    match = engine.start(match);
+    match = engine.start(match, referee);
     assert.equal(match.status, "IN_PROGRESS");
 
     tui.update(match);
@@ -102,7 +108,10 @@ async function simulateMatch() {
     // FIRST HALF
     match = await runHalf(match, 1, tui);
 
-    assert.equal(match.clock.minute, 45);
+    assert.equal(
+      match.clock.minute,
+      45 + match.clock.addedTimeSeconds / 60,
+    );
     assert.equal(match.clock.half, 1);
 
     // HALF TIME
@@ -122,7 +131,10 @@ async function simulateMatch() {
 
     match = await runHalf(match, 2, tui);
 
-    assert.equal(match.clock.minute, 90);
+    assert.equal(
+      match.clock.minute,
+      90 + match.clock.addedTimeSeconds / 60,
+    );
     assert.equal(match.clock.half, 2);
 
     // FULL TIME

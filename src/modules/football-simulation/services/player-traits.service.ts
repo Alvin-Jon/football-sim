@@ -101,6 +101,8 @@ const TRAIT_INFLUENCES: Partial<
 };
 
 export class PlayerTraitService {
+  private static readonly STOPPER_BLOCK_RADIUS_BONUS = 0.6;
+
   static hasTrait(
     traits: PlayerTrait[],
     trait: PlayerTrait,
@@ -115,5 +117,11 @@ export class PlayerTraitService {
     return traits.reduce((total, trait) => {
       return total + (TRAIT_INFLUENCES[trait]?.[action] ?? 0);
     }, 0);
+  }
+
+  static getBlockRadiusBonus(traits: PlayerTrait[]): number {
+    return this.hasTrait(traits, "STOPPER")
+      ? this.STOPPER_BLOCK_RADIUS_BONUS
+      : 0;
   }
 }

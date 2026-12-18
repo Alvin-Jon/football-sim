@@ -191,6 +191,13 @@ export class MatchInitializationService {
         second: 0,
         elapsedSeconds: 0,
         half: 1,
+        halfElapsedSeconds: 0,
+        addedTimeSeconds: 0,
+        halfEndSeconds: 45 * 60,
+      },
+      referee: {
+        id: `referee-${id}`,
+        personality: "BALANCED",
       },
 
       tick: 0,

@@ -1,6 +1,48 @@
-import type { Player } from "../../modules/football-simulation/types/player.types.js";
+import type {
+  Player,
+  PlayerAttributes,
+} from "../../modules/football-simulation/types/player.types.js";
 
-const Brain_Allen: Player = {
+type PlayerSeed = Omit<Player, "attributes"> & {
+  attributes: Omit<
+    PlayerAttributes,
+    | "condition"
+    | "matchFitness"
+    | "injuryProneness"
+    | "heading"
+    | "workRate"
+    | "setPiece"
+  >;
+};
+
+function deriveAttributes(
+  attributes: PlayerSeed["attributes"],
+): PlayerAttributes {
+  const rating = (value: number) =>
+    Math.max(1, Math.min(20, Math.round(value)));
+
+  return {
+    ...attributes,
+    condition: 100,
+    matchFitness: 100,
+    injuryProneness: rating(21 - attributes.stamina),
+    heading: rating(
+      (attributes.jumping +
+        attributes.strength +
+        attributes.anticipation +
+        attributes.positioning) /
+        4,
+    ),
+    workRate: rating(
+      (attributes.stamina + attributes.aggression + attributes.teamwork) / 3,
+    ),
+    setPiece: rating(
+      (attributes.passing + attributes.vision + attributes.composure) / 3,
+    ),
+  };
+}
+
+const Brain_Allen: PlayerSeed = {
   id: "brain-allen",
   name: "Brain Allen",
   position: "DM",
@@ -39,7 +81,7 @@ const Brain_Allen: Player = {
   },
 };
 
-const Giddy_L: Player = {
+const Giddy_L: PlayerSeed = {
   id: "giddy-l",
   name: "Giddy.L",
   position: "GK",
@@ -78,7 +120,7 @@ const Giddy_L: Player = {
   },
 };
 
-const Harold_C: Player = {
+const Harold_C: PlayerSeed = {
   id: "harold-c",
   name: "Harold.C",
   position: "GK",
@@ -117,7 +159,7 @@ const Harold_C: Player = {
   },
 };
 
-const Ramos: Player = {
+const Ramos: PlayerSeed = {
   id: "ramos",
   name: "Ramos",
   position: "CB",
@@ -156,7 +198,7 @@ const Ramos: Player = {
   },
 };
 
-const Neto: Player = {
+const Neto: PlayerSeed = {
   id: "neto",
   name: "Neto",
   position: "CB",
@@ -195,7 +237,7 @@ const Neto: Player = {
   },
 };
 
-const Cuburasi: Player = {
+const Cuburasi: PlayerSeed = {
   id: "cuburasi",
   name: "Cuburasi",
   position: "CB",
@@ -234,7 +276,7 @@ const Cuburasi: Player = {
   },
 };
 
-const Gavi: Player = {
+const Gavi: PlayerSeed = {
   id: "gavi",
   name: "Gavi",
   position: "CB",
@@ -273,7 +315,7 @@ const Gavi: Player = {
   },
 };
 
-const Trent_A: Player = {
+const Trent_A: PlayerSeed = {
   id: "trent-a",
   name: "Trent.A",
   position: "RB",
@@ -288,7 +330,7 @@ const Trent_A: Player = {
     jumping: 12,
 
     passing: 16,
-    shooting: 9,
+    shooting: 13,
     crossing: 18,
     dribbling: 13,
     ballControl: 15,
@@ -312,7 +354,7 @@ const Trent_A: Player = {
   },
 };
 
-const Alvin_J: Player = {
+const Alvin_J: PlayerSeed = {
   id: "alvin-j",
   name: "Alvin.J",
   position: "LB",
@@ -351,7 +393,7 @@ const Alvin_J: Player = {
   },
 };
 
-const Xavi: Player = {
+const Xavi: PlayerSeed = {
   id: "xavi",
   name: "Xavi",
   position: "LB",
@@ -390,7 +432,7 @@ const Xavi: Player = {
   },
 };
 
-const Xavier: Player = {
+const Xavier: PlayerSeed = {
   id: "xavier",
   name: "Xavier",
   position: "RB",
@@ -429,7 +471,7 @@ const Xavier: Player = {
   },
 };
 
-const Bischhof: Player = {
+const Bischhof: PlayerSeed = {
   id: "bischhof",
   name: "Bischhof",
   position: "CM",
@@ -468,7 +510,7 @@ const Bischhof: Player = {
   },
 };
 
-const Pitrarch: Player = {
+const Pitrarch: PlayerSeed = {
   id: "pitrarch",
   name: "Pitrarch",
   position: "CM",
@@ -507,7 +549,7 @@ const Pitrarch: Player = {
   },
 };
 
-const D_Wright: Player = {
+const D_Wright: PlayerSeed = {
   id: "d-wright",
   name: "D. Wright",
   position: "CM",
@@ -519,23 +561,23 @@ const D_Wright: Player = {
     stamina: 16,
     strength: 15,
     agility: 15,
-    jumping: 15,
+    jumping: 16,
 
-    passing: 16,
-    shooting: 15,
-    crossing: 12,
+    passing: 17,
+    shooting: 16,
+    crossing: 14,
     dribbling: 15,
     ballControl: 16,
     tackling: 13,
 
-    vision: 14,
-    decisions: 14,
-    positioning: 14,
-    anticipation: 14,
-    composure: 14,
+    vision: 16,
+    decisions: 16,
+    positioning: 15,
+    anticipation: 15,
+    composure: 15,
     aggression: 17,
-    teamwork: 15,
-    concentration: 14,
+    teamwork: 17,
+    concentration: 16,
 
     reflexes: 0,
     handling: 0,
@@ -546,7 +588,7 @@ const D_Wright: Player = {
   },
 };
 
-const Jason_Todd: Player = {
+const Jason_Todd: PlayerSeed = {
   id: "jason-todd",
   name: "Jason Todd",
   position: "CM",
@@ -585,7 +627,7 @@ const Jason_Todd: Player = {
   },
 };
 
-const Diego_Lopez: Player = {
+const Diego_Lopez: PlayerSeed = {
   id: "diego-lopez",
   name: "Diego Lopez",
   position: "CM",
@@ -624,7 +666,7 @@ const Diego_Lopez: Player = {
   },
 };
 
-const Rapheal: Player = {
+const Rapheal: PlayerSeed = {
   id: "rapheal",
   name: "Rapheal",
   position: "LW",
@@ -663,7 +705,7 @@ const Rapheal: Player = {
   },
 };
 
-const Ahmed_Lucas: Player = {
+const Ahmed_Lucas: PlayerSeed = {
   id: "ahmed-lucas",
   name: "Ahmed Lucas",
   position: "LW",
@@ -702,7 +744,7 @@ const Ahmed_Lucas: Player = {
   },
 };
 
-const P_Coleman: Player = {
+const P_Coleman: PlayerSeed = {
   id: "p-coleman",
   name: "P. Coleman",
   position: "ST",
@@ -714,7 +756,7 @@ const P_Coleman: Player = {
     stamina: 14,
     strength: 14,
     agility: 15,
-    jumping: 16,
+    jumping: 20,
 
     passing: 10,
     shooting: 17,
@@ -728,7 +770,7 @@ const P_Coleman: Player = {
     positioning: 16,
     anticipation: 16,
     composure: 15,
-    aggression: 13,
+    aggression: 16,
     teamwork: 12,
     concentration: 13,
 
@@ -741,7 +783,7 @@ const P_Coleman: Player = {
   },
 };
 
-const A_Gomez: Player = {
+const A_Gomez: PlayerSeed = {
   id: "a-gomez",
   name: "A. Gomez",
   position: "ST",
@@ -780,35 +822,35 @@ const A_Gomez: Player = {
   },
 };
 
-const Lamine_Yamal: Player = {
+const Lamine_Yamal: PlayerSeed = {
   id: "lamine-yamal",
   name: "Lamine Yamal",
   position: "RW",
   personality: "AGGRESSIVE",
-  traits: ["SHOOTS_FROM_DISTANCE", "RUNS_WITH_BALL", "TRICKSTER", "LIKES_TO_CUT_INSIDE", "MAKES_LATE_RUNS"],
+  traits: ["SHOOTS_FROM_DISTANCE", "RUNS_WITH_BALL", "TRICKSTER", "LIKES_TO_CUT_INSIDE", "MAKES_LATE_RUNS", "GETS_INTO_OPPOSITION_AREA"],
   attributes: {
     pace: 19,
     acceleration: 18,
     stamina: 15,
     strength: 10,
     agility: 19,
-    jumping: 9,
+    jumping: 13,
 
     passing: 15,
     shooting: 15,
-    crossing: 14,
+    crossing: 17,
     dribbling: 19,
     ballControl: 16,
-    tackling: 8,
+    tackling: 12,
 
-    vision: 14,
-    decisions: 14,
-    positioning: 14,
-    anticipation: 14,
-    composure: 13,
+    vision: 15,
+    decisions: 15,
+    positioning: 15,
+    anticipation: 15,
+    composure: 14,
     aggression: 20,
-    teamwork: 13,
-    concentration: 12,
+    teamwork: 14,
+    concentration: 15,
 
     reflexes: 0,
     handling: 0,
@@ -819,7 +861,7 @@ const Lamine_Yamal: Player = {
   },
 };
 
-const Rodrigo: Player = {
+const Rodrigo: PlayerSeed = {
   id: "rodrigo",
   name: "Rodrigo",
   position: "RW",
@@ -858,7 +900,7 @@ const Rodrigo: Player = {
   },
 };
 
-const Marcus: Player = {
+const Marcus: PlayerSeed = {
   id: "marcus",
   name: "Marcus",
   position: "GK",
@@ -897,7 +939,7 @@ const Marcus: Player = {
   },
 };
 
-const Daniel: Player = {
+const Daniel: PlayerSeed = {
   id: "daniel",
   name: "Daniel",
   position: "RB",
@@ -936,7 +978,7 @@ const Daniel: Player = {
   },
 };
 
-const Victor: Player = {
+const Victor: PlayerSeed = {
   id: "victor",
   name: "Victor",
   position: "CB",
@@ -975,7 +1017,7 @@ const Victor: Player = {
   },
 };
 
-const Gabriel: Player = {
+const Gabriel: PlayerSeed = {
   id: "gabriel",
   name: "Gabriel",
   position: "CB",
@@ -1014,7 +1056,7 @@ const Gabriel: Player = {
   },
 };
 
-const Andre: Player = {
+const Andre: PlayerSeed = {
   id: "andre",
   name: "Matthews Andre",
   position: "LB",
@@ -1053,7 +1095,7 @@ const Andre: Player = {
   },
 };
 
-const Thomas: Player = {
+const Thomas: PlayerSeed = {
   id: "thomas",
   name: "Thomas James",
   position: "DM",
@@ -1092,7 +1134,7 @@ const Thomas: Player = {
   },
 };
 
-const Jones: Player = {
+const Jones: PlayerSeed = {
   id: "eric",
   name: "Eric Jones",
   position: "CM",
@@ -1131,7 +1173,7 @@ const Jones: Player = {
   },
 };
 
-const Elias: Player = {
+const Elias: PlayerSeed = {
   id: "elias",
   name: "Elias",
   position: "AM",
@@ -1170,7 +1212,7 @@ const Elias: Player = {
   },
 };
 
-const kvarashikila: Player = {
+const kvarashikila: PlayerSeed = {
   id: "kvarashikila",
   name: "kvarashikila",
   position: "LW",
@@ -1209,7 +1251,7 @@ const kvarashikila: Player = {
   },
 };
 
-const Alonso: Player = {
+const Alonso: PlayerSeed = {
   id: "Alonso",
   name: "Alonso",
   position: "RW",
@@ -1248,7 +1290,7 @@ const Alonso: Player = {
   },
 };
 
-const Sebastian: Player = {
+const Sebastian: PlayerSeed = {
   id: "sebastian",
   name: "Sebastian",
   position: "ST",
@@ -1289,7 +1331,7 @@ const Sebastian: Player = {
 
 
 
-const Marco_Bellini: Player = {
+const Marco_Bellini: PlayerSeed = {
   id: "marco-bellini",
   name: "M. Bellini",
   position: "GK",
@@ -1328,7 +1370,7 @@ const Marco_Bellini: Player = {
   },
 };
 
-const Rafael_Costa: Player = {
+const Rafael_Costa: PlayerSeed = {
   id: "rafael-costa",
   name: "R. Costa",
   position: "RB",
@@ -1367,7 +1409,7 @@ const Rafael_Costa: Player = {
   },
 };
 
-const Viktor_Strand: Player = {
+const Viktor_Strand: PlayerSeed = {
   id: "viktor-strand",
   name: "V. Strand",
   position: "CB",
@@ -1406,7 +1448,7 @@ const Viktor_Strand: Player = {
   },
 };
 
-const Andre_Kovac: Player = {
+const Andre_Kovac: PlayerSeed = {
   id: "andre-kovac",
   name: "A. Kovač",
   position: "CB",
@@ -1445,7 +1487,7 @@ const Andre_Kovac: Player = {
   },
 };
 
-const Tomas_Lindqvist: Player = {
+const Tomas_Lindqvist: PlayerSeed = {
   id: "tomas-lindqvist",
   name: "T. Lindqvist",
   position: "LB",
@@ -1485,7 +1527,7 @@ const Tomas_Lindqvist: Player = {
 };
 
 
-const Yusuf_Adeyemi: Player = {
+const Yusuf_Adeyemi: PlayerSeed = {
   id: "yusuf-adeyemi",
   name: "Y. Adeyemi",
   position: "DM",
@@ -1524,7 +1566,7 @@ const Yusuf_Adeyemi: Player = {
   },
 };
 
-const Sam_Whitfield: Player = {
+const Sam_Whitfield: PlayerSeed = {
   id: "sam-whitfield",
   name: "S. Whitfield",
   position: "CM",
@@ -1563,7 +1605,7 @@ const Sam_Whitfield: Player = {
   },
 };
 
-const Diego_Martinez: Player = {
+const Diego_Martinez: PlayerSeed = {
   id: "diego-martinez",
   name: "D. Martínez",
   position: "CM",
@@ -1602,7 +1644,7 @@ const Diego_Martinez: Player = {
   },
 };
 
-const Elias_Berg: Player = {
+const Elias_Berg: PlayerSeed = {
   id: "elias-berg",
   name: "E. Berg",
   position: "AM",
@@ -1641,7 +1683,7 @@ const Elias_Berg: Player = {
   },
 };
 
-const Luca_Mancini: Player = {
+const Luca_Mancini: PlayerSeed = {
   id: "luca-mancini",
   name: "L. Mancini",
   position: "ST",
@@ -1680,7 +1722,7 @@ const Luca_Mancini: Player = {
   },
 };
 
-const Henry_Okafor: Player = {
+const Henry_Okafor: PlayerSeed = {
   id: "henry-okafor",
   name: "H. Okafor",
   position: "ST",
@@ -1719,7 +1761,7 @@ const Henry_Okafor: Player = {
   },
 };
 
-export const PLAYERS = {
+const playerSeeds = {
   Giddy_L,
   Harold_C,
   Ramos,
@@ -1765,5 +1807,15 @@ export const PLAYERS = {
   Rafael_Costa,
   Marco_Bellini
 } as const;
+
+export const PLAYERS = Object.fromEntries(
+  Object.entries(playerSeeds).map(([key, player]) => [
+    key,
+    {
+      ...player,
+      attributes: deriveAttributes(player.attributes),
+    },
+  ]),
+) as { [Key in keyof typeof playerSeeds]: Player };
 
 

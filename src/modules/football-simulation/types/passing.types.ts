@@ -7,6 +7,7 @@ export interface PassOptions {
   targetPosition: Vector2D;
   targetPlayerId?: string;
   pressure?: number;
+  executionSkill?: number;
 }
 
 export interface PassResult {

@@ -77,42 +77,22 @@ export class MatchRatingService {
   private static readonly RATING_SLOPE = 0.7;
   private static readonly MAX_RATING = 10;
   private static readonly MIN_RATING = 4;
+  private static readonly RED_CARD_DEDUCTION = 1.5;
   private static readonly MAX_GOALS_COUNTED = 6;
 
   private static readonly RESULT_VALUE = 0.25;
   private static readonly FULL_RESULT_MARGIN = 2;
 
-  // --- Luck versus performance -------------------------------------------
-
-  // How many goals one shot on target is worth as a chance. Compare it with
-  // "goals per shot on target" in your headless run and adjust.
   private static readonly SHOT_ON_TARGET_VALUE = 0.25;
-
-  // Share of a team's goal tally that comes from the chances behind it
-  // instead of the goals actually scored. An unlucky team is punished less
-  // than the scoreline says, and a lucky one rewarded less. 0 = scoreline only.
   private static readonly TEAM_CHANCE_SHARE = 0.35;
 
-  // Share of the goals a shooter's chances deserved that he is credited with
-  // when they did not go in. Goals themselves always count in full.
-  private static readonly UNLUCKY_CHANCE_SHARE = 0.3;
 
-  // 1 = a bad performance counts in full, lower = more forgiving. Only
-  // negative impact is scaled, so good performances are untouched. It is
-  // off (1) now that the rating curve makes drops and gains equally hard;
-  // leaving it below 1 would soften only the bad side again.
+  private static readonly UNLUCKY_CHANCE_SHARE = 0.3;
   private static readonly FORGIVENESS = 0.7;
 
-  // A role with fewer players than this is compared against the outfield
-  // average as well, so a lone attacking midfielder is not simply compared
-  // with himself.
   private static readonly MIN_ROLE_PEERS = 3;
 
   // --- Passing -----------------------------------------------------------
-
-  // Each completed pass above (or below) what the match average would give
-  // an attempt of that type is worth this much. The total is capped, and
-  // pass volume on its own earns nothing.
   private static readonly PASS_SURPLUS_VALUE = 0.02;
   private static readonly PASS_IMPACT_LIMIT = 0.6;
   private static readonly FALLBACK_PASS_RATE = 0.7;
@@ -321,13 +301,16 @@ export class MatchRatingService {
     // Bad performances are softened a little; good ones are left alone.
     const finalImpact =
       impact < 0 ? impact * MatchRatingService.FORGIVENESS : impact;
+    const rating =
+      this.toRating(finalImpact) -
+      (stats.redCards > 0 ? MatchRatingService.RED_CARD_DEDUCTION : 0);
 
     return {
       playerId: player.id,
       playerName: player.name,
       position: player.position,
       role,
-      rating: this.toRating(finalImpact),
+      rating,
       impact: this.round(finalImpact, 2),
       components: {
         scoring: this.round(scoring, 2),
@@ -463,9 +446,6 @@ export class MatchRatingService {
     );
   }
 
-  // The slope at impact 0 is RATING_SLOPE on both sides. From there the
-  // curve bends towards MAX_RATING above the base and MIN_RATING below it,
-  // so a 9 is as hard to earn as a 3 is to fall to.
   private static toRating(impact: number): number {
     const base = MatchRatingService.BASE_RATING;
     const range =

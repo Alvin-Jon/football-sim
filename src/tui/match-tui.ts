@@ -79,6 +79,17 @@ export class MatchTUI {
       border: "line",
       tags: true,
       content: "Match events will appear here.",
+      scrollable: true,
+      alwaysScroll: true,
+      scrollbar: {
+        ch: "│",
+        track: {
+          ch: "│",
+        },
+      },
+      keys: true,
+      vi: true,
+      mouse: true,
     });
 
     this.footer = blessed.box({
@@ -96,6 +107,16 @@ export class MatchTUI {
     this.screen.append(this.stats);
     this.screen.append(this.events);
     this.screen.append(this.footer);
+
+    this.events.key(["up", "k"], () => {
+      this.events.scroll(-1);
+      this.screen.render();
+    });
+
+    this.events.key(["down", "j"], () => {
+      this.events.scroll(1);
+      this.screen.render();
+    });
 
     this.screen.key(["q", "C-c"], () => {
       this.destroy();
@@ -204,13 +225,20 @@ export class MatchTUI {
     const { home, away } = match.statistics;
 
     const state = this.paused ? "  |  {bold}PAUSED{/bold}" : "";
+    const time =
+      match.clock.halfElapsedSeconds > 45 * 60
+        ? `${match.clock.half * 45}+${Math.ceil(
+            (match.clock.halfElapsedSeconds - 45 * 60) / 60,
+          )}`
+        : String(match.clock.minute);
 
     this.scoreboard.setContent(
       `{bold}${match.homeTeam.name}{/bold} ` +
         `${home.goals} - ${away.goals} ` +
         `{bold}${match.awayTeam.name}{/bold}\n` +
-        `Minute ${match.clock.minute}' | ` +
+        `Minute ${time}' | ` +
         `Half ${match.clock.half} | ` +
+        `Ref ${match.referee.personality} | ` +
         `Speed x${this.getSpeed()}${state}`,
     );
   }
@@ -238,6 +266,9 @@ export class MatchTUI {
         `Passing Accuracy:  ${passingAccuracy.home}% - ${passingAccuracy.away}%\n` +
         `Tackles Attempted: ${home.tacklesAttempted} - ${away.tacklesAttempted}\n` +
         `Tackles Won:       ${home.tacklesWon} - ${away.tacklesWon}\n` +
+        `Fouls:             ${home.foulsCommitted} - ${away.foulsCommitted}\n` +
+        `Yellow Cards:      ${home.yellowCards} - ${away.yellowCards}\n` +
+        `Red Cards:         ${home.redCards} - ${away.redCards}\n` +
         `Interceptions:     ${home.interceptions} - ${away.interceptions}\n` +
         `Saves:             ${home.saves} - ${away.saves}`,
     );
@@ -246,32 +277,45 @@ export class MatchTUI {
   private updateEvents(match: Match): void {
     const players = [...match.homeTeam.players, ...match.awayTeam.players];
     const teams = [match.homeTeam, match.awayTeam];
-    const recentGoals = match.events
-      .filter((event) => event.type === "GOAL")
-      .slice(-5)
-      .reverse();
+    const recentEvents = [...match.events].reverse();
 
-    if (recentGoals.length === 0) {
-      this.events.setContent("No goals yet.");
+    if (recentEvents.length === 0) {
+      this.events.setContent("No match events yet.");
       return;
     }
 
     this.events.setContent(
-      recentGoals.map((event) => {
-        const team = teams.find((candidate) => candidate.id === event.teamId);
-        const scorer = players.find(
-          (player) => player.id === event.scorerId,
-        );
-        const assister = players.find(
-          (player) => player.id === event.assistPlayerId,
-        );
+      recentEvents.map((event) => {
         const time =
           `${event.minute}:${String(event.second).padStart(2, "0")}`;
-        const assistText = assister
-          ? ` (assist: ${assister.name})`
-          : " (unassisted)";
-
-        return `${time}  GOAL - ${team?.name ?? "Unknown team"}: ${scorer?.name ?? "Unknown scorer"}${assistText}`;
+        if (event.type === "GOAL") {
+          const team = teams.find((candidate) => candidate.id === event.teamId);
+          const scorer = players.find(
+            (player) => player.id === event.scorerId,
+          );
+          const assister = players.find(
+            (player) => player.id === event.assistPlayerId,
+          );
+          const assistText = assister
+            ? ` (assist: ${assister.name})`
+            : " (unassisted)";
+          return `${time}  GOAL - ${team?.name ?? "Unknown team"}: ${scorer?.name ?? "Unknown scorer"}${assistText}`;
+        }
+        if (event.type === "FOUL") {
+          const fouler = players.find((player) => player.id === event.foulerId);
+          return `${time}  FOUL - ${fouler?.name ?? "Unknown player"} (${event.restartType.toLowerCase().replace("_", " ")})`;
+        }
+        if (event.type === "PENALTY") {
+          const taker = players.find(
+            (player) => player.id === event.takerId,
+          );
+          const takerText = taker ? ` - ${taker.name}` : "";
+          return `${time}  PENALTY ${event.outcome}${takerText}`;
+        }
+        const player = players.find(
+          (candidate) => candidate.id === event.playerId,
+        );
+        return `${time}  ${event.card} CARD - ${player?.name ?? "Unknown player"}`;
       }).join("\n"),
     );
   }

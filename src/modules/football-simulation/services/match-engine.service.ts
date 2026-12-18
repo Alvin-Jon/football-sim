@@ -3,14 +3,20 @@ import { PlayerStaminaService } from "./player-stamina.service.js";
 import { MatchClockService } from "./match-clock.service.js";
 import { MatchActionService } from "./match-action.service.js";
 import { MatchStatisticsService } from "./match-statistics.service.js";
+import { RefereeService } from "./referee.service.js";
 
-import type { MatchState } from "../types/match.types.js";
+import type {
+  MatchState,
+  RefereeInstance,
+} from "../types/match.types.js";
 
 import type { Team } from "../types/team.types.js";
 
 export class MatchEngineService {
   private readonly tickRate: number;
   private readonly matchActionService: MatchActionService;
+  private readonly random: () => number;
+  private readonly refereeService: RefereeService;
 
   constructor(tickRate = 20, random: () => number = Math.random) {
     if (!Number.isFinite(tickRate) || tickRate <= 0) {
@@ -18,21 +24,40 @@ export class MatchEngineService {
     }
 
     this.tickRate = tickRate;
+    this.random = random;
+    this.refereeService = new RefereeService(random);
     this.matchActionService = new MatchActionService(random);
+  }
+
+  private randomAddedTime(): number {
+    return (1 + Math.min(9, Math.floor(this.random() * 10))) * 60;
   }
 
   private getDeltaTime(): number {
     return 1 / this.tickRate;
   }
 
-  start(match: MatchState): MatchState {
+  start(
+    match: MatchState,
+    referee?: RefereeInstance,
+  ): MatchState {
     if (match.status !== "NOT_STARTED") {
       throw new Error("Match has already started");
     }
 
+    const addedTimeSeconds = this.randomAddedTime();
+
     return {
       ...match,
       status: "IN_PROGRESS",
+      referee: referee
+        ? { ...referee }
+        : this.refereeService.create(match.id),
+      clock: {
+        ...match.clock,
+        addedTimeSeconds,
+        halfEndSeconds: 45 * 60 + addedTimeSeconds,
+      },
     };
   }
 
@@ -46,7 +71,7 @@ export class MatchEngineService {
     for (const player of team.players) {
       const state = updatedStates[player.id];
 
-      if (!state) continue;
+      if (!state || state.sentOff) continue;
 
       let updatedState = PlayerMovementService.updateMovement(
         player,
@@ -67,46 +92,69 @@ export class MatchEngineService {
   }
 
   finishFirstHalf(match: MatchState): MatchState {
-  if (match.status !== "IN_PROGRESS" || match.clock.half !== 1) {
-    throw new Error("Cannot finish the first half");
+    if (
+      match.status !== "IN_PROGRESS" ||
+      match.clock.half !== 1 ||
+      match.clock.halfElapsedSeconds < match.clock.halfEndSeconds
+    ) {
+      throw new Error("Cannot finish the first half");
+    }
+
+    return {
+      ...match,
+      status: "HALF_TIME",
+    };
   }
 
-  return {
-    ...match,
-    status: "HALF_TIME",
-  };
-}
+  startSecondHalf(match: MatchState): MatchState {
+    if (match.status !== "HALF_TIME") {
+      throw new Error("Match is not at half-time");
+    }
 
-startSecondHalf(match: MatchState): MatchState {
-  if (match.status !== "HALF_TIME") {
-    throw new Error("Match is not at half-time");
+    const recover = (
+      states: MatchState["homeTeamState"]["playerStates"],
+    ) =>
+      Object.fromEntries(
+        Object.entries(states).map(([id, state]) => [
+          id,
+          PlayerStaminaService.applyHalfTimeRecovery(state),
+        ]),
+      );
+
+    return {
+      ...match,
+      status: "IN_PROGRESS",
+      homeDirection: "RIGHT_TO_LEFT",
+      awayDirection: "LEFT_TO_RIGHT",
+      clock: MatchClockService.startSecondHalf(
+        match.clock,
+        this.randomAddedTime(),
+      ),
+      homeTeamState: {
+        ...match.homeTeamState,
+        playerStates: recover(match.homeTeamState.playerStates),
+      },
+      awayTeamState: {
+        ...match.awayTeamState,
+        playerStates: recover(match.awayTeamState.playerStates),
+      },
+    };
   }
-  const recover = (states: MatchState["homeTeamState"]["playerStates"]) =>
-    Object.fromEntries(
-      Object.entries(states).map(([id, s]) => [id, PlayerStaminaService.applyHalfTimeRecovery(s)]),
-    );
 
-  return {
-    ...match,
-    status: "IN_PROGRESS",
-    homeDirection: "RIGHT_TO_LEFT",
-    awayDirection: "LEFT_TO_RIGHT",
-    clock: MatchClockService.startSecondHalf(match.clock),
-    homeTeamState: { ...match.homeTeamState, playerStates: recover(match.homeTeamState.playerStates) },
-    awayTeamState: { ...match.awayTeamState, playerStates: recover(match.awayTeamState.playerStates) },
-  };
-}
+  finishMatch(match: MatchState): MatchState {
+    if (
+      match.status !== "IN_PROGRESS" ||
+      match.clock.half !== 2 ||
+      match.clock.halfElapsedSeconds < match.clock.halfEndSeconds
+    ) {
+      throw new Error("Match is not at full time");
+    }
 
-finishMatch(match: MatchState): MatchState {
-  if (match.status !== "IN_PROGRESS") {
-    throw new Error("Match is not in progress");
+    return {
+      ...match,
+      status: "FINISHED",
+    };
   }
-
-  return {
-    ...match,
-    status: "FINISHED",
-  };
-}
 
   tick(match: MatchState): MatchState {
     if (match.status !== "IN_PROGRESS") {

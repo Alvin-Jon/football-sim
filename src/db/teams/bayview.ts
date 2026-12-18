@@ -62,13 +62,13 @@ export const BAYVIEW: Team = {
     color: "white",
     formation,   
     tactics: {
-      style: "POSSESSION",
-      mentality: "BALANCED",
+      style: "DIRECT",
+      mentality: "VERY_ATTACKING",
       formationFluidity: "FLUID",
       setPieceTakerId,
       cornerAttackersInBox: 6,
       pressing: "MID_BLOCK",
-      defensiveLine: "STANDARD",
+      defensiveLine: "HIGH",
     },
     players: players,
 };

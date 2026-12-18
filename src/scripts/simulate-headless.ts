@@ -24,7 +24,6 @@ const BASE_SEED = Number(process.argv[3] ?? 1);
 const SWAP = process.argv[4] === "swap";
 
 const TICK_RATE = 20;
-const HALF_DURATION = 45 * 60;
 
 type Match = ReturnType<typeof MatchInitializationService.initialize>;
 
@@ -59,6 +58,18 @@ interface Totals {
   veryLongCarries: number;
   longestCarry: number;
   blocks: number;
+  foulsCommitted: number;
+  foulsSuffered: number;
+  yellowCards: number;
+  redCards: number;
+  penaltiesAwarded: number;
+  penaltiesConceded: number;
+  penaltyAttempts: number;
+  penaltiesScored: number;
+  penaltiesSaved: number;
+  penaltiesMissed: number;
+  penaltiesBlocked: number;
+  penaltiesFailed: number;
 }
 
 const emptyKinds = () => ({
@@ -92,6 +103,18 @@ const empty = (): Totals => ({
   veryLongCarries: 0,
   longestCarry: 0,
   blocks:0,
+  foulsCommitted: 0,
+  foulsSuffered: 0,
+  yellowCards: 0,
+  redCards: 0,
+  penaltiesAwarded: 0,
+  penaltiesConceded: 0,
+  penaltyAttempts: 0,
+  penaltiesScored: 0,
+  penaltiesSaved: 0,
+  penaltiesMissed: 0,
+  penaltiesBlocked: 0,
+  penaltiesFailed: 0,
 });
 
 const pct = (part: number, whole: number): string =>
@@ -316,14 +339,14 @@ function playMatch(index: number): Match {
 
   match = engine.start(match);
 
-  while (match.clock.elapsedSeconds < HALF_DURATION) {
+  while (match.clock.halfElapsedSeconds < match.clock.halfEndSeconds) {
     match = engine.tick(match);
   }
 
   match = engine.finishFirstHalf(match);
   match = engine.startSecondHalf(match);
 
-  while (match.clock.elapsedSeconds < HALF_DURATION * 2) {
+  while (match.clock.halfElapsedSeconds < match.clock.halfEndSeconds) {
     match = engine.tick(match);
   }
 
@@ -347,6 +370,18 @@ function add(totals: Totals, stats: Match["statistics"]["players"][string]): voi
   totals.veryLongCarries += stats.veryLongCarries;
   totals.longestCarry = Math.max(totals.longestCarry, stats.longestCarry);
   totals.blocks += stats.blocks;
+  totals.foulsCommitted += stats.foulsCommitted;
+  totals.foulsSuffered += stats.foulsSuffered;
+  totals.yellowCards += stats.yellowCards;
+  totals.redCards += stats.redCards;
+  totals.penaltiesAwarded += stats.penaltiesAwarded;
+  totals.penaltiesConceded += stats.penaltiesConceded;
+  totals.penaltyAttempts += stats.penaltyAttempts;
+  totals.penaltiesScored += stats.penaltiesScored;
+  totals.penaltiesSaved += stats.penaltiesSaved;
+  totals.penaltiesMissed += stats.penaltiesMissed;
+  totals.penaltiesBlocked += stats.penaltiesBlocked;
+  totals.penaltiesFailed += stats.penaltiesFailed;
 
   for (const kind of PASS_KINDS) {
     const typed = MatchStatisticsService.getPassTypeStats(stats, kind);
@@ -415,6 +450,9 @@ for (let index = 0; index < MATCHES; index++) {
     blocks: `${blocksBy(match.homeTeam)}-${blocksBy(match.awayTeam)}`,
     dribblesKept: `${homeDuels.kept}/${homeDuels.faced}-${awayDuels.kept}/${awayDuels.faced}`,
     saves: `${home.saves}-${away.saves}`,
+    fouls: `${home.foulsCommitted}-${away.foulsCommitted}`,
+    cards: `${home.yellowCards}Y/${home.redCards}R-${away.yellowCards}Y/${away.redCards}R`,
+    penalties: `${home.penaltyAttempts}/${home.penaltiesScored}-${away.penaltyAttempts}/${away.penaltiesScored}`,
     seconds,
   });
 
@@ -436,6 +474,11 @@ console.table(
     "tackles/player": (t.tacklesAttempted / t.players).toFixed(1),
     "int/player": (t.interceptions / t.players).toFixed(1),
     "blocks/player": (t.blocks / t.players).toFixed(2),
+    "fouls/player": `${(t.foulsCommitted / t.players).toFixed(1)}/${(t.foulsSuffered / t.players).toFixed(1)}`,
+    "cards/player": `${(t.yellowCards / t.players).toFixed(2)}Y/${(t.redCards / t.players).toFixed(2)}R`,
+    "penalties won/player": (t.penaltiesAwarded / t.players).toFixed(2),
+    "PK attempts/player": (t.penaltyAttempts / t.players).toFixed(2),
+    "PK goals/player": (t.penaltiesScored / t.players).toFixed(2),
   })),
 );
 

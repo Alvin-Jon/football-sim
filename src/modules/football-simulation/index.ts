@@ -71,3 +71,7 @@ export * from "./types/goalkeeper-stats.types.js";
 
 export * from "./services/ball-trajectory.service.js";
 export * from "./types/ball-trajectory.types.js";
+export * from "./services/work-rate.service.js";
+export * from "./services/cross-evaluation.service.js";
+export * from "./services/crossing.service.js";
+export * from "./services/aerial-duel.service.js";

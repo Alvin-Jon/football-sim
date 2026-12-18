@@ -253,6 +253,18 @@ export interface TeamMatchStatistics {
 
   interceptions: number;
   saves: number;
+  foulsCommitted: number;
+  foulsSuffered: number;
+  yellowCards: number;
+  redCards: number;
+  penaltiesAwarded: number;
+  penaltiesConceded: number;
+  penaltyAttempts: number;
+  penaltiesScored: number;
+  penaltiesSaved: number;
+  penaltiesMissed: number;
+  penaltiesBlocked: number;
+  penaltiesFailed: number;
 }
 
 export interface PlayerMatchStatistics {
@@ -281,6 +293,18 @@ export interface PlayerMatchStatistics {
 
   interceptions: number;
   saves: number;
+  foulsCommitted: number;
+  foulsSuffered: number;
+  yellowCards: number;
+  redCards: number;
+  penaltiesAwarded: number;
+  penaltiesConceded: number;
+  penaltyAttempts: number;
+  penaltiesScored: number;
+  penaltiesSaved: number;
+  penaltiesMissed: number;
+  penaltiesBlocked: number;
+  penaltiesFailed: number;
 }
 
 export interface MatchStatistics {
@@ -324,6 +348,18 @@ export function createTeamStatistics(): TeamMatchStatistics {
 
     interceptions: 0,
     saves: 0,
+    foulsCommitted: 0,
+    foulsSuffered: 0,
+    yellowCards: 0,
+    redCards: 0,
+    penaltiesAwarded: 0,
+    penaltiesConceded: 0,
+    penaltyAttempts: 0,
+    penaltiesScored: 0,
+    penaltiesSaved: 0,
+    penaltiesMissed: 0,
+    penaltiesBlocked: 0,
+    penaltiesFailed: 0,
   };
 }
 
@@ -354,5 +390,17 @@ export function createPlayerStatistics(): PlayerMatchStatistics {
 
     interceptions: 0,
     saves: 0,
+    foulsCommitted: 0,
+    foulsSuffered: 0,
+    yellowCards: 0,
+    redCards: 0,
+    penaltiesAwarded: 0,
+    penaltiesConceded: 0,
+    penaltyAttempts: 0,
+    penaltiesScored: 0,
+    penaltiesSaved: 0,
+    penaltiesMissed: 0,
+    penaltiesBlocked: 0,
+    penaltiesFailed: 0,
   };
 }

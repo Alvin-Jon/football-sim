@@ -11,13 +11,6 @@ import {
 import type { AttributeWeights } from "../constants/duel.constants.js";
 
 export type DuelMode = "TAKE_ON" | "SHIELD";
-
-/**
- * WON    - tackler takes the ball cleanly.
- * LOOSE  - ball is knocked free; nobody has it.
- * BEATEN - carrier gets past; tackler is left behind and keeps the ball
- *          with the carrier.
- */
 export type DuelResult = "WON" | "LOOSE" | "BEATEN";
 
 export interface DuelInput {
@@ -30,11 +23,8 @@ export interface DuelInput {
 
 export interface DuelEstimate {
   mode: DuelMode;
-  /** Probability the tackle disrupts the carrier at all. */
   tackleChance: number;
-  /** Of those, the share that win the ball cleanly. */
   cleanShare: number;
-  /** +1 tackler directly in front of the carrier's heading, -1 behind. */
   frontness: number;
 }
 

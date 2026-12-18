@@ -120,6 +120,8 @@ this.awayPanel.key(["down", "j"], () => {
       this.pad("DRI", 3),
       this.pad("BL", 3),
       this.pad("SV", 5),
+      this.pad("FC/FS", 6),
+      this.pad("YC/RC", 5),
       this.pad("RAT", 4),
     ].join(" ");
 
@@ -146,6 +148,8 @@ this.awayPanel.key(["down", "j"], () => {
           this.pad(String(duels), 3),
           this.pad(String(stats.blocks), 2),
           this.pad(String(stats.saves), 5),
+          this.pad(`${stats.foulsCommitted}/${stats.foulsSuffered}`, 6),
+          this.pad(`${stats.yellowCards}/${stats.redCards}`, 5),
           this.colorRating(rating),
         ].join(" ");
     });
@@ -187,7 +191,7 @@ this.awayPanel.key(["down", "j"], () => {
 
   show(): void {
     this.homePanel.show();
-    this.awayPanel.show();
+    this.awayPanel.show(); 1122
     this.screen.render();
   }
 

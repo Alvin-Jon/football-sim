@@ -31,4 +31,7 @@ export interface PlayerMatchState {
   targetPosition: Vector2D | null;
 
   isMoving: boolean;
+
+  yellowCards?: number;
+  sentOff?: boolean;
 }

@@ -6,6 +6,7 @@ import type {
 import { TacticsService } from "./tactics.service.js";
 import { DecisionPositionService } from "./decision-position.service.js";
 import { PlayerTraitService } from "./player-traits.service.js";
+import { WorkRateService } from "./work-rate.service.js";
 
 export class DecisionEvaluationService {
   private static readonly positionService = new DecisionPositionService();
@@ -221,7 +222,12 @@ export class DecisionEvaluationService {
         return target ? 15 : 0;
 
       case "TRACK_BACK":
-        return 12;
+        return (
+          12 +
+          WorkRateService.getTrackBackBias(
+            context.player.player.attributes.workRate,
+          )
+        );
 
       case "HOLD_BALL":
         return nearestOpponent < 3 ? 10 : 0;

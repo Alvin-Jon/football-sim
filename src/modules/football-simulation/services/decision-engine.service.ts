@@ -15,6 +15,8 @@ import { DecisionPersistenceService } from "./decision-persistence.service.js";
 import { DribbleEvaluationService } from "./dribble-evaluation.service.js";
 import { ShootingEvaluationService } from "./shooting-evaluation.service.js";
 import { PositionInfluenceService } from "./position-influence.service.js";
+import { CrossEvaluationService } from "./cross-evaluation.service.js";
+import { CrossingService } from "./crossing.service.js";
 import type { FormationSlot } from "../types/formation.types.js";
 import type { FormationFluidity } from "../types/formation.types.js";
 import { TacticsService } from "./tactics.service.js";
@@ -39,6 +41,7 @@ export class DecisionEngineService {
   private readonly persistenceService = new DecisionPersistenceService();
   private readonly dribbleEvaluationService = new DribbleEvaluationService();
   private readonly shootingEvaluationService = new ShootingEvaluationService();
+  private readonly crossEvaluationService = new CrossEvaluationService();
 
   private generateOnBallActions(
     context: DecisionContext,
@@ -84,46 +87,17 @@ export class DecisionEngineService {
       });
     }
 
-    // Cross only from a wide position to a teammate in the box.
+    // Generate arrival zones; the evaluator decides which ones have support.
     const isWide =
       Math.abs(playerPosition.y - PITCH_DIMENSIONS.width / 2) > 18;
 
     if (isWide && distanceToGoal < 40) {
-      let best:
-        | { id: string; position: { x: number; y: number }; score: number }
-        | undefined;
-
-      for (const teammate of context.teammates) {
-        if (teammate.player.position === "GK") continue;
-
-        const position = teammate.state.position;
-        const toGoal = PitchService.getDistance(position, goalPosition);
-
-        if (toGoal > 22) continue;
-        if (Math.abs(position.x - goalPosition.x) < 4) continue;
-
-        let nearestOpponent = Infinity;
-        for (const opponent of context.opponents) {
-          nearestOpponent = Math.min(
-            nearestOpponent,
-            PitchService.getDistance(position, opponent.state.position),
-          );
-        }
-
-        const score = Math.min(nearestOpponent, 8) - toGoal * 0.3;
-
-        if (!best || score > best.score) {
-          best = { id: teammate.player.id, position, score };
-        }
-      }
-
-      if (best) {
+      for (const zone of CrossingService.getZones(playerPosition, goalPosition)) {
         candidates.push({
           action: "CROSS",
           score: 0,
-          targetPlayerId: best.id,
-          targetPosition: best.position,
-          reasoning: ["Deliver the ball to a teammate in the box"],
+          targetPosition: zone.point,
+          reasoning: [`Cross to the ${zone.name}`],
         });
       }
     }
@@ -542,6 +516,11 @@ export class DecisionEngineService {
             candidate,
           );
 
+        const crossScore = this.crossEvaluationService.evaluate(
+          context,
+          candidate,
+        );
+
         return {
           ...candidate,
           score:
@@ -553,7 +532,8 @@ export class DecisionEngineService {
             dribbleScore +
             tempoBias +
             shootScore +
-            positionScore,
+            positionScore +
+            crossScore,
         };
       },
     );
