@@ -78,6 +78,8 @@ export class MatchRatingService {
   private static readonly MAX_RATING = 10;
   private static readonly MIN_RATING = 4;
   private static readonly RED_CARD_DEDUCTION = 1.5;
+  private static readonly OFFSIDE_LINE_BONUS = 0.1;
+  private static readonly OFFSIDE_LAST_DEFENDER_BONUS = 0.15;
   private static readonly MAX_GOALS_COUNTED = 6;
 
   private static readonly RESULT_VALUE = 0.25;
@@ -285,18 +287,23 @@ export class MatchRatingService {
 
     const roleWeights = outfieldRole ? ROLE_WEIGHTS[outfieldRole] : undefined;
 
-    const impact = roleWeights
-      ? scoring +
-        chanceCreation * roleWeights.chanceCreation +
-        passing +
-        defending +
-        duels * roleWeights.duels +
-        teamResult
-      : scoring +
-        chanceCreation * 0.8 +
-        passing * 0.5 +
-        goalkeeping +
-        teamResult;
+    const offsideImpact =
+      stats.offsidesForced * MatchRatingService.OFFSIDE_LINE_BONUS +
+      stats.offsidesAsLastDefender *
+        MatchRatingService.OFFSIDE_LAST_DEFENDER_BONUS;
+    const impact =
+      (roleWeights
+        ? scoring +
+          chanceCreation * roleWeights.chanceCreation +
+          passing +
+          defending +
+          duels * roleWeights.duels +
+          teamResult
+        : scoring +
+          chanceCreation * 0.8 +
+          passing * 0.5 +
+          goalkeeping +
+          teamResult) + offsideImpact;
 
     // Bad performances are softened a little; good ones are left alone.
     const finalImpact =

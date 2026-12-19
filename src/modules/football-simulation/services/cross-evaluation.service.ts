@@ -2,6 +2,7 @@ import type {
   DecisionCandidate,
   DecisionContext,
 } from "../types/decision.types.js";
+import { OffsideService } from "./offside.service.js";
 import { PitchService } from "./pitch.service.js";
 
 export class CrossEvaluationService {
@@ -14,7 +15,11 @@ export class CrossEvaluationService {
   private static readonly KEEPER_COST = 10;
   private static readonly EMPTY_ZONE_COST = 20;
 
-  evaluate(context: DecisionContext, candidate: DecisionCandidate): number {
+  evaluate(
+    context: DecisionContext,
+    candidate: DecisionCandidate,
+    offsideExempt = false,
+  ): number {
     if (candidate.action !== "CROSS" || !candidate.targetPosition) {
       return 0;
     }
@@ -26,6 +31,18 @@ export class CrossEvaluationService {
 
     for (const teammate of context.teammates) {
       if (teammate.player.position === "GK") continue;
+      if (
+        !offsideExempt &&
+        OffsideService.isOffsidePosition(
+          teammate.state.position,
+          context.ball.position,
+          context.attackingDirection,
+          context.opponents,
+          -1,
+        )
+      ) {
+        continue;
+      }
 
       const distance = PitchService.getDistance(teammate.state.position, zone);
       if (distance <= CrossEvaluationService.ATTACKER_RADIUS) {

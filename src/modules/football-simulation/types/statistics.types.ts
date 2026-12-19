@@ -59,6 +59,7 @@ export type PassFailureReason =
   | "RECEIVER_MISCONTROL" // the intended receiver miscontrolled, opponent got it
   | "UNTARGETED" // no intended receiver (keeper punt etc.)
   | "RECOLLECTED" // the passer got his own pass back; it never reached anyone
+  | "OFFSIDE"
   | "OUT_OF_PLAY";
 
 export const PASS_FAILURE_REASONS: readonly PassFailureReason[] = [
@@ -67,6 +68,7 @@ export const PASS_FAILURE_REASONS: readonly PassFailureReason[] = [
   "RECEIVER_MISCONTROL",
   "UNTARGETED",
   "RECOLLECTED",
+  "OFFSIDE",
   "OUT_OF_PLAY",
 ];
 
@@ -82,6 +84,7 @@ export function createPassFailureBreakdown(): PassFailureBreakdown {
     RECEIVER_MISCONTROL: 0,
     UNTARGETED: 0,
     RECOLLECTED: 0,
+    OFFSIDE: 0,
     OUT_OF_PLAY: 0,
   });
 
@@ -121,6 +124,7 @@ export function createPassCalibration(): PassCalibration {
       RECEIVER_MISCONTROL: 0,
       UNTARGETED: 0,
       RECOLLECTED: 0,
+      OFFSIDE: 0,
       OUT_OF_PLAY: 0,
     },
   });
@@ -257,6 +261,7 @@ export interface TeamMatchStatistics {
   foulsSuffered: number;
   yellowCards: number;
   redCards: number;
+  offsides: number;
   penaltiesAwarded: number;
   penaltiesConceded: number;
   penaltyAttempts: number;
@@ -297,6 +302,9 @@ export interface PlayerMatchStatistics {
   foulsSuffered: number;
   yellowCards: number;
   redCards: number;
+  offsides: number;
+  offsidesForced: number;
+  offsidesAsLastDefender: number;
   penaltiesAwarded: number;
   penaltiesConceded: number;
   penaltyAttempts: number;
@@ -352,6 +360,7 @@ export function createTeamStatistics(): TeamMatchStatistics {
     foulsSuffered: 0,
     yellowCards: 0,
     redCards: 0,
+    offsides: 0,
     penaltiesAwarded: 0,
     penaltiesConceded: 0,
     penaltyAttempts: 0,
@@ -394,6 +403,9 @@ export function createPlayerStatistics(): PlayerMatchStatistics {
     foulsSuffered: 0,
     yellowCards: 0,
     redCards: 0,
+    offsides: 0,
+    offsidesForced: 0,
+    offsidesAsLastDefender: 0,
     penaltiesAwarded: 0,
     penaltiesConceded: 0,
     penaltyAttempts: 0,

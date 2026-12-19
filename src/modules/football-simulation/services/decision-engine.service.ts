@@ -22,6 +22,7 @@ import type { FormationFluidity } from "../types/formation.types.js";
 import { TacticsService } from "./tactics.service.js";
 import { PITCH_DIMENSIONS } from "../constants/pitch.constants.js";
 import { GoalCoverService } from "./goal-cover.service.js";
+import { OffsideService } from "./offside.service.js";
 
 
 export class DecisionEngineService {
@@ -109,6 +110,16 @@ export class DecisionEngineService {
       }
 
       const teammatePosition = teammate.state.position;
+      if (
+        OffsideService.isOffsidePosition(
+          teammatePosition,
+          context.ball.position,
+          context.attackingDirection,
+          context.opponents,
+        )
+      ) {
+        continue;
+      }
 
       const distance = PitchService.getDistance(
         playerPosition,
@@ -311,7 +322,12 @@ export class DecisionEngineService {
         candidates.push({
           action: "MOVE",
           score: 0,
-          targetPosition: formation.shapePosition,
+          targetPosition: OffsideService.clampTargetOnside(
+            formation.shapePosition,
+            context.ball.position,
+            context.attackingDirection,
+            context.opponents,
+          ),
           reasoning: ["Hold attacking shape"],
         });
       }

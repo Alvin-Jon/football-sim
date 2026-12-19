@@ -122,6 +122,7 @@ this.awayPanel.key(["down", "j"], () => {
       this.pad("SV", 5),
       this.pad("FC/FS", 6),
       this.pad("YC/RC", 5),
+      this.pad("OFF", 3),
       this.pad("RAT", 4),
     ].join(" ");
 
@@ -150,6 +151,7 @@ this.awayPanel.key(["down", "j"], () => {
           this.pad(String(stats.saves), 5),
           this.pad(`${stats.foulsCommitted}/${stats.foulsSuffered}`, 6),
           this.pad(`${stats.yellowCards}/${stats.redCards}`, 5),
+          this.pad(String(stats.offsides), 3),
           this.colorRating(rating),
         ].join(" ");
     });

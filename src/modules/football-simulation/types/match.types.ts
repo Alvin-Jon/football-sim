@@ -33,6 +33,7 @@ export interface SetPieceRestart {
   position: Vector2D;
   takerId?: string;
   receiverIds?: string[];
+  indirect?: boolean;
 }
 
 export interface MatchClock {
@@ -89,6 +90,17 @@ export interface CardMatchEvent {
   card: "YELLOW" | "RED";
 }
 
+export interface OffsideMatchEvent {
+  type: "OFFSIDE";
+  tick: number;
+  minute: number;
+  second: number;
+  teamId: string;
+  playerId: string;
+  defendingTeamId: string;
+  position: Vector2D;
+}
+
 export type PenaltyOutcome =
   | "AWARDED"
   | "SCORED"
@@ -114,6 +126,7 @@ export type MatchEvent =
   | GoalMatchEvent
   | FoulMatchEvent
   | CardMatchEvent
+  | OffsideMatchEvent
   | PenaltyMatchEvent;
 
 export interface MatchState {

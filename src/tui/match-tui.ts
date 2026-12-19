@@ -269,6 +269,7 @@ export class MatchTUI {
         `Fouls:             ${home.foulsCommitted} - ${away.foulsCommitted}\n` +
         `Yellow Cards:      ${home.yellowCards} - ${away.yellowCards}\n` +
         `Red Cards:         ${home.redCards} - ${away.redCards}\n` +
+        `Offsides:          ${home.offsides} - ${away.offsides}\n` +
         `Interceptions:     ${home.interceptions} - ${away.interceptions}\n` +
         `Saves:             ${home.saves} - ${away.saves}`,
     );
@@ -311,6 +312,13 @@ export class MatchTUI {
           );
           const takerText = taker ? ` - ${taker.name}` : "";
           return `${time}  PENALTY ${event.outcome}${takerText}`;
+        }
+        if (event.type === "OFFSIDE") {
+          const player = players.find(
+            (candidate) => candidate.id === event.playerId,
+          );
+          const team = teams.find((candidate) => candidate.id === event.teamId);
+          return `${time}  OFFSIDE - ${player?.name ?? "Unknown player"} (${team?.name ?? "Unknown team"})`;
         }
         const player = players.find(
           (candidate) => candidate.id === event.playerId,

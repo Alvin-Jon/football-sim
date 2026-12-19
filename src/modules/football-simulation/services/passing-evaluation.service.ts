@@ -20,6 +20,7 @@ import { calculatePressure } from "../utils/pressure.utils.js";
 import { PassPredictionStore } from "../utils/pass-prediction.store.js";
 import { PositionInfluenceService } from "./position-influence.service.js";
 import type { PlayerRole } from "./position-influence.service.js";
+import { OffsideService } from "./offside.service.js";
 
 const clamp = (v: number, min: number, max: number): number =>
   Math.max(min, Math.min(max, v));
@@ -49,6 +50,7 @@ export class PassingEvaluationService {
     TURNOVER_FINAL_THIRD: 6,
     SHORTFALL_PENALTY: 60,
     RELEASE_URGENCY: 6,
+    OFFSIDE_LOOKAHEAD_SECONDS: 0.3,
     ACTIVE_CHASERS: 2, // opponents nearest the ball who run at a pass
     CONTEST_WINDOW_SECONDS: 0.4, // one roll per defender per window
 
@@ -124,6 +126,28 @@ export class PassingEvaluationService {
       (teammate) => teammate.player.id === candidate.targetPlayerId,
     );
     if (!receiver) return -100;
+
+    const receiverAtRelease = {
+      x:
+        receiver.state.position.x +
+        receiver.state.velocity.x *
+          PassingEvaluationService.EVAL.OFFSIDE_LOOKAHEAD_SECONDS,
+      y:
+        receiver.state.position.y +
+        receiver.state.velocity.y *
+          PassingEvaluationService.EVAL.OFFSIDE_LOOKAHEAD_SECONDS,
+    };
+    if (
+      OffsideService.isOffsidePosition(
+        receiverAtRelease,
+        context.ball.position,
+        context.attackingDirection,
+        context.opponents,
+        -1,
+      )
+    ) {
+      return -100;
+    }
 
     const E = PassingEvaluationService.EVAL;
     const t = context.tactics;

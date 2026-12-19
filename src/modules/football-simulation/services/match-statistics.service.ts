@@ -85,6 +85,36 @@ export class MatchStatisticsService {
     this.getTeamStatistics(match, teamId).passFailures[kind][reason]++;
   }
 
+  static recordOffside(
+    match: MatchState,
+    attackingTeamId: string,
+    playerId: string,
+    defensiveLinePlayerIds: string[],
+    lastDefenderId: string,
+  ): void {
+    this.getTeamStatistics(match, attackingTeamId).offsides++;
+
+    const attacker = match.statistics.players[playerId];
+    if (!attacker) {
+      throw new Error(`Missing match statistics for offside player: ${playerId}`);
+    }
+    attacker.offsides++;
+
+    for (const defenderId of new Set(defensiveLinePlayerIds)) {
+      const defender = match.statistics.players[defenderId];
+      if (!defender) {
+        throw new Error(`Missing match statistics for defender: ${defenderId}`);
+      }
+      defender.offsidesForced++;
+    }
+
+    const lastDefender = match.statistics.players[lastDefenderId];
+    if (!lastDefender) {
+      throw new Error(`Missing match statistics for last defender: ${lastDefenderId}`);
+    }
+    lastDefender.offsidesAsLastDefender++;
+  }
+
   // Compares the evaluator's predicted completion with the real outcome.
   static recordPassPrediction(
     match: MatchState,

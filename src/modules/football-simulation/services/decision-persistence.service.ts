@@ -4,6 +4,7 @@ import type {
 } from "../types/decision.types.js";
 import { debugLog } from "../utils/debug-log.js";
 import type { DecisionMemory } from "../types/decision-memory.types.js";
+import { OffsideService } from "./offside.service.js";
 import { WorkRateService } from "./work-rate.service.js";
 
 export class DecisionPersistenceService {
@@ -67,6 +68,26 @@ export class DecisionPersistenceService {
     // Decision has expired.
     if (context.tick >= expiresAtTick) {
       return true;
+    }
+
+    if (
+      context.phase === "ATTACKING" &&
+      decision.targetPosition &&
+      ["MOVE", "SUPPORT", "MAKE_RUN"].includes(decision.action)
+    ) {
+      const sign =
+        context.attackingDirection === "LEFT_TO_RIGHT" ? 1 : -1;
+      const offsideLineX = OffsideService.getEffectiveOffsideLineX(
+        context.ball.position,
+        context.attackingDirection,
+        context.opponents,
+      );
+      const targetMargin =
+        (offsideLineX - decision.targetPosition.x) * sign;
+
+      if (targetMargin < OffsideService.ONSIDE_MOVEMENT_MARGIN) {
+        return true;
+      }
     }
 
     // reaccess block 

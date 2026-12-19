@@ -68,6 +68,8 @@ import { CrossEvaluationService } from "./cross-evaluation.service.js";
 import { AerialDuelService } from "./aerial-duel.service.js";
 import { RefereeService } from "./referee.service.js";
 import { FoulRestartService } from "./foul-restart.service.js";
+import { OffsideService } from "./offside.service.js";
+import type { OffsideCandidateSnapshot } from "./offside.service.js";
 
 
 interface PendingPass {
@@ -78,6 +80,7 @@ interface PendingPass {
   kind: PassKind;
   miscontrolledPlayerIds: Set<string>;
   predicted?: number | undefined;
+  offsideCandidates?: Map<string, OffsideCandidateSnapshot> | undefined;
 }
 
 interface PendingShot {
@@ -142,6 +145,7 @@ export class MatchActionService {
 
   private static readonly PASS_GRACE_TICKS = 6;
   private static readonly PASS_GRACE_RADIUS = 3;
+  private static readonly MAX_OFFSIDE_PASS_AGE_TICKS = 60;
 
   private static readonly ASSIST_WINDOW_TICKS = 200;
   private static readonly SHOT_WINDOW_TICKS = 200;
@@ -230,6 +234,11 @@ export class MatchActionService {
     }
 
     this.updateControlledBall(match);
+    if (match.restart) {
+      this.updatePossessionFlags(match);
+      this.trackPossessionChange(match);
+      return match;
+    }
 
     const previousBallPosition = { ...match.ball.position };
     const previousBallHeight = match.ball.height;
@@ -261,8 +270,14 @@ export class MatchActionService {
     ];
     this.shuffle(keepers);
     for (const run of keepers) run();
+    this.invalidateOffsideCandidatesAfterOpponentTouch(match);
 
     this.receiveFreeBall(match);
+    if (match.restart) {
+      this.updatePossessionFlags(match);
+      this.trackPossessionChange(match);
+      return match;
+    }
     this.assessShotBlocks(match);
     const planned: PlannedAction[] = [
       ...this.planOutfieldActions(
@@ -394,7 +409,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
   const d = this.shotBlock.computeDeflection(match.ball);
   this.ballInteraction.deflectBall(match.ball, d.direction, d.speed, d.verticalSpeed);
   MatchStatisticsService.recordBlock(match, blocker.player.id);
-  match.ball.lastTouchTeamId = team.id;
+  this.setLastTouchTeamId(match, team.id);
   
   this.lockOut(match, blocker.player.id);
   this.pendingShots.delete(match.id);
@@ -682,7 +697,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       }
 
       if (match.ball.possessionPlayerId === player.id) {
-        this.resolvePendingPass(match, player.id);
+        if (this.resolvePendingPass(match, player.id)) return;
       }
     }
   }
@@ -732,7 +747,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       this.ballInteraction.updateControlledBall(winner.state, match.ball);
       this.grantPossessionShield(match, winner.player.id);
       winner.state.currentAction = "IDLE";
-      this.resolvePendingPass(match, winner.player.id);
+      if (this.resolvePendingPass(match, winner.player.id)) return true;
       return true;
     }
 
@@ -744,7 +759,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       distanceToGoal <= 18 &&
       Math.abs(winner.state.position.y - context.goalPosition.y) <= 12;
 
-    this.resolvePendingPass(match, winner.player.id);
+    if (this.resolvePendingPass(match, winner.player.id)) return true;
 
     if (insideHeadingRange) {
       this.ballInteraction.assignPossession(
@@ -825,7 +840,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       forwardTeammate ? 1.2 : 4.5,
     );
     match.ball.height = Math.max(0.35, contactHeight * 0.65);
-    match.ball.lastTouchTeamId = winner.teamId;
+    this.setLastTouchTeamId(match, winner.teamId);
   }
 
   private updateGoalkeeper(
@@ -1010,9 +1025,23 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
   ): void {
     const teammates = this.getDecisionPlayers(team, teamState)
       .filter(({ player }) => player.id !== goalkeeper.id);
+    const opponents =
+      team.id === match.homeTeam.id
+        ? this.getDecisionPlayers(match.awayTeam, match.awayTeamState)
+        : this.getDecisionPlayers(match.homeTeam, match.homeTeamState);
+    const eligibleTeammates = teammates.filter(
+      ({ state }) =>
+        !OffsideService.isOffsidePosition(
+          state.position,
+          match.ball.position,
+          context.attackingDirection,
+          opponents,
+          -1,
+        ),
+    );
     const target = this.goalkeeperDistribution.selectDistributionTarget(
       state.position,
-      teammates,
+      eligibleTeammates,
     );
 
     if (!target) {
@@ -1032,7 +1061,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       );
 
       if (released) {
-        match.ball.lastTouchTeamId = team.id;
+        this.setLastTouchTeamId(match, team.id);
         this.lockOut(match, goalkeeper.id);
         MatchStatisticsService.recordPass(match, team.id, goalkeeper.id, "LONG");
         this.pendingPasses.set(match.id, {
@@ -1042,6 +1071,12 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
           tick: match.tick,
           kind: "LONG",
           miscontrolledPlayerIds: new Set(),
+          offsideCandidates: this.getOffsideCandidates(
+            match,
+            team,
+            teamState,
+            goalkeeper.id,
+          ),
         });
       }
       return;
@@ -1066,7 +1101,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     );
 
     if (result.successful) {
-      match.ball.lastTouchTeamId = team.id;
+      this.setLastTouchTeamId(match, team.id);
       this.lockOut(match, goalkeeper.id);
       const keeperKind: PassKind = target.type === "LONG" ? "LONG" : "SHORT";
 
@@ -1078,6 +1113,12 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         tick: match.tick,
         kind: keeperKind,
         miscontrolledPlayerIds: new Set(),
+        offsideCandidates: this.getOffsideCandidates(
+          match,
+          team,
+          teamState,
+          goalkeeper.id,
+        ),
       });
     }
   }
@@ -1229,30 +1270,49 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     const formation = context.formation;
     const target = decision.targetPosition;
 
-    if (!formation || !target) return decision;
+    if (!target) return decision;
 
-    const isChaser = TacticsService.isChaser(formation.ballRank, context.tactics);
+    let constrainedTarget = target;
+    if (formation) {
+      const isChaser = TacticsService.isChaser(
+        formation.ballRank,
+        context.tactics,
+      );
 
-    if (isChaser && context.phase === "TRANSITION") return decision;
+      if (!(isChaser && context.phase === "TRANSITION")) {
+        const roam = formation.roamRadius * (isChaser ? 1.6 : 1);
+        const distance = PitchService.getDistance(
+          constrainedTarget,
+          formation.shapePosition,
+        );
 
-    const roam = formation.roamRadius * (isChaser ? 1.6 : 1);
-    const distance = PitchService.getDistance(target, formation.shapePosition);
+        if (distance > roam) {
+          const ratio = roam / distance;
+          constrainedTarget = {
+            x:
+              formation.shapePosition.x +
+              (constrainedTarget.x - formation.shapePosition.x) * ratio,
+            y:
+              formation.shapePosition.y +
+              (constrainedTarget.y - formation.shapePosition.y) * ratio,
+          };
+        }
+      }
+    }
 
-    if (distance <= roam) return decision;
+    if (
+      context.phase === "ATTACKING" &&
+      ["MOVE", "SUPPORT", "MAKE_RUN"].includes(decision.action)
+    ) {
+      constrainedTarget = OffsideService.clampTargetOnside(
+        constrainedTarget,
+        context.ball.position,
+        context.attackingDirection,
+        context.opponents,
+      );
+    }
 
-    const ratio = roam / distance;
-
-    return {
-      ...decision,
-      targetPosition: {
-        x:
-          formation.shapePosition.x +
-          (target.x - formation.shapePosition.x) * ratio,
-        y:
-          formation.shapePosition.y +
-          (target.y - formation.shapePosition.y) * ratio,
-      },
-    };
+    return { ...decision, targetPosition: constrainedTarget };
   }
 
   private executeDecision(
@@ -1330,13 +1390,34 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
 
       case "PASS":
       case "THROUGH_BALL":
-      case "LONG_BALL":
+      case "LONG_BALL": {
         if (this.mustKeepBall(match, player.id, context)) {
           this.carryAndReassess(player, state, context);
           return;
         }
+
+        const receiver = decision.targetPlayerId
+          ? context.teammates.find(
+              (teammate) =>
+                teammate.player.id === decision.targetPlayerId,
+            )
+          : undefined;
+        if (
+          receiver &&
+          OffsideService.isOffsidePosition(
+            receiver.state.position,
+            match.ball.position,
+            context.attackingDirection,
+            context.opponents,
+          )
+        ) {
+          this.carryAndReassess(player, state, context);
+          return;
+        }
+
         this.executePass(match, team, teamState, player, state, context, decision);
         return;
+      }
 
       case "CROSS":
         if (this.mustKeepBall(match, player.id, context)) {
@@ -1424,7 +1505,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       return;
     }
 
-    match.ball.lastTouchTeamId = team.id;
+    this.setLastTouchTeamId(match, team.id);
     this.lockOut(match, player.id);
     state.currentAction = "PASSING";
 
@@ -1441,6 +1522,12 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       kind: passType,
       miscontrolledPlayerIds: new Set(),
       predicted,
+      offsideCandidates: this.getOffsideCandidates(
+        match,
+        team,
+        teamState,
+        player.id,
+      ),
     });
   }
 
@@ -1505,6 +1592,12 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       tick: match.tick,
       kind: "CROSS",
       miscontrolledPlayerIds: new Set(),
+      offsideCandidates: this.getOffsideCandidates(
+        match,
+        team,
+        this.getTeamState(match, team.id),
+        player.id,
+      ),
     });
   }
 
@@ -1537,7 +1630,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       context.opponents.map((opponent) => opponent.state),
     );
     if (result.successful) {
-      match.ball.lastTouchTeamId = team.id;
+      this.setLastTouchTeamId(match, team.id);
       this.lockOut(match, player.id);
       state.currentAction = "SHOOTING";
 
@@ -1939,7 +2032,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     match.ball.spin = 0;
     match.ball.possessionPlayerId = null;
     match.ball.possessionTeamId = null;
-    match.ball.lastTouchTeamId = fouledTeamId;
+    this.setLastTouchTeamId(match, fouledTeamId);
     match.restart = {
       type: restart.type,
       teamId: fouledTeamId,
@@ -1978,7 +2071,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
           this.random() * (D.LOOSE_BALL_MAX_SPEED - D.LOOSE_BALL_MIN_SPEED);
 
         this.ballInteraction.deflectBall(match.ball, direction, speed);
-        match.ball.lastTouchTeamId = teamId;
+        this.setLastTouchTeamId(match, teamId);
         this.lockOut(match, carrier.player.id);
         this.drainStamina(carrier.state, D.STAMINA_COST_DISPOSSESSED);
         return;
@@ -2029,9 +2122,9 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
   private resolvePendingPass(
     match: MatchState,
     receiverId: string,
-  ): void {
+  ): boolean {
     const pending = this.pendingPasses.get(match.id);
-    if (!pending) return;
+    if (!pending) return false;
 
     if (receiverId === pending.passerId) {
       const reason: PassFailureReason =
@@ -2054,10 +2147,65 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       );
       this.pendingPasses.delete(match.id);
       this.clearPassContestTicks(match.id);
-      return;
+      return false;
     }
 
     const receiverTeamId = this.getPlayerTeamId(match, receiverId);
+    const offsideCandidate =
+      match.ball.lastTouchTeamId === pending.teamId &&
+      match.tick - pending.tick <= MatchActionService.MAX_OFFSIDE_PASS_AGE_TICKS
+        ? pending.offsideCandidates?.get(receiverId)
+        : undefined;
+    if (receiverTeamId === pending.teamId && offsideCandidate) {
+      const receiver = this.findPlayer(match, receiverId);
+      if (!receiver) {
+        throw new Error(`Missing offside player state: ${receiverId}`);
+      }
+
+      const defendingTeamId =
+        pending.teamId === match.homeTeam.id
+          ? match.awayTeam.id
+          : match.homeTeam.id;
+      const position = { ...receiver.state.position };
+      MatchStatisticsService.recordPassFailure(
+        match,
+        pending.teamId,
+        pending.kind,
+        "OFFSIDE",
+      );
+      this.recordPrediction(match, pending, false, "OFFSIDE");
+      MatchStatisticsService.recordOffside(
+        match,
+        pending.teamId,
+        receiverId,
+        offsideCandidate.defensiveLinePlayerIds,
+        offsideCandidate.lastDefenderId,
+      );
+      match.events.push({
+        type: "OFFSIDE",
+        tick: match.tick,
+        minute: match.clock.minute,
+        second: match.clock.second,
+        teamId: pending.teamId,
+        playerId: receiverId,
+        defendingTeamId,
+        position,
+      });
+
+      this.pendingPasses.delete(match.id);
+      this.lastCompletedPasses.delete(match.id);
+      this.clearPassContestTicks(match.id);
+      this.resetBall(match);
+      match.ball.position = position;
+      match.restart = {
+        type: "FREE_KICK",
+        teamId: defendingTeamId,
+        position,
+        indirect: true,
+      };
+      this.updatePossessionFlags(match);
+      return true;
+    }
 
     if (receiverTeamId === pending.teamId) {
       this.recordPrediction(match, pending, true);
@@ -2114,6 +2262,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
 
     this.pendingPasses.delete(match.id);
     this.clearPassContestTicks(match.id);
+    return false;
   }
 
   private recordPrediction(
@@ -2159,6 +2308,66 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       const state = teamState.playerStates[player.id];
       return state && !state.sentOff ? [{ player, state }] : [];
     });
+  }
+
+  private getTeamState(
+    match: MatchState,
+    teamId: string,
+  ): TeamMatchState {
+    if (teamId === match.homeTeam.id) return match.homeTeamState;
+    if (teamId === match.awayTeam.id) return match.awayTeamState;
+    throw new Error(`Unknown team: ${teamId}`);
+  }
+
+  private setLastTouchTeamId(match: MatchState, teamId: string): void {
+    const pending = this.pendingPasses.get(match.id);
+    if (pending && pending.teamId !== teamId) {
+      pending.offsideCandidates = undefined;
+    }
+
+    match.ball.lastTouchTeamId = teamId;
+  }
+
+  private invalidateOffsideCandidatesAfterOpponentTouch(
+    match: MatchState,
+  ): void {
+    const pending = this.pendingPasses.get(match.id);
+    if (pending && match.ball.lastTouchTeamId !== pending.teamId) {
+      pending.offsideCandidates = undefined;
+    }
+  }
+
+  private getOffsideCandidates(
+    match: MatchState,
+    team: Team,
+    teamState: TeamMatchState,
+    passerId: string,
+  ): Map<string, OffsideCandidateSnapshot> {
+    const isHome = team.id === match.homeTeam.id;
+    const defendingTeam = isHome ? match.awayTeam : match.homeTeam;
+    const defendingState = isHome
+      ? match.awayTeamState
+      : match.homeTeamState;
+    const direction = isHome ? match.homeDirection : match.awayDirection;
+    const defensiveLine = this.getDecisionPlayers(
+      defendingTeam,
+      defendingState,
+    ).filter(({ player }) =>
+      player.position === "CB" ||
+      player.position === "LB" ||
+      player.position === "RB" ||
+      (defendingTeam.formation.name === "3-4-3" &&
+        (player.position === "LAM" || player.position === "RAM")),
+    );
+
+    return OffsideService.findCandidates(
+      this.getDecisionPlayers(team, teamState),
+      passerId,
+      match.ball.position,
+      direction,
+      this.getDecisionPlayers(defendingTeam, defendingState),
+      defensiveLine,
+    );
   }
 
   private findPlayer(
@@ -2688,7 +2897,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       );
     }
 
-    match.ball.lastTouchTeamId = team.id;
+    this.setLastTouchTeamId(match, team.id);
     this.lockOut(match, taker.id);
     takerState.currentAction = "PASSING";
     MatchStatisticsService.recordPass(match, team.id, taker.id, "SHORT");
@@ -2729,6 +2938,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
 
     if (
       restart.type === "FREE_KICK" &&
+      !restart.indirect &&
       this.shouldShootFreeKick(taker, takerState, context.goalPosition)
     ) {
       const executionSkill =
@@ -2755,12 +2965,16 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     const targets = zones
       .map((zone) => ({
         zone,
-        score: this.crossEvaluation.evaluate(context, {
-          action: "CROSS",
-          score: 0,
-          targetPosition: zone.point,
-          reasoning: ["Set-piece delivery"],
-        }),
+        score: this.crossEvaluation.evaluate(
+          context,
+          {
+            action: "CROSS",
+            score: 0,
+            targetPosition: zone.point,
+            reasoning: ["Set-piece delivery"],
+          },
+          restart.type === "CORNER",
+        ),
       }))
       .sort((a, b) => b.score - a.score);
 
@@ -2850,7 +3064,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     );
 
     if (fallbackPass.successful) {
-      match.ball.lastTouchTeamId = team.id;
+      this.setLastTouchTeamId(match, team.id);
       this.lockOut(match, taker.id);
       takerState.currentAction = "PASSING";
       MatchStatisticsService.recordPass(match, team.id, taker.id, "SHORT");
@@ -2861,6 +3075,10 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         tick: match.tick,
         kind: "SHORT",
         miscontrolledPlayerIds: new Set(),
+        offsideCandidates:
+          restart.type === "FREE_KICK"
+            ? this.getOffsideCandidates(match, team, teamState, taker.id)
+            : undefined,
       });
       return;
     }
@@ -2874,7 +3092,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
   }
 }
 
-    match.ball.lastTouchTeamId = team.id;
+    this.setLastTouchTeamId(match, team.id);
     this.lockOut(match, taker.id);
     takerState.currentAction = "PASSING";
     const receiver = this.getDecisionPlayers(team, teamState)
@@ -2897,6 +3115,10 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       tick: match.tick,
       kind: "CROSS",
       miscontrolledPlayerIds: new Set(),
+      offsideCandidates:
+        restart.type === "FREE_KICK"
+          ? this.getOffsideCandidates(match, team, teamState, taker.id)
+          : undefined,
     });
   }
 
