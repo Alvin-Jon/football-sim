@@ -30,13 +30,17 @@ derives injury proneness from stamina; these values are not yet used by gameplay
 | **Passing** | Influences choosing passes and their execution accuracy. Short passes use passing; through balls and long balls combine passing with vision. |
 | **Shooting** | Influences choosing to shoot and foot-shot accuracy and power. |
 | **Crossing** | Influences choosing a cross and affects the cross's target error and launch speed. |
-| **Dribbling** | Influences choosing to dribble and the carrier's strength in take-on and shielding duels. |
-| **Ball control** | Influences dribbling decisions, receiving control chance, and shielding/take-on duels. |
+| **Dribbling** | Influences choosing to dribble and the carrier's strength in take-on and shielding duels. Along with ball control, it improves carrying speed and reduces heavy-touch risk. |
+| **Ball control** | Influences dribbling decisions, receiving control chance, and shielding/take-on duels. Along with dribbling, it improves carrying speed and reduces heavy-touch risk. |
 | **Tackling** | Influences tackle decisions and defensive duel success; it also affects the chance of winning a clean tackle. |
 | **Heading** | Contributes to aerial-contest strength and controls headed-shot accuracy and power. It also affects the aim and pace of headed clearances. |
 | **Work rate** | Scales tackle cooldowns and defensive decision re-evaluation intervals; higher work rate shortens them. It also increases the score for tracking back. |
 | **Set piece** | Combined with crossing for corner delivery, with crossing and passing for free-kick delivery, and with shooting for penalty execution. It also helps select a penalty taker; the team's configured set-piece taker remains preferred for corners and free kicks when available. |
 | **Long balls** | Not an active attribute; it is commented out in the player-attribute type. Long-ball execution currently uses passing and vision. |
+
+Dribble attempts are opened when a dribbling carrier runs toward a defender within 6 metres and a 45-degree forward cone. A resolved attempt is won when the carrier keeps possession and gets more than 3 metres ahead of that defender, or beats a defender in a take-on duel. Losing possession to the defending team counts as an attempt without a win. Attempts abandoned by a pass, shot, or defender backing off expire uncounted. Heavy touches are tracked separately; pressured heavy touches can join an open attempt, but a heavy touch while waiting to release the ball is not a take-on attempt.
+
+Proximity-only take-ons add a small rating impact: +0.05 to the duel component for a win and -0.05 for a loss, before the player's role weight and final rating conversion. Attempts already represented by a take-on duel or pressured-heavy-touch rating are excluded from this extra impact.
 
 ## Mental
 
@@ -46,7 +50,7 @@ derives injury proneness from stamina; these values are not yet used by gameplay
 | **Decisions** | Influences action scores, including passing, shooting, crossing, and tackling. It also contributes to receiving control, interception, and defensive-recovery evaluations. |
 | **Positioning** | Helps choose movement and defensive actions. It also contributes to interception and pass-lane chances, shot blocking, aerial contests, and goalkeeper save chance. |
 | **Anticipation** | Improves pressing, tackling, marking, and interception evaluations. It also improves reaction time and chances in interceptions, receiving, shot blocking, and aerial contests. |
-| **Composure** | Improves shot accuracy, receiving control, and pass accuracy under pressure. It also affects the calculated time a player holds the ball before releasing it. |
+| **Composure** | Improves shot accuracy, receiving control, and pass accuracy under pressure. It also affects ball-holding time and contributes to the carrier's take-on and shielding duel rating. |
 | **Aggression** | Encourages pressing and hard-tackle decisions, lowers the threshold for committing to a tackle, and contributes when defending against a shielding carrier. It does not directly increase the clean-tackle share. |
 | **Teamwork** | Supports runs and movement, adds a small bonus to pass decisions, and contributes to coordinated pressing and defensive coverage. |
 | **Concentration** | Currently has no effective gameplay impact. It appears in a reaction-priority helper that is not called. |

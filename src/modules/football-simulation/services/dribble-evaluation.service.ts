@@ -58,7 +58,7 @@ export class DribbleEvaluationService {
     let score = 0;
 
     for (const opponent of context.opponents) {
-      const distance = this.distanceFromSegment(
+      const distance = PitchService.getDistanceFromSegment(
         opponent.state.position,
         from,
         target,
@@ -208,24 +208,4 @@ export class DribbleEvaluationService {
     return nearest;
   }
 
-  private distanceFromSegment(point: Point, start: Point, end: Point): number {
-    const dx = end.x - start.x;
-    const dy = end.y - start.y;
-    const lengthSquared = dx * dx + dy * dy;
-
-    if (lengthSquared === 0) return PitchService.getDistance(point, start);
-
-    const t = Math.max(
-      0,
-      Math.min(
-        1,
-        ((point.x - start.x) * dx + (point.y - start.y) * dy) / lengthSquared,
-      ),
-    );
-
-    return PitchService.getDistance(point, {
-      x: start.x + t * dx,
-      y: start.y + t * dy,
-    });
-  }
 }

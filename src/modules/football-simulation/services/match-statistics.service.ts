@@ -3,6 +3,8 @@ import type { PenaltyOutcome } from "../types/match.types.js";
 import {
   getPredictionBucket,
   getShotDistanceBand,
+  getXgBucket,
+  getXgotBucket,
 } from "../types/statistics.types.js";
 import type {
   DuelKind,
@@ -197,11 +199,22 @@ export class MatchStatisticsService {
     teamId: string,
     playerId: string,
     onTarget: boolean,
+    xg: number,
+    isPenalty: boolean,
   ): void {
     const team = this.getTeamStatistics(match, teamId);
     const player = match.statistics.players[playerId];
 
     team.shots++;
+    team.xg += xg;
+    if (isPenalty) {
+      team.penaltyXg += xg;
+    } else {
+      const xgBucket = team.shotsByXg[getXgBucket(xg)];
+      if (!xgBucket) throw new Error(`Missing xG bucket for value: ${xg}`);
+      xgBucket.shots++;
+      xgBucket.xgSum += xg;
+    }
 
     if (onTarget) {
       team.shotsOnTarget++;
@@ -209,6 +222,7 @@ export class MatchStatisticsService {
 
     if (player) {
       player.shots++;
+      player.xg += xg;
 
       if (onTarget) {
         player.shotsOnTarget++;
@@ -220,10 +234,17 @@ export class MatchStatisticsService {
     match: MatchState,
     teamId: string,
     scorerId?: string,
+    xg?: number,
+    isPenalty = false,
   ): void {
     const team = this.getTeamStatistics(match, teamId);
 
     team.goals++;
+    if (xg !== undefined && !isPenalty) {
+      const xgBucket = team.shotsByXg[getXgBucket(xg)];
+      if (!xgBucket) throw new Error(`Missing xG bucket for value: ${xg}`);
+      xgBucket.goals++;
+    }
 
     if (scorerId) {
       const player = match.statistics.players[scorerId];
@@ -352,6 +373,57 @@ export class MatchStatisticsService {
 
     if (player) {
       player.saves++;
+    }
+  }
+
+  static recordKeeperXgot(
+    match: MatchState,
+    defendingTeamId: string,
+    goalkeeperId: string,
+    xgot: number,
+    outcome: "SAVED" | "GOAL",
+    isPenalty: boolean,
+    keeperOutAtShot?: number,
+  ): void {
+    const team = this.getTeamStatistics(match, defendingTeamId);
+    const goalkeeper = match.statistics.players[goalkeeperId];
+    if (!goalkeeper) {
+      throw new Error(`Missing match statistics for goalkeeper: ${goalkeeperId}`);
+    }
+
+    goalkeeper.shotsOnTargetFaced++;
+    if (outcome === "SAVED") goalkeeper.shotsOnTargetSaved++;
+    if (isPenalty) goalkeeper.penaltyShotsOnTargetFaced++;
+
+    goalkeeper.xgotFaced += xgot;
+    if (xgot > 0.5) goalkeeper.bigChancesFaced++;
+    if (outcome === "SAVED" && xgot > 0.5) goalkeeper.bigSaves++;
+
+    if (isPenalty) {
+      goalkeeper.penaltyXgotFaced += xgot;
+    } else {
+      const bucket = team.shotsByXgot[getXgotBucket(xgot)];
+      if (!bucket) {
+        throw new Error(`Missing xGOT bucket for value: ${xgot}`);
+      }
+      bucket.shots++;
+      bucket.xgotSum += xgot;
+      if (outcome === "GOAL") bucket.goals++;
+    }
+
+    const prevented = xgot - (outcome === "GOAL" ? 1 : 0);
+    goalkeeper.goalsPrevented += prevented;
+
+    if (outcome === "GOAL") {
+      goalkeeper.goalsConceded++;
+      if (isPenalty) goalkeeper.penaltyGoalsConceded++;
+    }
+
+    if (isPenalty) goalkeeper.penaltyGoalsPrevented += prevented;
+
+    if (keeperOutAtShot !== undefined) {
+      goalkeeper.keeperOutAtShotSum += keeperOutAtShot;
+      goalkeeper.keeperOutAtShotCount++;
     }
   }
 
@@ -501,6 +573,49 @@ export class MatchStatisticsService {
     if (distance >= 15) player.longCarries++;
     if (distance >= 25) player.veryLongCarries++;
     if (distance > player.longestCarry) player.longestCarry = distance;
+  }
+
+  static recordHeavyTouch(match: MatchState, playerId: string): void {
+    const player = match.statistics.players[playerId];
+    if (player) player.heavyTouches++;
+  }
+
+  static recordPressuredHeavyTouchAttempt(
+    match: MatchState,
+    playerId: string,
+  ): void {
+    const player = match.statistics.players[playerId];
+    if (player) player.pressuredHeavyTouchAttempts++;
+  }
+
+  static recordPressuredHeavyTouchWin(
+    match: MatchState,
+    playerId: string,
+  ): void {
+    const player = match.statistics.players[playerId];
+    if (player) player.pressuredHeavyTouchWins++;
+  }
+
+  static recordDribbleAttempt(match: MatchState, playerId: string): void {
+    const player = match.statistics.players[playerId];
+    if (player) player.dribblesAttempted++;
+  }
+
+  static recordDribbleWin(match: MatchState, playerId: string): void {
+    const player = match.statistics.players[playerId];
+    if (player) player.dribblesWon++;
+  }
+
+  static recordProximityTakeOnResult(
+    match: MatchState,
+    playerId: string,
+    won: boolean,
+  ): void {
+    const player = match.statistics.players[playerId];
+    if (!player) return;
+
+    if (won) player.proximityTakeOnsWon++;
+    else player.proximityTakeOnsLost++;
   }
 
   static getPassingAccuracy(match: MatchState) {

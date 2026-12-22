@@ -1,4 +1,5 @@
 import { MOVEMENT_CONSTANTS } from "../constants/movement.constants.js";
+import { DRIBBLE_CONSTANTS } from "../constants/dribble.constants.js";
 
 import type { Player } from "../types/player.types.js";
 
@@ -66,10 +67,26 @@ export class PlayerMovementService {
       (1 - MIN_STAMINA_MULTIPLIER);
   }
 
+  private static getCarrySpeedMultiplier(player: Player): number {
+    const skill = this.clamp(
+      (player.attributes.dribbling * 0.5 +
+        player.attributes.ballControl * 0.5) /
+        20,
+      0,
+      1,
+    );
+
+    return (
+      DRIBBLE_CONSTANTS.CARRY_SPEED_MIN_FACTOR +
+      DRIBBLE_CONSTANTS.CARRY_SPEED_SKILL_BONUS * skill
+    );
+  }
+
   static updateMovement(
     player: Player,
     state: PlayerMatchState,
     deltaTime: number,
+    isBallCarrier: boolean,
   ): PlayerMatchState {
     if (deltaTime <= 0) {
       return state;
@@ -100,8 +117,13 @@ export class PlayerMovementService {
       if (distance > MOVEMENT_CONSTANTS.STOPPING_DISTANCE) {
         const normalizedDirection = this.normalize(direction);
 
+        const carrySpeedMultiplier =
+          isBallCarrier && state.currentAction === "DRIBBLING"
+            ? this.getCarrySpeedMultiplier(player)
+            : 1;
         const maximumSpeed =
           this.getMaximumSpeed(player) *
+          carrySpeedMultiplier *
           this.getStaminaMultiplier(state.stamina);
 
         const desiredSpeed = Math.min(

@@ -62,7 +62,7 @@ const ROLE_WEIGHTS: Record<PlayerRole, RoleWeights> = {
 };
 
 const TEAM_WEIGHTS: Record<RatingRole, TeamWeights> = {
-  GOALKEEPER: { scored: 0.08, conceded: 0.22, cleanSheet: 0.7 },
+  GOALKEEPER: { scored: 0.08, conceded: 0, cleanSheet: 0 },
   CENTRE_BACK: { scored: 0.12, conceded: 0.25, cleanSheet: 0.6 },
   FULL_BACK: { scored: 0.15, conceded: 0.22, cleanSheet: 0.5 },
   DEFENSIVE_MID: { scored: 0.15, conceded: 0.2, cleanSheet: 0.4 },
@@ -98,6 +98,7 @@ export class MatchRatingService {
   private static readonly PASS_SURPLUS_VALUE = 0.02;
   private static readonly PASS_IMPACT_LIMIT = 0.6;
   private static readonly FALLBACK_PASS_RATE = 0.7;
+  private static readonly PROXIMITY_TAKE_ON_VALUE = 0.05;
 
   // --- Defending ---------------------------------------------------------
 
@@ -111,6 +112,8 @@ export class MatchRatingService {
   private static readonly FALLBACK_CONVERSION = 0.12;
   private static readonly BLOCK_VALUE_MIN = 0.15;
   private static readonly BLOCK_VALUE_MAX = 0.6;
+  private static readonly GOALS_PREVENTED_CAP = 1.5;
+  private static readonly SAVE_VALUE = 0.03;
 
   static ratePlayer(match: MatchState, playerId: string): PlayerMatchRating {
     const player = [...match.homeTeam.players, ...match.awayTeam.players].find(
@@ -274,13 +277,15 @@ export class MatchRatingService {
 
     const duels = this.clamp(
       this.getDuelImpact(stats.duelBreakdown.TAKE_ON) +
-        this.getDuelImpact(stats.duelBreakdown.SHIELD),
+        this.getDuelImpact(stats.duelBreakdown.SHIELD) +
+        this.getHeavyTouchDribbleImpact(stats) +
+        this.getProximityTakeOnImpact(stats),
       -1,
       1,
     );
 
     const goalkeeping = isKeeper
-      ? this.getGoalkeepingImpact(own, stats)
+      ? this.getGoalkeepingImpact(stats)
       : 0;
 
     const teamResult = this.getTeamResult(role, own, opposition);
@@ -355,7 +360,9 @@ export class MatchRatingService {
     const resultValue =
       MatchRatingService.RESULT_VALUE *
       this.clamp(
-        (scored - conceded) / MatchRatingService.FULL_RESULT_MARGIN,
+        role === "GOALKEEPER"
+          ? Math.sign(own.goals - opposition.goals)
+          : (scored - conceded) / MatchRatingService.FULL_RESULT_MARGIN,
         -1,
         1,
       );
@@ -438,17 +445,34 @@ export class MatchRatingService {
     return duel.kept * 0.18 - duel.dispossessed * 0.2 - duel.loose * 0.1;
   }
 
-  // Saves above what the keeper was expected to make. Goals conceded and
-  // clean sheets are handled in the team result, so they are not counted twice.
-  private static getGoalkeepingImpact(
-    team: MatchState["statistics"]["home"],
+  private static getHeavyTouchDribbleImpact(
     stats: PlayerMatchStatistics,
   ): number {
-    const expectedSaves = team.saveRollChanceSum;
+    const attempts = stats.pressuredHeavyTouchAttempts;
+    const wins = Math.min(attempts, stats.pressuredHeavyTouchWins);
 
+    return wins * 0.18 - (attempts - wins) * 0.2;
+  }
+
+  private static getProximityTakeOnImpact(
+    stats: PlayerMatchStatistics,
+  ): number {
     return (
-      (stats.saves - expectedSaves) * 0.5 +
-      stats.saves * 0.05 +
+      stats.proximityTakeOnsWon - stats.proximityTakeOnsLost
+    ) * MatchRatingService.PROXIMITY_TAKE_ON_VALUE;
+  }
+
+  // Saves above what the keeper was expected to make. Goals conceded and
+  // clean sheets are handled in the team result, so they are not counted twice.
+  private static getGoalkeepingImpact(stats: PlayerMatchStatistics): number {
+    const goalsPrevented = this.clamp(
+      stats.goalsPrevented,
+      -MatchRatingService.GOALS_PREVENTED_CAP,
+      MatchRatingService.GOALS_PREVENTED_CAP,
+    );
+    return (
+      goalsPrevented +
+      stats.saves * MatchRatingService.SAVE_VALUE +
       stats.interceptions * 0.03
     );
   }

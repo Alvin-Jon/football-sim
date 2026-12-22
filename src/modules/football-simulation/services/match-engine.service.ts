@@ -65,6 +65,7 @@ export class MatchEngineService {
     team: Team,
     playerStates: MatchState["homeTeamState"]["playerStates"],
     deltaTime: number,
+    ballCarrierId: string | null,
   ) {
     const updatedStates = { ...playerStates };
 
@@ -77,6 +78,7 @@ export class MatchEngineService {
         player,
         state,
         deltaTime,
+        player.id === ballCarrierId,
       );
 
       updatedState = PlayerStaminaService.updateStamina(
@@ -169,12 +171,14 @@ export class MatchEngineService {
       match.homeTeam,
       match.homeTeamState.playerStates,
       deltaTime,
+      match.ball.possessionPlayerId,
     );
 
     const awayPlayerStates = this.updateTeam(
       match.awayTeam,
       match.awayTeamState.playerStates,
       deltaTime,
+      match.ball.possessionPlayerId,
     );
 
     const clock = MatchClockService.update(

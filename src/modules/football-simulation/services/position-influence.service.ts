@@ -35,7 +35,7 @@ export class PositionInfluenceService {
     FULL_BACK: {
       PASS: 4,
       THROUGH_BALL: -4,
-      CROSS: 8,
+      CROSS: 12,
       DRIBBLE: -2,
       SHOOT: -8,
       MAKE_RUN: -2,

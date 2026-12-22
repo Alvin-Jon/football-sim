@@ -31,6 +31,32 @@ export class PitchService {
     return Math.hypot(b.x - a.x, b.y - a.y);
   }
 
+  static getDistanceFromSegment(
+    point: Vector2D,
+    start: Vector2D,
+    end: Vector2D,
+  ): number {
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const lengthSquared = dx * dx + dy * dy;
+
+    if (lengthSquared === 0) return this.getDistance(point, start);
+
+    const t = Math.max(
+      0,
+      Math.min(
+        1,
+        ((point.x - start.x) * dx + (point.y - start.y) * dy) /
+          lengthSquared,
+      ),
+    );
+
+    return this.getDistance(point, {
+      x: start.x + t * dx,
+      y: start.y + t * dy,
+    });
+  }
+
   static transformPosition(
     position: Vector2D,
     direction: PlayingDirection,

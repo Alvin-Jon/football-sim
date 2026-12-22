@@ -114,10 +114,11 @@ this.awayPanel.key(["down", "j"], () => {
       this.pad("CC", 4),
       this.pad("SH", 4),
       this.pad("SOT", 4),
+      this.pad("xG", 5),
       this.pad("PASS", 9),
       this.pad("TKL", 9),
       this.pad("INT", 5),
-      this.pad("DRI", 3),
+      this.pad("DRI", 5),
       this.pad("BL", 3),
       this.pad("SV", 5),
       this.pad("FC/FS", 6),
@@ -131,22 +132,22 @@ this.awayPanel.key(["down", "j"], () => {
     const rows = teamPlayers.map((player) => {
       const stats = statistics[player.id] ?? this.emptyStats();
       const rating = ratings.get(player.id);
-      const duels = stats.duelBreakdown.SHIELD.kept + stats.duelBreakdown.TAKE_ON.kept;
       if (rating === undefined) {
         throw new Error(`Missing match rating for player: ${player.id}`);
       }
 
-      return [
+      const playerRow = [
           this.pad(`${player.position} ${player.name}`, 22),
           this.pad(String(stats.goals), 3),
           this.pad(String(stats.assists), 3),
           this.pad(String(stats.chancesCreated), 4),
           this.pad(String(stats.shots), 4),
           this.pad(String(stats.shotsOnTarget), 4),
+          this.pad(stats.xg.toFixed(2), 5),
           this.pad(`${stats.passesCompleted}/${stats.passesAttempted}`, 9),
           this.pad(`${stats.tacklesWon}/${stats.tacklesAttempted}`, 9),
           this.pad(String(stats.interceptions), 5),
-          this.pad(String(duels), 3),
+          this.pad(String(stats.dribblesWon), 5),
           this.pad(String(stats.blocks), 2),
           this.pad(String(stats.saves), 5),
           this.pad(`${stats.foulsCommitted}/${stats.foulsSuffered}`, 6),
@@ -154,6 +155,7 @@ this.awayPanel.key(["down", "j"], () => {
           this.pad(String(stats.offsides), 3),
           this.colorRating(rating),
         ].join(" ");
+      return playerRow;
     });
 
     return [

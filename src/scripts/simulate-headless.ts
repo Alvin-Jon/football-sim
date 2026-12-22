@@ -9,6 +9,8 @@ import {
   KEEPER_SHOT_OUTCOMES,
   PREDICTION_BUCKETS,
   SHOT_DISTANCE_BANDS,
+  XG_BUCKETS,
+  XGOT_BUCKETS,
 } from "../modules/football-simulation/types/statistics.types.js";
 import type {
   CarrierDuelStats,
@@ -44,6 +46,7 @@ interface Totals {
   passesAttempted: number;
   passesCompleted: number;
   shots: number;
+  xg: number;
   goals: number;
   tacklesAttempted: number;
   tacklesWon: number;
@@ -57,6 +60,9 @@ interface Totals {
   longCarries: number;
   veryLongCarries: number;
   longestCarry: number;
+  dribblesAttempted: number;
+  dribblesWon: number;
+  heavyTouches: number;
   blocks: number;
   foulsCommitted: number;
   foulsSuffered: number;
@@ -89,6 +95,7 @@ const empty = (): Totals => ({
   passesAttempted: 0,
   passesCompleted: 0,
   shots: 0,
+  xg: 0,
   goals: 0,
   tacklesAttempted: 0,
   tacklesWon: 0,
@@ -102,6 +109,9 @@ const empty = (): Totals => ({
   longCarries: 0,
   veryLongCarries: 0,
   longestCarry: 0,
+  dribblesAttempted: 0,
+  dribblesWon: 0,
+  heavyTouches: 0,
   blocks:0,
   foulsCommitted: 0,
   foulsSuffered: 0,
@@ -166,7 +176,11 @@ interface SideTotals {
   interceptionsMade: number;
   tackles: number;
   shots: number;
+  xg: number;
+  penaltyXg: number;
   goals: number;
+  dribblesAttempted: number;
+  dribblesWon: number;
 }
 
 const emptySide = (): SideTotals => ({
@@ -177,7 +191,11 @@ const emptySide = (): SideTotals => ({
   interceptionsMade: 0,
   tackles: 0,
   shots: 0,
+  xg: 0,
+  penaltyXg: 0,
   goals: 0,
+  dribblesAttempted: 0,
+  dribblesWon: 0,
 });
 
 const sides = { home: emptySide(), away: emptySide() };
@@ -195,7 +213,16 @@ function collectSides(match: Match): void {
     side.interceptionsMade += stats.interceptions;
     side.tackles += stats.tacklesAttempted;
     side.shots += stats.shots;
+    side.xg += stats.xg;
+    side.penaltyXg += stats.penaltyXg;
     side.goals += stats.goals;
+
+    for (const player of team.players) {
+      const playerStats = match.statistics.players[player.id];
+      if (!playerStats) continue;
+      side.dribblesAttempted += playerStats.dribblesAttempted;
+      side.dribblesWon += playerStats.dribblesWon;
+    }
 
     for (const kind of PASS_KINDS) {
       side.kinds[kind].attempted += stats.passBreakdown[kind].attempted;
@@ -225,6 +252,28 @@ function collectShotBands(match: Match): void {
   }
 }
 
+const xgCalibration = Object.fromEntries(
+  XG_BUCKETS.map((bucket) => [
+    bucket,
+    { shots: 0, goals: 0, xgSum: 0 },
+  ]),
+) as Record<string, { shots: number; goals: number; xgSum: number }>;
+
+function collectXgCalibration(match: Match): void {
+  for (const team of [match.statistics.home, match.statistics.away]) {
+    for (const bucket of XG_BUCKETS) {
+      const totals = xgCalibration[bucket];
+      const stats = team.shotsByXg[bucket];
+      if (!totals || !stats) {
+        throw new Error(`Missing xG calibration bucket: ${bucket}`);
+      }
+      totals.shots += stats.shots;
+      totals.goals += stats.goals;
+      totals.xgSum += stats.xgSum;
+    }
+  }
+}
+
 // What keepers did with shots that ended as a save or a goal.
 const keeperTotals = Object.fromEntries(
   KEEPER_SHOT_OUTCOMES.map((outcome) => [outcome, 0]),
@@ -240,6 +289,34 @@ const shotDistanceTotals = Object.fromEntries(
 ) as Record<(typeof KEEPER_SHOT_OUTCOMES)[number], number>;
 let keeperRolls = 0;
 let keeperRollChanceSum = 0;
+const xgotCalibration = Object.fromEntries(
+  XGOT_BUCKETS.map((bucket) => [
+    bucket,
+    { shots: 0, goals: 0, xgotSum: 0 },
+  ]),
+) as Record<string, { shots: number; goals: number; xgotSum: number }>;
+
+interface KeeperReport {
+  playerId: string;
+  playerName: string;
+  teamName: string;
+  appearances: number;
+  shotsOnTargetFaced: number;
+  xgotFaced: number;
+  goalsConceded: number;
+  goalsPrevented: number;
+  shotsOnTargetSaved: number;
+  bigChancesFaced: number;
+  bigSaves: number;
+  keeperOutAtShotSum: number;
+  keeperOutAtShotCount: number;
+  penaltyShotsOnTargetFaced: number;
+  penaltyXgotFaced: number;
+  penaltyGoalsConceded: number;
+  penaltyGoalsPrevented: number;
+}
+
+const keeperReports = new Map<string, KeeperReport>();
 
 function collectKeeper(match: Match): void {
   for (const team of [match.statistics.home, match.statistics.away]) {
@@ -251,6 +328,58 @@ function collectKeeper(match: Match): void {
     }
     keeperRolls += team.saveRolls;
     keeperRollChanceSum += team.saveRollChanceSum;
+    for (const bucket of XGOT_BUCKETS) {
+      const totals = xgotCalibration[bucket];
+      const stats = team.shotsByXgot[bucket];
+      if (!totals || !stats) {
+        throw new Error(`Missing xGOT calibration bucket: ${bucket}`);
+      }
+      totals.shots += stats.shots;
+      totals.goals += stats.goals;
+      totals.xgotSum += stats.xgotSum;
+    }
+  }
+
+  for (const team of [match.homeTeam, match.awayTeam]) {
+    const goalkeeper = team.players.find((player) => player.position === "GK");
+    if (!goalkeeper) continue;
+    const stats = match.statistics.players[goalkeeper.id];
+    if (!stats) continue;
+
+    const report = keeperReports.get(goalkeeper.id) ?? {
+      playerId: goalkeeper.id,
+      playerName: goalkeeper.name,
+      teamName: team.name,
+      appearances: 0,
+      shotsOnTargetFaced: 0,
+      xgotFaced: 0,
+      goalsConceded: 0,
+      goalsPrevented: 0,
+      shotsOnTargetSaved: 0,
+      bigChancesFaced: 0,
+      bigSaves: 0,
+      keeperOutAtShotSum: 0,
+      keeperOutAtShotCount: 0,
+      penaltyShotsOnTargetFaced: 0,
+      penaltyXgotFaced: 0,
+      penaltyGoalsConceded: 0,
+      penaltyGoalsPrevented: 0,
+    };
+    report.appearances++;
+    report.shotsOnTargetFaced += stats.shotsOnTargetFaced;
+    report.xgotFaced += stats.xgotFaced;
+    report.goalsConceded += stats.goalsConceded;
+    report.goalsPrevented += stats.goalsPrevented;
+    report.shotsOnTargetSaved += stats.shotsOnTargetSaved;
+    report.bigChancesFaced += stats.bigChancesFaced;
+    report.bigSaves += stats.bigSaves;
+    report.keeperOutAtShotSum += stats.keeperOutAtShotSum;
+    report.keeperOutAtShotCount += stats.keeperOutAtShotCount;
+    report.penaltyShotsOnTargetFaced += stats.penaltyShotsOnTargetFaced;
+    report.penaltyXgotFaced += stats.penaltyXgotFaced;
+    report.penaltyGoalsConceded += stats.penaltyGoalsConceded;
+    report.penaltyGoalsPrevented += stats.penaltyGoalsPrevented;
+    keeperReports.set(goalkeeper.id, report);
   }
 }
 
@@ -358,6 +487,7 @@ function add(totals: Totals, stats: Match["statistics"]["players"][string]): voi
   totals.passesAttempted += stats.passesAttempted;
   totals.passesCompleted += stats.passesCompleted;
   totals.shots += stats.shots;
+  totals.xg += stats.xg;
   totals.goals += stats.goals;
   totals.tacklesAttempted += stats.tacklesAttempted;
   totals.tacklesWon += stats.tacklesWon;
@@ -369,6 +499,9 @@ function add(totals: Totals, stats: Match["statistics"]["players"][string]): voi
   totals.longCarries += stats.longCarries;
   totals.veryLongCarries += stats.veryLongCarries;
   totals.longestCarry = Math.max(totals.longestCarry, stats.longestCarry);
+  totals.dribblesAttempted += stats.dribblesAttempted;
+  totals.dribblesWon += stats.dribblesWon;
+  totals.heavyTouches += stats.heavyTouches;
   totals.blocks += stats.blocks;
   totals.foulsCommitted += stats.foulsCommitted;
   totals.foulsSuffered += stats.foulsSuffered;
@@ -427,6 +560,7 @@ for (let index = 0; index < MATCHES; index++) {
   collectKeeper(match);
   collectSides(match);
   collectShotBands(match);
+  collectXgCalibration(match);
 
   const { home, away } = match.statistics;
   const homeDuels = sumDuels(home.duelBreakdown);
@@ -443,6 +577,7 @@ for (let index = 0; index < MATCHES; index++) {
     score: `${home.goals}-${away.goals}`,
     shots: `${home.shots}-${away.shots}`,
     onTarget: `${home.shotsOnTarget}-${away.shotsOnTarget}`,
+    xG: `${home.xg.toFixed(2)}-${away.xg.toFixed(2)}`,
     passes: `${home.passesAttempted}-${away.passesAttempted}`,
     accuracy: `${pct(home.passesCompleted, home.passesAttempted)}-${pct(away.passesCompleted, away.passesAttempted)}`,
     interceptions: `${home.interceptions}-${away.interceptions}`,
@@ -462,6 +597,37 @@ for (let index = 0; index < MATCHES; index++) {
 console.log("\nPER MATCH (home-away)");
 console.table(matchRows);
 
+console.log("\nXG BY TEAM PER MATCH");
+console.table(
+  [sides.home, sides.away].map((side) => ({
+    team: side.label,
+    matches: side.matches,
+    shots: side.shots,
+    goals: side.goals,
+    xG: side.xg.toFixed(2),
+    "open-play xG": (side.xg - side.penaltyXg).toFixed(2),
+    "penalty xG": side.penaltyXg.toFixed(2),
+    "xG/match": (side.xg / Math.max(1, side.matches)).toFixed(2),
+  })),
+);
+
+console.log("\nOPEN-PLAY XG CALIBRATION (by predicted probability)");
+console.table(
+  XG_BUCKETS.map((bucket) => {
+    const stats = xgCalibration[bucket];
+    if (!stats) throw new Error(`Missing xG calibration bucket: ${bucket}`);
+    return {
+      xG: bucket,
+      shots: stats.shots,
+      "mean predicted": stats.shots
+        ? (stats.xgSum / stats.shots).toFixed(3)
+        : "-",
+      goals: stats.goals,
+      "actual goal rate": pct(stats.goals, stats.shots),
+    };
+  }).filter((row) => row.shots > 0),
+);
+
 console.log("\nPER PLAYER, AVERAGED OVER ALL MATCHES (by position)");
 console.table(
   [...byRole.entries()].map(([role, t]) => ({
@@ -470,6 +636,7 @@ console.table(
     "passes/player": Math.round(t.passesAttempted / t.players),
     "pass %": pct(t.passesCompleted, t.passesAttempted),
     "shots/player": (t.shots / t.players).toFixed(1),
+    "xG/player": (t.xg / t.players).toFixed(2),
     "goals/player": (t.goals / t.players).toFixed(2),
     "tackles/player": (t.tacklesAttempted / t.players).toFixed(1),
     "int/player": (t.interceptions / t.players).toFixed(1),
@@ -525,6 +692,39 @@ console.table(
     "won %": pct(t.tacklesWon, t.tacklesAttempted),
     "loose %": pct(t.tacklesLoose, t.tacklesAttempted),
     "beaten %": pct(t.tacklesBeaten, t.tacklesAttempted),
+  })),
+);
+
+console.log(
+  "\nDRIBBLE TAKE-ONS: resolved proximity attempts plus tackle/heavy-touch events\n" +
+    "Proximity attempts abandoned by a pass, shot, or backing-off defender are omitted",
+);
+console.table(
+  [
+    ...[...byRole.entries()].map(([role, t]) => [role, t] as const),
+    ["ALL", overall] as const,
+  ].map(([role, t]) => ({
+    role,
+    attempts: t.dribblesAttempted,
+    won: t.dribblesWon,
+    "success %": pct(t.dribblesWon, t.dribblesAttempted),
+    heavyTouches: t.heavyTouches,
+  })),
+);
+
+console.log("\nDRIBBLE TAKE-ONS BY TEAM PER MATCH");
+console.table(
+  [sides.home, sides.away].map((side) => ({
+    team: side.label,
+    matches: side.matches,
+    attempts: side.dribblesAttempted,
+    "attempts/match": (
+      side.dribblesAttempted / Math.max(1, side.matches)
+    ).toFixed(1),
+    wins: side.dribblesWon,
+    "wins/match": (
+      side.dribblesWon / Math.max(1, side.matches)
+    ).toFixed(1),
   })),
 );
 
@@ -657,6 +857,64 @@ console.table(
   console.log(
     `save rolls: ${keeperRolls}, average save chance on those rolls: ` +
       `${keeperRolls === 0 ? "-" : Math.round((keeperRollChanceSum / keeperRolls) * 100) + "%"}`,
+  );
+
+  console.log("\nOPEN-PLAY XGOT CALIBRATION");
+  console.table(
+    XGOT_BUCKETS.map((bucket) => {
+      const stats = xgotCalibration[bucket];
+      if (!stats) throw new Error(`Missing xGOT calibration bucket: ${bucket}`);
+      return {
+        xGOT: bucket,
+        shots: stats.shots,
+        "mean predicted": stats.shots
+          ? (stats.xgotSum / stats.shots).toFixed(3)
+          : "-",
+        goals: stats.goals,
+        "actual goal rate": pct(stats.goals, stats.shots),
+      };
+    }).filter((row) => row.shots > 0),
+  );
+
+  const keepers = [...keeperReports.values()];
+  const totalGoalsPrevented = keepers.reduce(
+    (sum, keeper) => sum + keeper.goalsPrevented,
+    0,
+  );
+  const keeperAppearances = keepers.reduce(
+    (sum, keeper) => sum + keeper.appearances,
+    0,
+  );
+  console.log(
+    `goals prevented: ${totalGoalsPrevented.toFixed(2)} total, ` +
+      `${keeperAppearances === 0 ? "-" : (totalGoalsPrevented / keeperAppearances).toFixed(3)} per keeper appearance`,
+  );
+  console.table(
+    keepers.map((keeper) => ({
+      keeper: `${keeper.teamName} — ${keeper.playerName}`,
+      matches: keeper.appearances,
+      shotsFaced: keeper.shotsOnTargetFaced,
+      xGOT: keeper.xgotFaced.toFixed(2),
+      goals: keeper.goalsConceded,
+      goalsPrevented: keeper.goalsPrevented.toFixed(2),
+      savePct: pct(keeper.shotsOnTargetSaved, keeper.shotsOnTargetFaced),
+      expectedSavePct:
+        keeper.shotsOnTargetFaced === 0
+          ? "-"
+          : `${Math.round((1 - keeper.xgotFaced / keeper.shotsOnTargetFaced) * 100)}%`,
+      bigChances: keeper.bigChancesFaced,
+      bigSaves: keeper.bigSaves,
+      keeperOutAvg:
+        keeper.keeperOutAtShotCount === 0
+          ? "-"
+          : (
+              keeper.keeperOutAtShotSum / keeper.keeperOutAtShotCount
+            ).toFixed(2),
+      penaltyShotsFaced: keeper.penaltyShotsOnTargetFaced,
+      penaltyXGOT: keeper.penaltyXgotFaced.toFixed(2),
+      penaltyGoals: keeper.penaltyGoalsConceded,
+      penaltyGoalsPrevented: keeper.penaltyGoalsPrevented.toFixed(2),
+    })),
   );
 }
 

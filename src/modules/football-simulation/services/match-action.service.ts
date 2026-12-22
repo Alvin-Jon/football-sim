@@ -22,6 +22,7 @@ import { debugLog } from "../utils/debug-log.js";
 import { PassPredictionStore } from "../utils/pass-prediction.store.js";
 import { calculatePressure } from "../utils/pressure.utils.js";
 import { DUEL_CONSTANTS } from "../constants/duel.constants.js";
+import { DRIBBLE_CONSTANTS } from "../constants/dribble.constants.js";
 import { INTERCEPTION_CONSTANTS } from "../constants/interception.constants.js";
 import { PITCH_DIMENSIONS } from "../constants/pitch.constants.js";
 import { RECEIVING_CONSTANTS } from "../constants/receiving.constants.js";
@@ -63,6 +64,7 @@ import { chooseCarryTarget } from "../utils/carry-direction.util.js";
 import { ShotBlockService } from "./shot-block.service.js";
 import type { BlockOpportunity } from "../types/decision.types.js";
 import { WorkRateService } from "./work-rate.service.js";
+import { PositionInfluenceService } from "./position-influence.service.js";
 import { CrossingService } from "./crossing.service.js";
 import { CrossEvaluationService } from "./cross-evaluation.service.js";
 import { AerialDuelService } from "./aerial-duel.service.js";
@@ -70,6 +72,8 @@ import { RefereeService } from "./referee.service.js";
 import { FoulRestartService } from "./foul-restart.service.js";
 import { OffsideService } from "./offside.service.js";
 import type { OffsideCandidateSnapshot } from "./offside.service.js";
+import { ExpectedGoalsService } from "./expected-goals.service.js";
+import { PostShotXgService } from "./post-shot-xg.service.js";
 
 
 interface PendingPass {
@@ -83,12 +87,28 @@ interface PendingPass {
   offsideCandidates?: Map<string, OffsideCandidateSnapshot> | undefined;
 }
 
+interface PendingHeavyTouchRecovery {
+  carrierId: string;
+  teamId: string;
+  expiresAt: number;
+}
+
+interface PendingTakeOn {
+  carrierId: string;
+  teamId: string;
+  defenderId: string;
+  expiresAt: number;
+  counted: boolean;
+}
+
 interface PendingShot {
   assistPlayerId: string | null;
   shooterId: string;
   teamId: string;
   tick: number;
   onTarget: boolean;
+  xg: number;
+  xgot?: number;
   keeperDived?: boolean;
   firstDiveGap?: number;
   rollChance?: number;
@@ -190,6 +210,15 @@ export class MatchActionService {
   private readonly tackleCooldowns = new Map<string, number>();
   private readonly possessionShields = new Map<string, number>();
   private readonly possessionStarts = new Map<string, number>();
+  private readonly pendingHeavyTouchRecoveries = new Map<
+    string,
+    PendingHeavyTouchRecovery
+  >();
+  private readonly pendingTakeOns = new Map<
+    string,
+    Map<string, PendingTakeOn>
+  >();
+  private readonly waitingToRelease = new Set<string>();
   private lastHolderId: string | null = null;
   private readonly positionService = new DecisionPositionService();
   private readonly lastCompletedPasses = new Map<string, LastCompletedPass>();
@@ -225,6 +254,8 @@ export class MatchActionService {
 
   update(match: MatchState, deltaTime: number): MatchState {
     if (match.restart) {
+      this.pendingTakeOns.delete(match.id);
+      this.pendingHeavyTouchRecoveries.delete(match.id);
       this.positionPlayersForRestart(match, match.restart);
       if (this.isRestartSetupComplete(match, match.restart)) {
         this.takeRestart(match);
@@ -233,8 +264,15 @@ export class MatchActionService {
       return match;
     }
 
+    this.resolvePendingHeavyTouchRecovery(
+      match,
+      match.ball.possessionPlayerId,
+    );
+    this.resolvePendingTakeOns(match);
+
     this.updateControlledBall(match);
     if (match.restart) {
+      this.pendingTakeOns.delete(match.id);
       this.updatePossessionFlags(match);
       this.trackPossessionChange(match);
       return match;
@@ -313,6 +351,7 @@ export class MatchActionService {
     }
 
     if (!match.restart) {
+      this.maybeApplyHeavyTouch(match, deltaTime);
       this.resolvePitchBoundary(
         match,
         previousBallPosition,
@@ -322,6 +361,11 @@ export class MatchActionService {
 
     this.updatePossessionFlags(match);
     this.trackPossessionChange(match);
+    this.resolvePendingHeavyTouchRecovery(
+      match,
+      match.ball.possessionPlayerId,
+    );
+    this.updateTakeOnAttempts(match);
 
     return match;
   }
@@ -482,6 +526,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     context: DecisionContext,
   ): void {
     this.carryBall(player, state, context);
+    this.waitingToRelease.add(player.id);
     this.decisionEngine.invalidateDecision(player.id);
   }
 
@@ -555,6 +600,9 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     const holder = match.ball.possessionPlayerId;
 
     if (holder !== this.lastHolderId) {
+      if (this.lastHolderId !== null) {
+        this.waitingToRelease.delete(this.lastHolderId);
+      }
        if (this.lastHolderId !== null) {
               const previous = this.findPlayer(match, this.lastHolderId);
               const origin = this.possessionOrigins.get(this.lastHolderId);
@@ -593,6 +641,439 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
 
       this.lastHolderId = holder;
     }
+  }
+
+  private maybeApplyHeavyTouch(match: MatchState, deltaTime: number): void {
+    const playerId = match.ball.possessionPlayerId;
+    if (!playerId) return;
+
+    const carrier = this.findPlayer(match, playerId);
+    if (
+      !carrier ||
+      carrier.state.currentAction !== "DRIBBLING" ||
+      carrier.state.currentSpeed <=
+        DRIBBLE_CONSTANTS.HEAVY_TOUCH_MIN_CARRIER_SPEED ||
+      this.isShielded(match, playerId)
+    ) {
+      return;
+    }
+
+    const teamId = this.getPlayerTeamId(match, playerId);
+    const nearestOpponent = this.getNearestOpponent(
+      match,
+      teamId,
+      carrier.state.position,
+    );
+    const nearestOpponentDistance = nearestOpponent
+      ? PitchService.getDistance(
+          carrier.state.position,
+          nearestOpponent.state.position,
+        )
+      : Infinity;
+    const underPressure =
+      nearestOpponentDistance <
+      DRIBBLE_CONSTANTS.HEAVY_TOUCH_PRESSURE_DISTANCE;
+    const pressureRateMultiplier =
+      PositionInfluenceService.getRole(carrier.player.position) === "WINGER"
+        ? DRIBBLE_CONSTANTS.WINGER_HEAVY_TOUCH_PRESSURE_MULTIPLIER
+        : 1;
+    const skill = Math.max(
+      0,
+      Math.min(
+        1,
+        (carrier.player.attributes.dribbling * 0.5 +
+          carrier.player.attributes.ballControl * 0.5) /
+          20,
+      ),
+    );
+    const ratePerSecond =
+      (DRIBBLE_CONSTANTS.HEAVY_TOUCH_BASE_RATE +
+        Math.max(
+          0,
+          carrier.state.currentSpeed -
+            DRIBBLE_CONSTANTS.HEAVY_TOUCH_SPEED_THRESHOLD,
+        ) *
+          DRIBBLE_CONSTANTS.HEAVY_TOUCH_SPEED_RATE +
+        (underPressure
+          ? DRIBBLE_CONSTANTS.HEAVY_TOUCH_PRESSURE_RATE *
+            pressureRateMultiplier
+          : 0)) *
+      (DRIBBLE_CONSTANTS.HEAVY_TOUCH_SKILL_OFFSET - skill);
+
+    if (this.random() >= Math.min(1, ratePerSecond * deltaTime)) return;
+
+    MatchStatisticsService.recordHeavyTouch(match, playerId);
+    const waitingToRelease = this.waitingToRelease.has(playerId);
+    if (underPressure && !waitingToRelease) {
+      MatchStatisticsService.recordPressuredHeavyTouchAttempt(match, playerId);
+      this.pendingHeavyTouchRecoveries.set(match.id, {
+        carrierId: playerId,
+        teamId,
+        expiresAt:
+          match.tick + DRIBBLE_CONSTANTS.PRESSURED_DRIBBLE_RECOVERY_TICKS,
+      });
+    }
+    if (waitingToRelease) {
+      this.discardPendingTakeOn(match.id, playerId);
+    }
+    if (
+      nearestOpponent &&
+      nearestOpponentDistance <
+        DRIBBLE_CONSTANTS.HEAVY_TOUCH_ATTEMPT_DISTANCE &&
+      !waitingToRelease
+    ) {
+      this.registerTakeOnEvent(
+        match,
+        playerId,
+        nearestOpponent.player.id,
+      );
+    }
+
+    const spread =
+      (this.random() - 0.5) *
+      (DRIBBLE_CONSTANTS.HEAVY_TOUCH_SPREAD_BASE +
+        (1 - skill) * DRIBBLE_CONSTANTS.HEAVY_TOUCH_SPREAD_SKILL_RANGE);
+    const direction = carrier.state.direction + spread;
+    const speed =
+      DRIBBLE_CONSTANTS.HEAVY_TOUCH_BALL_SPEED_MIN +
+      this.random() * DRIBBLE_CONSTANTS.HEAVY_TOUCH_BALL_SPEED_RANGE;
+
+    this.ballInteraction.deflectBall(match.ball, direction, speed);
+    this.setLastTouchTeamId(match, teamId);
+    this.lockOut(match, playerId);
+    this.cancelRunningAction(playerId, carrier.state);
+    carrier.state.targetPosition = null;
+    carrier.state.currentAction = "IDLE";
+  }
+
+  private getNearestOpponent(
+    match: MatchState,
+    teamId: string,
+    position: Vector2D,
+  ): DecisionPlayer | null {
+    const opponents =
+      teamId === match.homeTeam.id
+        ? this.getDecisionPlayers(match.awayTeam, match.awayTeamState)
+        : this.getDecisionPlayers(match.homeTeam, match.homeTeamState);
+
+    let nearest: DecisionPlayer | null = null;
+    let nearestDistance = Infinity;
+
+    for (const opponent of opponents) {
+      const distance = PitchService.getDistance(
+        position,
+        opponent.state.position,
+      );
+      if (distance < nearestDistance) {
+        nearest = opponent;
+        nearestDistance = distance;
+      }
+    }
+
+    return nearest;
+  }
+
+  private resolvePendingHeavyTouchRecovery(
+    match: MatchState,
+    holderId: string | null,
+  ): void {
+    const pending = this.pendingHeavyTouchRecoveries.get(match.id);
+    if (!pending) return;
+
+    if (match.restart) {
+      this.pendingHeavyTouchRecoveries.delete(match.id);
+      return;
+    }
+
+    if (match.tick > pending.expiresAt) {
+      this.pendingHeavyTouchRecoveries.delete(match.id);
+      return;
+    }
+
+    if (holderId === null) return;
+
+    if (this.getPlayerTeamId(match, holderId) === pending.teamId) {
+      MatchStatisticsService.recordPressuredHeavyTouchWin(
+        match,
+        pending.carrierId,
+      );
+    }
+
+    this.pendingHeavyTouchRecoveries.delete(match.id);
+  }
+
+  private updateTakeOnAttempts(match: MatchState): void {
+    this.resolvePendingTakeOns(match);
+
+    const carrierId = match.ball.possessionPlayerId;
+    if (!carrierId || this.waitingToRelease.has(carrierId)) return;
+
+    const carrier = this.findPlayer(match, carrierId);
+    if (!carrier || carrier.state.currentAction !== "DRIBBLING") return;
+
+    const teamId = this.getPlayerTeamId(match, carrierId);
+    const defender = this.findTakeOnDefender(match, carrier, teamId);
+    if (!defender) return;
+
+    const attempts = this.getPendingTakeOns(match.id);
+    if (attempts.has(carrierId)) return;
+
+    attempts.set(carrierId, {
+      carrierId,
+      teamId,
+      defenderId: defender.player.id,
+      expiresAt:
+        match.tick + DRIBBLE_CONSTANTS.TAKE_ON_ATTEMPT_WINDOW_TICKS,
+      counted: false,
+    });
+  }
+
+  private resolvePendingTakeOns(match: MatchState): void {
+    const attempts = this.pendingTakeOns.get(match.id);
+    if (!attempts) return;
+
+    if (match.restart) {
+      this.pendingTakeOns.delete(match.id);
+      return;
+    }
+
+    for (const [carrierId, pending] of attempts) {
+      if (match.tick > pending.expiresAt) {
+        attempts.delete(carrierId);
+        continue;
+      }
+
+      const carrier = this.findPlayer(match, carrierId);
+      if (
+        this.waitingToRelease.has(carrierId) ||
+        carrier?.state.currentAction === "PASSING" ||
+        carrier?.state.currentAction === "SHOOTING"
+      ) {
+        attempts.delete(carrierId);
+        continue;
+      }
+
+      const holderId = match.ball.possessionPlayerId;
+      if (holderId !== null) {
+        const holderTeamId = this.getPlayerTeamId(match, holderId);
+        if (holderTeamId !== pending.teamId) {
+          const proximityOnly = !pending.counted;
+          this.countTakeOnAttempt(match, pending);
+          if (proximityOnly) {
+            MatchStatisticsService.recordProximityTakeOnResult(
+              match,
+              carrierId,
+              false,
+            );
+          }
+          attempts.delete(carrierId);
+          continue;
+        }
+        if (holderId !== carrierId) {
+          attempts.delete(carrierId);
+          continue;
+        }
+      }
+
+      const defender = this.findPlayer(match, pending.defenderId);
+      if (!carrier || !defender) {
+        attempts.delete(carrierId);
+        continue;
+      }
+
+      if (
+        holderId === carrierId &&
+        !this.waitingToRelease.has(carrierId) &&
+        this.isDefenderBeaten(match, carrier, defender, pending.teamId)
+      ) {
+        const proximityOnly = !pending.counted;
+        this.countTakeOnAttempt(match, pending);
+        if (proximityOnly) {
+          MatchStatisticsService.recordProximityTakeOnResult(
+            match,
+            carrierId,
+            true,
+          );
+        }
+        MatchStatisticsService.recordDribbleWin(match, carrierId);
+        attempts.delete(carrierId);
+        continue;
+      }
+
+      if (
+        holderId === carrierId &&
+        this.waitingToRelease.has(carrierId)
+      ) {
+        attempts.delete(carrierId);
+        continue;
+      }
+
+      if (this.hasDefenderBackedOff(match, carrier, defender, pending.teamId)) {
+        attempts.delete(carrierId);
+      }
+    }
+
+    if (attempts.size === 0) this.pendingTakeOns.delete(match.id);
+  }
+
+  private findTakeOnDefender(
+    match: MatchState,
+    carrier: DecisionPlayer,
+    teamId: string,
+  ): DecisionPlayer | null {
+    const opponents =
+      teamId === match.homeTeam.id
+        ? this.getDecisionPlayers(match.awayTeam, match.awayTeamState)
+        : this.getDecisionPlayers(match.homeTeam, match.homeTeamState);
+    const attackSign = this.getAttackSign(match, teamId);
+    let nearest: DecisionPlayer | null = null;
+    let nearestDistance: number =
+      DRIBBLE_CONSTANTS.TAKE_ON_ATTEMPT_DISTANCE;
+
+    for (const opponent of opponents) {
+      const dx = opponent.state.position.x - carrier.state.position.x;
+      const dy = opponent.state.position.y - carrier.state.position.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance > nearestDistance || dx * attackSign < 0) continue;
+
+      const directionToDefender = Math.atan2(dy, dx);
+      const directionDifference = Math.atan2(
+        Math.sin(directionToDefender - carrier.state.direction),
+        Math.cos(directionToDefender - carrier.state.direction),
+      );
+      if (
+        Math.abs(directionDifference) >
+        DRIBBLE_CONSTANTS.TAKE_ON_CONE_HALF_ANGLE
+      ) {
+        continue;
+      }
+
+      nearest = opponent;
+      nearestDistance = distance;
+    }
+
+    return nearest;
+  }
+
+  private isDefenderBeaten(
+    match: MatchState,
+    carrier: DecisionPlayer,
+    defender: DecisionPlayer,
+    teamId: string,
+  ): boolean {
+    const attackSign = this.getAttackSign(match, teamId);
+    return (
+      (carrier.state.position.x - defender.state.position.x) * attackSign >
+      DRIBBLE_CONSTANTS.TAKE_ON_BEAT_DISTANCE
+    );
+  }
+
+  private hasDefenderBackedOff(
+    match: MatchState,
+    carrier: DecisionPlayer,
+    defender: DecisionPlayer,
+    teamId: string,
+  ): boolean {
+    const attackSign = this.getAttackSign(match, teamId);
+    if (
+      (defender.state.position.x - carrier.state.position.x) * attackSign < 0
+    ) {
+      return false;
+    }
+
+    const dx = defender.state.position.x - carrier.state.position.x;
+    const dy = defender.state.position.y - carrier.state.position.y;
+    const distance = Math.hypot(dx, dy);
+    return distance > DRIBBLE_CONSTANTS.TAKE_ON_ATTEMPT_DISTANCE;
+  }
+
+  private getAttackSign(match: MatchState, teamId: string): 1 | -1 {
+    const direction =
+      teamId === match.homeTeam.id
+        ? match.homeDirection
+        : match.awayDirection;
+    return this.positionService.getAttackSign(direction);
+  }
+
+  private registerTakeOnEvent(
+    match: MatchState,
+    carrierId: string,
+    defenderId: string,
+  ): PendingTakeOn {
+    const attempts = this.getPendingTakeOns(match.id);
+    let pending = attempts.get(carrierId);
+
+    if (pending && pending.defenderId !== defenderId) {
+      if (pending.counted) {
+        pending.defenderId = defenderId;
+      } else {
+        attempts.delete(carrierId);
+        pending = undefined;
+      }
+    }
+
+    if (!pending) {
+      pending = {
+        carrierId,
+        teamId: this.getPlayerTeamId(match, carrierId),
+        defenderId,
+        expiresAt:
+          match.tick + DRIBBLE_CONSTANTS.TAKE_ON_ATTEMPT_WINDOW_TICKS,
+        counted: false,
+      };
+      attempts.set(carrierId, pending);
+    }
+
+    pending.expiresAt =
+      match.tick + DRIBBLE_CONSTANTS.TAKE_ON_ATTEMPT_WINDOW_TICKS;
+    this.countTakeOnAttempt(match, pending);
+    return pending;
+  }
+
+  private countTakeOnAttempt(
+    match: MatchState,
+    pending: PendingTakeOn,
+  ): void {
+    if (pending.counted) return;
+    MatchStatisticsService.recordDribbleAttempt(match, pending.carrierId);
+    pending.counted = true;
+  }
+
+  private getPendingTakeOns(matchId: string): Map<string, PendingTakeOn> {
+    let attempts = this.pendingTakeOns.get(matchId);
+    if (!attempts) {
+      attempts = new Map();
+      this.pendingTakeOns.set(matchId, attempts);
+    }
+    return attempts;
+  }
+
+  private discardPendingTakeOn(matchId: string, carrierId: string): void {
+    const attempts = this.pendingTakeOns.get(matchId);
+    if (!attempts) return;
+
+    attempts.delete(carrierId);
+    if (attempts.size === 0) this.pendingTakeOns.delete(matchId);
+  }
+
+  private resolveTakeOnDuel(
+    match: MatchState,
+    carrierId: string,
+    defenderId: string,
+    result: DuelOutcome["result"],
+  ): void {
+    this.registerTakeOnEvent(match, carrierId, defenderId);
+    const attempts = this.pendingTakeOns.get(match.id);
+    if (!attempts) return;
+
+    if (result === "BEATEN") {
+      MatchStatisticsService.recordDribbleWin(match, carrierId);
+      attempts.delete(carrierId);
+    } else if (result === "WON") {
+      attempts.delete(carrierId);
+    }
+
+    if (attempts.size === 0) this.pendingTakeOns.delete(match.id);
   }
 
   private updateControlledBall(match: MatchState): void {
@@ -1324,6 +1805,8 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     context: DecisionContext,
     decision: DecisionResult,
   ): void {
+    this.waitingToRelease.delete(player.id);
+
     if (
       ON_BALL_ACTIONS.includes(decision.action) &&
       match.ball.possessionPlayerId !== player.id
@@ -1634,6 +2117,41 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       this.lockOut(match, player.id);
       state.currentAction = "SHOOTING";
 
+      const defenders = context.opponents.filter(
+        (opponent) => opponent.player.position !== "GK",
+      );
+      const nearestDefender = defenders.reduce(
+        (nearest, defender) =>
+          Math.min(
+            nearest,
+            PitchService.getDistance(state.position, defender.state.position),
+          ),
+        Infinity,
+      );
+      const blockers = defenders.filter(
+        (defender) =>
+          PitchService.getDistance(
+            defender.state.position,
+            context.goalPosition,
+          ) >= 4 &&
+          PitchService.getDistanceFromSegment(
+            defender.state.position,
+            state.position,
+            context.goalPosition,
+          ) < 1.5,
+      ).length;
+      const xg = ExpectedGoalsService.calculate({
+        from: state.position,
+        goal: context.goalPosition,
+        technique,
+        isPenalty,
+        isFreeKick:
+          match.restart?.type === "FREE_KICK" &&
+          match.restart.teamId === team.id,
+        nearestDefender,
+        blockers,
+      });
+
       // Make the shot imperfect BEFORE it is recorded, so "on target" below
       // reflects where the ball is really going.
       this.applyShotInaccuracy(
@@ -1683,19 +2201,30 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
               match.ball,
             )
           : undefined;
+      const shotOnTarget = predictedShot?.isOnTarget ?? false;
+      const xgot = predictedShot?.isOnTarget
+        ? PostShotXgService.calculate(
+            xg,
+            predictedShot.crossingPosition.y,
+            predictedShot.crossingHeight,
+            Math.hypot(match.ball.velocity.x, match.ball.velocity.y),
+          )
+        : undefined;
 
       MatchStatisticsService.recordShot(
         match,
         team.id,
         player.id,
-        predictedShot?.isOnTarget ?? false,
+        shotOnTarget,
+        xg,
+        isPenalty,
       );
 
       MatchStatisticsService.recordShotByDistance(
         match,
         team.id,
         PitchService.getDistance(state.position, context.goalPosition),
-        predictedShot?.isOnTarget ?? false,
+        shotOnTarget,
       );
 
       const lastPass = this.lastCompletedPasses.get(match.id);
@@ -1709,7 +2238,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
           : null;
       const assistPlayerId = chanceCreatorId;
 
-      if (predictedShot?.isOnTarget && chanceCreatorId) {
+      if (shotOnTarget && chanceCreatorId) {
         MatchStatisticsService.recordChanceCreated(
           match,
           team.id,
@@ -1722,7 +2251,9 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         teamId: team.id,
         assistPlayerId,
         tick: match.tick,
-        onTarget: predictedShot?.isOnTarget ?? false,
+        onTarget: shotOnTarget,
+        xg,
+        ...(xgot !== undefined && { xgot }),
         shotDistance: PitchService.getDistance(state.position, context.goalPosition),
         ...(goalkeeperState && {
           keeperOut: Math.abs(goalkeeperState.position.x - context.goalPosition.x),
@@ -1851,8 +2382,12 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       PitchService.getDistance(carrier.state.position, ownGoal) <
       DUEL_CONSTANTS.DANGER_DISTANCE;
 
+    const commitEstimate = this.tackleDuel.estimate({
+      ...duelInput,
+      hardTackle: false,
+    });
     if (
-      this.tackleDuel.estimate(duelInput).tackleChance <
+      commitEstimate.tackleChance <
       this.tackleDuel.getCommitThreshold(player, nearOwnGoal)
     ) {
       state.targetPosition = { ...carrier.state.position };
@@ -1899,6 +2434,14 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       kind: outcome.mode,
       result: outcome.result,
     });
+    if (outcome.mode === "TAKE_ON") {
+      this.resolveTakeOnDuel(
+        match,
+        carrier.player.id,
+        player.id,
+        outcome.result,
+      );
+    }
   }
 
   private resolveFoul(
@@ -2433,6 +2976,17 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     ) {
       if (shot.isPenalty) this.resolvePenaltyOutcome(match, "SAVED");
       MatchStatisticsService.recordSave(match, teamId, goalkeeperId);
+      if (shot.xgot !== undefined) {
+        MatchStatisticsService.recordKeeperXgot(
+          match,
+          teamId,
+          goalkeeperId,
+          shot.xgot,
+          "SAVED",
+          Boolean(shot.isPenalty),
+          shot.keeperOut,
+        );
+      }
       MatchStatisticsService.recordKeeperShot(
           match,
           teamId,
@@ -2581,6 +3135,17 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
                   liveShot.keeperOut,
                   liveShot.shotDistance,
                 );
+                if (liveShot.xgot !== undefined) {
+                  MatchStatisticsService.recordKeeperXgot(
+                    match,
+                    defendingTeam.id,
+                    goalkeeperState.playerId,
+                    liveShot.xgot,
+                    "GOAL",
+                    Boolean(liveShot.isPenalty),
+                    liveShot.keeperOut,
+                  );
+                }
               }
 
               if (liveShot.shotDistance !== undefined) {
@@ -2598,6 +3163,8 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
             match,
             scoringTeamId,
             liveShot?.shooterId,
+            liveShot?.xg,
+            liveShot?.isPenalty,
           );
 
           

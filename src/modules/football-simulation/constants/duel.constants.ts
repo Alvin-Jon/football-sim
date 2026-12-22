@@ -28,10 +28,10 @@ export const DUEL_CONSTANTS = {
 
   // Of the tackles that disrupt the carrier, the share that win the ball
   // cleanly (the rest squirt loose).
-  CLEAN_SHARE_BASE: 0.4,
-  CLEAN_SHARE_SKILL: 0.4, // x tackling / 20
+  CLEAN_SHARE_BASE: 0.6,
+  CLEAN_SHARE_SKILL: 0.6, // x tackling / 20
   CLEAN_SHARE_MIN: 0.3,
-  CLEAN_SHARE_MAX: 0.85,
+  CLEAN_SHARE_MAX: 0.95,
 
   LOOSE_BALL_SPREAD: 1.6, // radians, total
   LOOSE_BALL_MIN_SPEED: 2.5,

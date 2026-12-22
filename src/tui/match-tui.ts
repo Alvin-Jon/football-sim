@@ -261,6 +261,8 @@ export class MatchTUI {
       `MATCH STATISTICS\n\n` +
         `Shots:              ${home.shots} - ${away.shots}\n` +
         `Shots on Target:    ${home.shotsOnTarget} - ${away.shotsOnTarget}\n` +
+        `xG:                 ${home.xg.toFixed(2)} - ${away.xg.toFixed(2)}\n` +
+        `Penalty xG:         ${home.penaltyXg.toFixed(2)} - ${away.penaltyXg.toFixed(2)}\n` +
         `Passes Attempted:  ${home.passesAttempted} - ${away.passesAttempted}\n` +
         `Passes Completed:  ${home.passesCompleted} - ${away.passesCompleted}\n` +
         `Passing Accuracy:  ${passingAccuracy.home}% - ${passingAccuracy.away}%\n` +

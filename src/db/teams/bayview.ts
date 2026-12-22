@@ -67,7 +67,7 @@ export const BAYVIEW: Team = {
       formationFluidity: "FLUID",
       setPieceTakerId,
       cornerAttackersInBox: 6,
-      pressing: "MID_BLOCK",
+      pressing: "ALL_OVER_PITCH",
       defensiveLine: "HIGH",
     },
     players: players,

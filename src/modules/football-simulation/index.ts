@@ -49,6 +49,8 @@ export * from "./services/ball-interaction.service.js";
 export * from "./constants/ball-interaction.constants.js";
 
 export * from "./services/passing.service.js";
+export * from "./services/expected-goals.service.js";
+export * from "./services/post-shot-xg.service.js";
 export * from "./types/passing.types.js";
 export * from "./constants/passing.constants.js";
 export * from "./services/receiving.service.js";

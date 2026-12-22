@@ -222,6 +222,69 @@ export function getShotDistanceBand(distance: number): ShotDistanceBand {
   return "25+ m";
 }
 
+export const XG_BUCKETS = Array.from({ length: 20 }, (_, index) => {
+  const lower = index / 20;
+  const upper = (index + 1) / 20;
+  return `${lower.toFixed(2)}-${upper.toFixed(2)}`;
+});
+
+export interface XgBucketStats {
+  shots: number;
+  goals: number;
+  xgSum: number;
+}
+
+export type XgBucketBreakdown = Record<string, XgBucketStats>;
+
+export function createXgBucketBreakdown(): XgBucketBreakdown {
+  return Object.fromEntries(
+    XG_BUCKETS.map((bucket) => [
+      bucket,
+      { shots: 0, goals: 0, xgSum: 0 },
+    ]),
+  );
+}
+
+export function getXgBucket(xg: number): string {
+  const index = Math.min(19, Math.floor(Math.max(0, Math.min(1, xg)) * 20));
+  const lower = index / 20;
+  const upper = (index + 1) / 20;
+  return `${lower.toFixed(2)}-${upper.toFixed(2)}`;
+}
+
+export const XGOT_BUCKETS = Array.from({ length: 10 }, (_, index) => {
+  const lower = index / 10;
+  const upper = (index + 1) / 10;
+  return `${lower.toFixed(1)}-${upper.toFixed(1)}`;
+});
+
+export interface XgotBucketStats {
+  shots: number;
+  goals: number;
+  xgotSum: number;
+}
+
+export type XgotBucketBreakdown = Record<string, XgotBucketStats>;
+
+export function createXgotBucketBreakdown(): XgotBucketBreakdown {
+  return Object.fromEntries(
+    XGOT_BUCKETS.map((bucket) => [
+      bucket,
+      { shots: 0, goals: 0, xgotSum: 0 },
+    ]),
+  );
+}
+
+export function getXgotBucket(xgot: number): string {
+  const index = Math.min(
+    9,
+    Math.floor(Math.max(0, Math.min(1, xgot)) * 10),
+  );
+  const lower = index / 10;
+  const upper = (index + 1) / 10;
+  return `${lower.toFixed(1)}-${upper.toFixed(1)}`;
+}
+
 export interface TeamMatchStatistics {
   possessionSeconds: number;
 
@@ -232,6 +295,7 @@ export interface TeamMatchStatistics {
   passCalibration: PassCalibration;
 
   keeperShots: KeeperShotBreakdown;
+  shotsByXgot: XgotBucketBreakdown;
   // Sum of the keeper's distance (m) from the crossing point when each goal
   // went in, per outcome.
   shotsByDistance: ShotDistanceBreakdown;
@@ -245,6 +309,9 @@ export interface TeamMatchStatistics {
 
   shots: number;
   shotsOnTarget: number;
+  xg: number;
+  penaltyXg: number;
+  shotsByXg: XgBucketBreakdown;
   chancesCreated: number;
 
   goals: number;
@@ -279,6 +346,7 @@ export interface PlayerMatchStatistics {
 
   shots: number;
   shotsOnTarget: number;
+  xg: number;
   chancesCreated: number;
   goals: number;
   assists: number;
@@ -288,6 +356,13 @@ export interface PlayerMatchStatistics {
   longCarries: number;
   veryLongCarries: number;
   longestCarry: number;
+  dribblesAttempted: number;
+  dribblesWon: number;
+  heavyTouches: number;
+  pressuredHeavyTouchAttempts: number;
+  pressuredHeavyTouchWins: number;
+  proximityTakeOnsWon: number;
+  proximityTakeOnsLost: number;
 
   tacklesAttempted: number;
   tacklesWon: number;
@@ -298,6 +373,19 @@ export interface PlayerMatchStatistics {
 
   interceptions: number;
   saves: number;
+  shotsOnTargetFaced: number;
+  shotsOnTargetSaved: number;
+  xgotFaced: number;
+  goalsConceded: number;
+  goalsPrevented: number;
+  bigChancesFaced: number;
+  bigSaves: number;
+  keeperOutAtShotSum: number;
+  keeperOutAtShotCount: number;
+  penaltyShotsOnTargetFaced: number;
+  penaltyXgotFaced: number;
+  penaltyGoalsConceded: number;
+  penaltyGoalsPrevented: number;
   foulsCommitted: number;
   foulsSuffered: number;
   yellowCards: number;
@@ -333,6 +421,7 @@ export function createTeamStatistics(): TeamMatchStatistics {
     passCalibration: createPassCalibration(),
 
     keeperShots: createKeeperShotBreakdown(),
+    shotsByXgot: createXgotBucketBreakdown(),
     shotsByDistance: createShotDistanceBreakdown(),
     keeperGapSum: createKeeperShotBreakdown(),
     keeperOutSum: createKeeperShotBreakdown(),
@@ -342,6 +431,9 @@ export function createTeamStatistics(): TeamMatchStatistics {
 
     shots: 0,
     shotsOnTarget: 0,
+    xg: 0,
+    penaltyXg: 0,
+    shotsByXg: createXgBucketBreakdown(),
     chancesCreated: 0,
 
     
@@ -380,6 +472,7 @@ export function createPlayerStatistics(): PlayerMatchStatistics {
 
     shots: 0,
     shotsOnTarget: 0,
+    xg: 0,
     chancesCreated: 0,
     goals: 0,
     assists: 0,
@@ -389,6 +482,13 @@ export function createPlayerStatistics(): PlayerMatchStatistics {
     longCarries: 0,
     veryLongCarries: 0,
     longestCarry: 0,
+    dribblesAttempted: 0,
+    dribblesWon: 0,
+    heavyTouches: 0,
+    pressuredHeavyTouchAttempts: 0,
+    pressuredHeavyTouchWins: 0,
+    proximityTakeOnsWon: 0,
+    proximityTakeOnsLost: 0,
 
     tacklesAttempted: 0,
     tacklesWon: 0,
@@ -399,6 +499,19 @@ export function createPlayerStatistics(): PlayerMatchStatistics {
 
     interceptions: 0,
     saves: 0,
+    shotsOnTargetFaced: 0,
+    shotsOnTargetSaved: 0,
+    xgotFaced: 0,
+    goalsConceded: 0,
+    goalsPrevented: 0,
+    bigChancesFaced: 0,
+    bigSaves: 0,
+    keeperOutAtShotSum: 0,
+    keeperOutAtShotCount: 0,
+    penaltyShotsOnTargetFaced: 0,
+    penaltyXgotFaced: 0,
+    penaltyGoalsConceded: 0,
+    penaltyGoalsPrevented: 0,
     foulsCommitted: 0,
     foulsSuffered: 0,
     yellowCards: 0,
