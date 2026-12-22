@@ -1,7 +1,7 @@
 import type { Player } from "../../modules/football-simulation/types/player.types.js";
 import type { Team } from "../../modules/football-simulation/types/team.types.js";
 
-import { FORMATION_442_DIAMOND } from "../../modules/football-simulation/formations/index.js";
+import { FORMATION_442_DIAMOND, FORMATION_442 } from "../../modules/football-simulation/formations/index.js";
 
 import { PLAYERS } from "../players/players.js";
 
@@ -11,15 +11,15 @@ const NORTHBRIDGE_PLAYERS: Player[] = [
   PLAYERS.Andre_Kovac,
   PLAYERS.Viktor_Strand,
   PLAYERS.Tomas_Lindqvist,
-  PLAYERS.Yusuf_Adeyemi,
   PLAYERS.Sam_Whitfield,
   PLAYERS.Diego_Martinez,
+  PLAYERS.Pitrarch,
   PLAYERS.Elias_Berg,
   PLAYERS.Luca_Mancini,
   PLAYERS.Henry_Okafor,
 ];
 
-const formation = FORMATION_442_DIAMOND;
+const formation = FORMATION_442;
 
 const players: Player[] = NORTHBRIDGE_PLAYERS.map((player, index) => {
   const slot = formation.slots[index];

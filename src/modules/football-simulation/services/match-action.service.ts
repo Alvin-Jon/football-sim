@@ -74,6 +74,7 @@ import { OffsideService } from "./offside.service.js";
 import type { OffsideCandidateSnapshot } from "./offside.service.js";
 import { ExpectedGoalsService } from "./expected-goals.service.js";
 import { PostShotXgService } from "./post-shot-xg.service.js";
+import { ClearanceService } from "./clearance.service.js";
 
 
 interface PendingPass {
@@ -118,6 +119,17 @@ interface PendingShot {
   isPenalty?: boolean;
 }
 
+interface PendingClearance {
+  playerId: string;
+  teamId: string;
+  tick: number;
+}
+
+interface FailedClearance {
+  teamId: string;
+  tick: number;
+}
+
 interface LastCompletedPass {
   passerId: string;
   receiverId: string;
@@ -140,6 +152,7 @@ const ON_BALL_ACTIONS: ReadonlyArray<DecisionResult["action"]> = [
   "LONG_BALL",
   "CROSS",
   "SHOOT",
+  "CLEAR",
   "DRIBBLE",
   "HOLD_BALL",
 ];
@@ -160,6 +173,9 @@ export class MatchActionService {
   private static readonly SHOT_ERROR_PRESSURE = 0.12;
   private static readonly SHOT_ERROR_LIMIT = 1.0;
   private static readonly SHOT_MIN_HOLD_TICKS = 6; // 0.3 s
+  private static readonly CLEAR_MIN_HOLD_TICKS = 6;
+  private static readonly CLEARANCE_RETENTION_TICKS = 60;
+  private static readonly CLEARANCE_SHOT_WINDOW_TICKS = 100;
   private static readonly FREE_KICK_WALL_DISTANCE = 9.15;
   private static readonly FREE_KICK_WALL_RANGE = 32;
 
@@ -204,6 +220,8 @@ export class MatchActionService {
     this.ballInteraction,
   );
   private readonly pendingPasses = new Map<string, PendingPass>();
+  private readonly pendingClearances = new Map<string, PendingClearance>();
+  private readonly failedClearances = new Map<string, FailedClearance>();
   private readonly contestTicks = new Map<string, number>();
   private readonly pendingShots = new Map<string, PendingShot>();
   private readonly releaseLockouts = new Map<string, number>();
@@ -598,6 +616,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
 
   private trackPossessionChange(match: MatchState): void {
     const holder = match.ball.possessionPlayerId;
+    this.resolvePendingClearance(match, holder);
 
     if (holder !== this.lastHolderId) {
       if (this.lastHolderId !== null) {
@@ -640,6 +659,45 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       }
 
       this.lastHolderId = holder;
+    }
+  }
+
+  private resolvePendingClearance(
+    match: MatchState,
+    holderId: string | null,
+  ): void {
+    const pending = this.pendingClearances.get(match.id);
+    if (!pending) return;
+
+    const age = match.tick - pending.tick;
+    if (match.restart) {
+      if (match.restart.type === "THROW_IN") {
+        MatchStatisticsService.recordClearanceWon(match, pending.playerId);
+      }
+      this.pendingClearances.delete(match.id);
+      return;
+    }
+
+    if (holderId !== null) {
+      const holderTeamId = this.getPlayerTeamId(match, holderId);
+      if (
+        holderTeamId === pending.teamId &&
+        age <= MatchActionService.CLEARANCE_RETENTION_TICKS
+      ) {
+        MatchStatisticsService.recordClearanceWon(match, pending.playerId);
+      } else if (holderTeamId !== pending.teamId) {
+        MatchStatisticsService.recordClearanceFailed(match, pending.playerId);
+        this.failedClearances.set(pending.playerId, {
+          teamId: pending.teamId,
+          tick: match.tick,
+        });
+      }
+      this.pendingClearances.delete(match.id);
+      return;
+    }
+
+    if (age > MatchActionService.CLEARANCE_RETENTION_TICKS) {
+      this.pendingClearances.delete(match.id);
     }
   }
 
@@ -1918,6 +1976,21 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         this.executeShot(match, team, player, state, context);
         return;
 
+      case "CLEAR":
+        if (
+          this.mustKeepBall(
+            match,
+            player.id,
+            context,
+            MatchActionService.CLEAR_MIN_HOLD_TICKS,
+          )
+        ) {
+          this.carryAndReassess(player, state, context);
+          return;
+        }
+        this.executeClearance(match, team, player, state, context);
+        return;
+
       case "DRIBBLE":
         this.cancelRunningAction(player.id, state);
         state.targetPosition = decision.targetPosition
@@ -2012,6 +2085,70 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         player.id,
       ),
     });
+  }
+
+  private executeClearance(
+    match: MatchState,
+    team: Team,
+    player: Player,
+    state: PlayerMatchState,
+    context: DecisionContext,
+  ): void {
+    this.cancelRunningAction(player.id, state);
+    const attributes = player.attributes;
+    const skill = Math.min(
+      1,
+      (attributes.composure * 0.5 +
+        attributes.strength * 0.2 +
+        attributes.decisions * 0.3) /
+        20,
+    );
+    const sign = this.positionService.getAttackSign(
+      context.attackingDirection,
+    );
+    const base = ClearanceService.chooseClearance(
+      state.position,
+      sign,
+      context.opponents,
+      `${player.id}:${match.tick}`,
+    );
+    const baseDirection = sign > 0 ? base : Math.PI - base;
+    const pressure = calculatePressure(state.position, context.opponents);
+    const error =
+      (this.random() - 0.5) *
+      (0.1 + (1 - skill) * 0.5 + pressure * 0.3);
+
+    const released = this.ballInteraction.releaseBall(player.id, match.ball, {
+      horizontalSpeed:
+        16 + attributes.strength * 0.4 + this.random() * 4,
+      verticalSpeed: 7 + this.random() * 4,
+      direction: baseDirection + error,
+    });
+    if (!released) return;
+
+    match.ball.lastTouchTeamId = team.id;
+    this.lockOut(match, player.id);
+    state.currentAction = "PASSING";
+    const ownGoal = {
+      x: PITCH_DIMENSIONS.length - context.goalPosition.x,
+      y: PITCH_DIMENSIONS.width / 2,
+    };
+    const ownBoxDepth = PITCH_DIMENSIONS.length * 0.11;
+    const ownBoxHalfWidth = PITCH_DIMENSIONS.width * 0.237;
+    MatchStatisticsService.recordClearance(
+      match,
+      player.id,
+      Math.abs(state.position.x - ownGoal.x) <= ownBoxDepth &&
+        Math.abs(state.position.y - ownGoal.y) <= ownBoxHalfWidth,
+    );
+    this.pendingClearances.set(match.id, {
+      playerId: player.id,
+      teamId: team.id,
+      tick: match.tick,
+    });
+    debugLog(
+      `[clearance] match=${match.id} tick=${match.tick} player=${player.id} zone=${(PitchService.getDistance(state.position, ownGoal) / PITCH_DIMENSIONS.length).toFixed(3)} pressure=${pressure.toFixed(3)}`,
+    );
   }
 
   private executeCross(
@@ -2116,6 +2253,24 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       this.setLastTouchTeamId(match, team.id);
       this.lockOut(match, player.id);
       state.currentAction = "SHOOTING";
+      for (const [clearancePlayerId, failed] of this.failedClearances) {
+        if (
+          match.tick - failed.tick <=
+            MatchActionService.CLEARANCE_SHOT_WINDOW_TICKS &&
+          failed.teamId !== team.id
+        ) {
+          MatchStatisticsService.recordClearanceShotConceded(
+            match,
+            clearancePlayerId,
+          );
+          this.failedClearances.delete(clearancePlayerId);
+        } else if (
+          match.tick - failed.tick >
+          MatchActionService.CLEARANCE_SHOT_WINDOW_TICKS
+        ) {
+          this.failedClearances.delete(clearancePlayerId);
+        }
+      }
 
       const defenders = context.opponents.filter(
         (opponent) => opponent.player.position !== "GK",

@@ -618,6 +618,36 @@ export class MatchStatisticsService {
     else player.proximityTakeOnsLost++;
   }
 
+  static recordClearance(
+    match: MatchState,
+    playerId: string,
+    inOwnBox: boolean,
+  ): void {
+    const player = match.statistics.players[playerId];
+    if (!player) return;
+
+    player.clearances++;
+    if (inOwnBox) player.clearancesInOwnBox++;
+  }
+
+  static recordClearanceWon(match: MatchState, playerId: string): void {
+    const player = match.statistics.players[playerId];
+    if (player) player.clearancesWon++;
+  }
+
+  static recordClearanceFailed(match: MatchState, playerId: string): void {
+    const player = match.statistics.players[playerId];
+    if (player) player.clearancesFailed++;
+  }
+
+  static recordClearanceShotConceded(
+    match: MatchState,
+    playerId: string,
+  ): void {
+    const player = match.statistics.players[playerId];
+    if (player) player.clearanceShotsConceded++;
+  }
+
   static getPassingAccuracy(match: MatchState) {
     const calculate = (
       attempted: number,

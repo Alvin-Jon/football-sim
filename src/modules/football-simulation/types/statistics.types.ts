@@ -363,6 +363,12 @@ export interface PlayerMatchStatistics {
   pressuredHeavyTouchWins: number;
   proximityTakeOnsWon: number;
   proximityTakeOnsLost: number;
+  clearances: number;
+  headedClearances: number;
+  clearancesWon: number;
+  clearancesFailed: number;
+  clearanceShotsConceded: number;
+  clearancesInOwnBox: number;
 
   tacklesAttempted: number;
   tacklesWon: number;
@@ -489,6 +495,12 @@ export function createPlayerStatistics(): PlayerMatchStatistics {
     pressuredHeavyTouchWins: 0,
     proximityTakeOnsWon: 0,
     proximityTakeOnsLost: 0,
+    clearances: 0,
+    headedClearances: 0,
+    clearancesWon: 0,
+    clearancesFailed: 0,
+    clearanceShotsConceded: 0,
+    clearancesInOwnBox: 0,
 
     tacklesAttempted: 0,
     tacklesWon: 0,

@@ -45,6 +45,9 @@ export class DecisionEvaluationService {
           attributes.decisions * 0.3
         );
 
+      case "CLEAR":
+        return attributes.decisions;
+
       case "DRIBBLE":
         return (
           attributes.dribbling * 0.4 +
@@ -158,6 +161,9 @@ export class DecisionEvaluationService {
       case "SHOOT":
         // Scored by chance quality (distance, angle, pressure, blocked lane)
         // in ShootingEvaluationService.
+        return 0;
+
+      case "CLEAR":
         return 0;
 
       case "DRIBBLE":

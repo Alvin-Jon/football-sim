@@ -114,6 +114,8 @@ export class MatchRatingService {
   private static readonly BLOCK_VALUE_MAX = 0.6;
   private static readonly GOALS_PREVENTED_CAP = 1.5;
   private static readonly SAVE_VALUE = 0.03;
+  private static readonly CLEARANCE_VALUE = 0.03;
+  private static readonly FAILED_CLEARANCE_SHOT_PENALTY = 0.03;
 
   static ratePlayer(match: MatchState, playerId: string): PlayerMatchRating {
     const player = [...match.homeTeam.players, ...match.awayTeam.players].find(
@@ -436,7 +438,14 @@ export class MatchRatingService {
       1,
     );
 
-    return interceptions + tackles + stats.blocks * context.blockValue;
+    return (
+      interceptions +
+      tackles +
+      stats.blocks * context.blockValue +
+      stats.clearancesInOwnBox * MatchRatingService.CLEARANCE_VALUE -
+      stats.clearanceShotsConceded *
+        MatchRatingService.FAILED_CLEARANCE_SHOT_PENALTY
+    );
   }
 
   private static getDuelImpact(

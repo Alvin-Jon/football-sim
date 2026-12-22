@@ -23,6 +23,7 @@ import { TacticsService } from "./tactics.service.js";
 import { PITCH_DIMENSIONS } from "../constants/pitch.constants.js";
 import { GoalCoverService } from "./goal-cover.service.js";
 import { OffsideService } from "./offside.service.js";
+import { ClearanceEvaluationService } from "./clearance-evaluation.service.js";
 
 
 export class DecisionEngineService {
@@ -43,6 +44,7 @@ export class DecisionEngineService {
   private readonly dribbleEvaluationService = new DribbleEvaluationService();
   private readonly shootingEvaluationService = new ShootingEvaluationService();
   private readonly crossEvaluationService = new CrossEvaluationService();
+  private readonly clearanceEvaluationService = new ClearanceEvaluationService();
 
   private generateOnBallActions(
     context: DecisionContext,
@@ -57,6 +59,20 @@ export class DecisionEngineService {
       playerPosition,
       goalPosition,
     );
+
+    const ownGoalX = PITCH_DIMENSIONS.length - goalPosition.x;
+    const distanceToOwnGoal = PitchService.getDistance(playerPosition, {
+      x: ownGoalX,
+      y: PITCH_DIMENSIONS.width / 2,
+    });
+
+    if (distanceToOwnGoal < PITCH_DIMENSIONS.length * 0.3) {
+      candidates.push({
+        action: "CLEAR",
+        score: 0,
+        reasoning: ["Remove the danger"],
+      });
+    }
 
     // Shooting
     candidates.push({
@@ -537,6 +553,11 @@ export class DecisionEngineService {
           candidate,
         );
 
+        const clearanceScore = this.clearanceEvaluationService.evaluate(
+          context,
+          candidate,
+        );
+
         return {
           ...candidate,
           score:
@@ -549,7 +570,8 @@ export class DecisionEngineService {
             tempoBias +
             shootScore +
             positionScore +
-            crossScore,
+            crossScore +
+            clearanceScore,
         };
       },
     );

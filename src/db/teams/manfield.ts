@@ -19,7 +19,7 @@ const MANFIELD_PLAYERS: Player[] = [
   PLAYERS.Gavi,
   PLAYERS.Xavier,
   PLAYERS.Alvin_J,
-  PLAYERS.Pitrarch,
+  PLAYERS.Yusuf_Adeyemi,
   PLAYERS.Brain_Allen,
   PLAYERS.Diego_Lopez,
   PLAYERS.Ahmed_Lucas,

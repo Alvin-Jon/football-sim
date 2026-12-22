@@ -1,7 +1,7 @@
 import type { FormationDefinition } from "../types/formation.types.js";
 
-export const FORMATION_442_DIAMOND: FormationDefinition = {
-  name: "4-4-2 Diamond",
+export const FORMATION_442: FormationDefinition = {
+  name: "4-4-2",
 
   slots: [
     // Goalkeeper
@@ -12,8 +12,8 @@ export const FORMATION_442_DIAMOND: FormationDefinition = {
       defensivePosition: { x: 5, y: 50 },
     },
 
-    // Back Four
-    {
+    // Defenders
+     {
       id: "LB",
       position: "LB",
       attackingPosition: { x: 42, y: 12 },
@@ -38,37 +38,33 @@ export const FORMATION_442_DIAMOND: FormationDefinition = {
       defensivePosition: { x: 18, y: 88 },
     },
 
-    // Defensive Midfielder (Diamond Base)
+    // Wingbacks
     {
-      id: "DM",
-      position: "DM",
-      attackingPosition: { x: 48, y: 50 },
-      defensivePosition: { x: 32, y: 50 },
+      id: "LAM",
+      position: "LAM",
+      attackingPosition: { x: 62, y: 8 },
+      defensivePosition: { x: 34, y: 8 },
     },
-
-    // Central Midfielders (Diamond Sides)
+    {
+      id: "RAM",
+      position: "RAM",
+      attackingPosition: { x: 62, y: 92 },
+      defensivePosition: { x: 34, y: 92 },
+    },
+    // Central Midfielders
     {
       id: "LCM",
-      position: "CM",
-      attackingPosition: { x: 58, y: 30 },
-      defensivePosition: { x: 39, y: 30 },
+      position: "DM",
+      attackingPosition: { x: 48, y: 34 },
+      defensivePosition: { x: 35, y: 34 },
     },
     {
       id: "RCM",
-      position: "CM",
-      attackingPosition: { x: 58, y: 70 },
-      defensivePosition: { x: 39, y: 70 },
-    },
-
-    // Attacking Midfielder (Diamond Tip)
-    {
-      id: "AM",
       position: "AM",
-      attackingPosition: { x: 70, y: 50 },
-      defensivePosition: { x: 52, y: 50 },
+      attackingPosition: { x: 48, y: 66 },
+      defensivePosition: { x: 35, y: 66 },
     },
-
-    // Two Strikers
+     // Two Strikers
     {
       id: "LST",
       position: "ST",

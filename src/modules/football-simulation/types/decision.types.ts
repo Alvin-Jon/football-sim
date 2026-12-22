@@ -8,6 +8,7 @@ export type DecisionAction =
   | "THROUGH_BALL"
   | "LONG_BALL"
   | "SHOOT"
+  | "CLEAR"
   | "CROSS"
   | "DRIBBLE"
   | "HOLD_BALL"
