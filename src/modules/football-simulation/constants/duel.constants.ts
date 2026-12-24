@@ -9,7 +9,7 @@ export const DUEL_CONSTANTS = {
   // logit = BIAS + edge * K + front/momentum/hard terms.
   // edge = defender rating - attacker rating (both 0..20).
   K: 0.28,
-  TAKE_ON_BIAS: -0.1, // equal ratings: ~47% the tackler disrupts
+  TAKE_ON_BIAS: 0.1, // equal ratings: ~47% the tackler disrupts
   SHIELD_BIAS: 0.25, // equal ratings: ~56%
 
   // Defender in front of the carrier's heading is better placed;
@@ -29,9 +29,9 @@ export const DUEL_CONSTANTS = {
   // Of the tackles that disrupt the carrier, the share that win the ball
   // cleanly (the rest squirt loose).
   CLEAN_SHARE_BASE: 0.6,
-  CLEAN_SHARE_SKILL: 0.6, // x tackling / 20
-  CLEAN_SHARE_MIN: 0.3,
-  CLEAN_SHARE_MAX: 0.95,
+  CLEAN_SHARE_SKILL: 0.35,   // tackling 20 → 0.80, tackling 10 → 0.625
+  CLEAN_SHARE_MIN: 0.35,
+  CLEAN_SHARE_MAX: 0.9,
 
   LOOSE_BALL_SPREAD: 1.6, // radians, total
   LOOSE_BALL_MIN_SPEED: 2.5,
@@ -50,13 +50,14 @@ export const DUEL_CONSTANTS = {
   // A defender only commits to a tackle when his estimated chance of
   // disrupting the carrier clears a threshold; otherwise he stays on him.
   // threshold = BASE - aggression * PER_AGGRESSION (- discounts), clamped.
-  COMMIT_BASE: 0.72,
+  COMMIT_BASE: 0.62,
   COMMIT_PER_AGGRESSION: 0.012,
   COMMIT_DIVER_DISCOUNT: 0.15, // DIVES_INTO_TACKLES trait
   COMMIT_DANGER_DISCOUNT: 0.12, // carrier close to the defender's own goal
   COMMIT_MIN: 0.2,
-  COMMIT_MAX: 0.7,
+  COMMIT_MAX: 0.6,
   DANGER_DISTANCE: 25,
+  COMMIT_OVERCONFIDENCE: 0.0, // logit points lost between "I think I win this" and reality
 } as const;
 
 export const TAKE_ON_ATTACK: AttributeWeights = {

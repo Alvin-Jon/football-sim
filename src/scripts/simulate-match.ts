@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { MatchInitializationService } from "../modules/football-simulation/services/match-initialization.service.js";
 import { MatchEngineService } from "../modules/football-simulation/services/match-engine.service.js";
 import { MatchTUI } from "../tui/match-tui.js";
-import { BAYVIEW, MANFIELD, VALENCIA, NORTHBRIDGE } from "../db/teams/index.js";
+import { BAYVIEW, MANFIELD, VALENCIA, NORTHBRIDGE, REAL_MADRID, BARCELONA, ARSENAL, CHELSEA, LIVERPOOL, MANCHESTER_UNITED, BAYERN, MANCHESTER_CITY, PSG} from "../db/teams/index.js";
 import type { RefereeInstance } from "../modules/football-simulation/types/match.types.js";
 
 type Match = ReturnType<typeof MatchInitializationService.initialize>;
@@ -84,11 +84,11 @@ async function simulateMatch() {
   const tui = new MatchTUI();
 
   try {
-    const homeTeam = NORTHBRIDGE;
-    const awayTeam = VALENCIA;
+    const homeTeam = ARSENAL;
+    const awayTeam = REAL_MADRID;
 
     let match = MatchInitializationService.initialize(
-      "test-match-001",
+      "test-match-001", 
       homeTeam,
       awayTeam,
     );

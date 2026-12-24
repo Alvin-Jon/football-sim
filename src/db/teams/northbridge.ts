@@ -11,15 +11,15 @@ const NORTHBRIDGE_PLAYERS: Player[] = [
   PLAYERS.Andre_Kovac,
   PLAYERS.Viktor_Strand,
   PLAYERS.Tomas_Lindqvist,
+  PLAYERS.Pitrarch,
   PLAYERS.Sam_Whitfield,
   PLAYERS.Diego_Martinez,
-  PLAYERS.Pitrarch,
   PLAYERS.Elias_Berg,
   PLAYERS.Luca_Mancini,
   PLAYERS.Henry_Okafor,
 ];
 
-const formation = FORMATION_442;
+const formation = FORMATION_442_DIAMOND;
 
 const players: Player[] = NORTHBRIDGE_PLAYERS.map((player, index) => {
   const slot = formation.slots[index];

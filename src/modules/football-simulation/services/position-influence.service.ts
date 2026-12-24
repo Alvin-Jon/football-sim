@@ -65,7 +65,7 @@ export class PositionInfluenceService {
       THROUGH_BALL: 10,
       LONG_BALL: -6,
       DRIBBLE: 6,
-      SHOOT: 2,
+      SHOOT: 4,
       MAKE_RUN: 9,
       SUPPORT: 3,
     },

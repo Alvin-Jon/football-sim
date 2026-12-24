@@ -1,6 +1,6 @@
 import type { Player } from "../../modules/football-simulation/types/player.types.js";
 import type { Team } from "../../modules/football-simulation/types/team.types.js";
-import { FORMATION_433, FORMATION_343, FORMATION_4231_CM, FORMATION_4231_DM  } from "../../modules/football-simulation/formations/index.js";
+import { FORMATION_433, FORMATION_343, FORMATION_4231_CM, FORMATION_4231_DM, FORMATION_4123, FORMATION_442, FORMATION_442_DIAMOND  } from "../../modules/football-simulation/formations/index.js";
 import {PLAYERS} from "../players/players.js";
 import { type PlayerAttributes } from "../../modules/football-simulation/types/player.types.js";
 
@@ -16,7 +16,7 @@ const BAYVIEW_PLAYERS: Player[] = [
     PLAYERS.D_Wright,
     PLAYERS.Rapheal,
     PLAYERS.P_Coleman,
-    PLAYERS.Lamine_Yamal
+    PLAYERS.A_Esteban
 ]
 
 const formation = FORMATION_433;

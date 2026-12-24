@@ -51,7 +51,7 @@ export class TackleDuelService {
     const defence = this.rate(
       tackler.attributes,
       mode === "TAKE_ON" ? TAKE_ON_DEFENCE : SHIELD_DEFENCE,
-    );
+    );  
 
     const frontness = this.getFrontness(tacklerState, carrierState);
     const momentum =
@@ -99,15 +99,22 @@ export class TackleDuelService {
   resolve(input: DuelInput): DuelOutcome {
     const estimate = this.estimate(input);
 
+    const logit = Math.log(estimate.tackleChance / (1 - estimate.tackleChance));
+    const actualChance = clamp(
+      sigmoid(logit - D.COMMIT_OVERCONFIDENCE),
+      D.MIN_TACKLE_CHANCE,
+      D.MAX_TACKLE_CHANCE,
+    );
+
     const roll = this.random();
     const result: DuelResult =
-      roll < estimate.tackleChance * estimate.cleanShare
+      roll < actualChance * estimate.cleanShare
         ? "WON"
-        : roll < estimate.tackleChance
+        : roll < actualChance
           ? "LOOSE"
           : "BEATEN";
 
-    return { ...estimate, result };
+    return { ...estimate, tackleChance: actualChance, result };
   }
 
   private getMode(carrierState: PlayerMatchState): DuelMode {

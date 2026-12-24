@@ -160,10 +160,10 @@ const ON_BALL_ACTIONS: ReadonlyArray<DecisionResult["action"]> = [
 export class MatchActionService {
   private static readonly RELEASE_LOCKOUT_TICKS = 10;
   private static readonly PASSER_EXCLUSION_TICKS = 30;
-  private static readonly TACKLE_COOLDOWN_TICKS = 120;
+  private static readonly TACKLE_COOLDOWN_TICKS = 1010;
   private static readonly CONTEST_INTERVAL_TICKS = 8;
   private static readonly OPPONENT_CONTEST_SCALE = 0.45;
-  private static readonly POSSESSION_SHIELD_TICKS = 20;
+  private static readonly POSSESSION_SHIELD_TICKS = 15;
   private static readonly MIN_HOLD_TICKS = 80;
   private static readonly PRESSURE_HOLD_TICKS = 10;
   private static readonly MIN_HOLD_FLOOR_TICKS = 6;
@@ -672,8 +672,12 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     const age = match.tick - pending.tick;
     if (match.restart) {
       if (match.restart.type === "THROW_IN") {
-        MatchStatisticsService.recordClearanceWon(match, pending.playerId);
-      }
+    if (match.restart.teamId === pending.teamId) {
+      MatchStatisticsService.recordClearanceWon(match, pending.playerId);
+    } else {
+      MatchStatisticsService.recordClearanceFailed(match, pending.playerId);
+    }
+  }
       this.pendingClearances.delete(match.id);
       return;
     }
@@ -2564,9 +2568,9 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
 
     const outcome = this.tackleDuel.resolve(duelInput);
     const hardTackle = duelInput.hardTackle;
-    if (this.resolveFoul(match, teamId, player, state, carrier, hardTackle)) {
-      MatchStatisticsService.recordTackle(match, teamId, player.id, false);
-      return;
+    const mayFoul = outcome.result !== "WON" || this.random() < 0.15;
+    if (mayFoul && this.resolveFoul(match, teamId, player, state, carrier, hardTackle)) {
+      return; // a foul is a foul, not a failed tackle attempt so we won't record
     }
 
     this.applyDuelOutcome(match, teamId, player, state, carrier, outcome);

@@ -14,7 +14,7 @@ const BAYVIEW_PLAYERS: Player[] = [
     PLAYERS.Thomas,
     PLAYERS.Jones,
     PLAYERS.Elias,
-    PLAYERS.kvarashikila,
+    PLAYERS.D_Brandt,
     PLAYERS.Sebastian,
     PLAYERS.Alonso
 ]

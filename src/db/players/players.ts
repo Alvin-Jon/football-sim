@@ -521,10 +521,10 @@ const Pitrarch: PlayerSeed = {
     acceleration: 14,
     stamina: 15,
     strength: 17,
-    agility: 14,
-    jumping: 16,
+    agility: 15,
+    jumping: 17,
 
-    passing: 15,
+    passing: 17,
     shooting: 12,
     crossing: 17,
     dribbling: 14,
@@ -538,7 +538,7 @@ const Pitrarch: PlayerSeed = {
     composure: 14,
     aggression: 17,
     teamwork: 15,
-    concentration: 13,
+    concentration: 15,
 
     reflexes: 0,
     handling: 0,
@@ -822,9 +822,9 @@ const A_Gomez: PlayerSeed = {
   },
 };
 
-const Lamine_Yamal: PlayerSeed = {
-  id: "lamine-yamal",
-  name: "Lamine Yamal",
+const A_Esteban: PlayerSeed = {
+  id: "A-Esteban",
+  name: "A. Esteban",
   position: "RW",
   personality: "AGGRESSIVE",
   traits: ["SHOOTS_FROM_DISTANCE", "RUNS_WITH_BALL", "TRICKSTER", "LIKES_TO_CUT_INSIDE", "MAKES_LATE_RUNS", "GETS_INTO_OPPOSITION_AREA"],
@@ -1212,9 +1212,9 @@ const Elias: PlayerSeed = {
   },
 };
 
-const kvarashikila: PlayerSeed = {
-  id: "kvarashikila",
-  name: "kvarashikila",
+const D_Brandt: PlayerSeed = {
+  id: "D-brandt",
+  name: "D. Brandt",
   position: "LW",
   personality: "ADVENTUROUS",
   traits: ["LIKES_TO_CUT_INSIDE", "PLACES_SHOTS", "RUNS_WITH_BALL", "SHOOTS_FROM_DISTANCE"],
@@ -1649,28 +1649,28 @@ const Elias_Berg: PlayerSeed = {
   name: "E. Berg",
   position: "AM",
   personality: "ADVENTUROUS",
-  traits: ["TRIES_RISKY_PASSES", "LIKES_TO_MOVE_INTO_CHANNELS", "MAKES_LATE_RUNS"],
+  traits: ["TRIES_RISKY_PASSES", "LIKES_TO_MOVE_INTO_CHANNELS", "MAKES_LATE_RUNS", "SHOOTS_FROM_DISTANCE", "TRICKSTER"],
   attributes: {
     pace: 14,
     acceleration: 15,
-    stamina: 14,
+    stamina: 15,
     strength: 10,
     agility: 17,
     jumping: 10,
 
     passing: 17,
-    shooting: 14,
+    shooting: 15,
     crossing: 14,
     dribbling: 17,
     ballControl: 17,
     tackling: 8,
 
     vision: 18,
-    decisions: 14,
-    positioning: 14,
+    decisions: 15,
+    positioning: 15,
     anticipation: 15,
-    composure: 15,
-    aggression: 9,
+    composure: 17,
+    aggression: 15,
     teamwork: 14,
     concentration: 13,
 
@@ -1782,7 +1782,7 @@ const playerSeeds = {
   Ahmed_Lucas,
   P_Coleman,
   A_Gomez,
-  Lamine_Yamal,
+  A_Esteban,
   Rodrigo,
   Marcus,
   Daniel,
@@ -1792,7 +1792,7 @@ const playerSeeds = {
   Thomas,
   Jones, 
   Elias,
-  kvarashikila,
+  D_Brandt,
   Alonso,
   Sebastian,
   Henry_Okafor,

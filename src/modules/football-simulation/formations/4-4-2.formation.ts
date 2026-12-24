@@ -54,13 +54,13 @@ export const FORMATION_442: FormationDefinition = {
     // Central Midfielders
     {
       id: "LCM",
-      position: "DM",
+      position: "CM",
       attackingPosition: { x: 48, y: 34 },
       defensivePosition: { x: 35, y: 34 },
     },
     {
       id: "RCM",
-      position: "AM",
+      position: "CM",
       attackingPosition: { x: 48, y: 66 },
       defensivePosition: { x: 35, y: 66 },
     },

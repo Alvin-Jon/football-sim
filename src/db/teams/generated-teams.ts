@@ -21,6 +21,7 @@ import {
   FORMATION_4231_CM,
   FORMATION_4231_DM,
   FORMATION_442_DIAMOND,
+  FORMATION_442
 } from "../../modules/football-simulation/formations/index.js";
 
 const TEAM_SEEDS = [
@@ -39,6 +40,7 @@ const FORMATIONS: FormationDefinition[] = [
   FORMATION_4231_CM,
   FORMATION_4231_DM,
   FORMATION_442_DIAMOND,
+  FORMATION_442
 ];
 
 const FIRST_NAMES = [

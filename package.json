@@ -30,6 +30,7 @@
     "blessed": "^0.1.81",
     "blessed-contrib": "^4.11.0",
     "close-with-grace": "^2.5.0",
+    "csv-parse": "^7.0.3",
     "dotenv": "^17.4.2",
     "fastify": "^5.12.7",
     "fastify-mongoose-api": "^1.2.28",
