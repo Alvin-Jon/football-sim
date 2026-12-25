@@ -8,7 +8,9 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "simulate": "tsx src/scripts/simulate-match.ts",
-    "simulate-h": "npx tsx src/scripts/simulate-headless.ts"
+    "simulate-h": "npx tsx src/scripts/simulate-headless.ts",
+    "season": "tsx src/scripts/simulate-season.ts",
+    "horizon-cup": "tsx src/scripts/simulate-horizon-cup.ts"
   },
   "keywords": [],
   "author": "",

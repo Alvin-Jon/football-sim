@@ -9,6 +9,22 @@ listed effect does not mean the attribute is used in every situation.
 Current roster initialization sets condition and match fitness to 100 and
 derives injury proneness from stamina; these values are not yet used by gameplay.
 
+## Roster sources
+
+Generated teams create attributes directly on the 1-20 simulation scale. For
+real-player imports, `src/db/real_players/import-players.ts` first combines
+source FC26 fields into each domain attribute on a 1-99 scale, then converts
+those values to the 1-20 scale using:
+
+```text
+20 = 99, 1 = 1
+```
+
+The importer also derives personality and player traits from the source data,
+records extra metadata such as age, height, weak foot, club, nationality,
+secondary positions, overall, and potential, and writes the converted players
+to JSON for loading at runtime.
+
 ## Physical
 
 | Attribute | Current gameplay effect |

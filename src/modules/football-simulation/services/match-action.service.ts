@@ -3722,7 +3722,11 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         )[0]
       : teammates.find(
           ({ player }) => player.id === restart.receiverIds?.[0],
-        );
+        ) ?? teammates.sort(
+          (a, b) =>
+            PitchService.getDistance(a.state.position, restart.position) -
+            PitchService.getDistance(b.state.position, restart.position),
+        )[0];
 
     if (!receiver) {
       throw new Error(`${team.name} has no receiver for ${restart.type.toLowerCase()}`);
@@ -4078,7 +4082,6 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     }
 
     event.outcome = outcome;
-    process.stderr.write(`[penalty] ${outcome}\n`);
     MatchStatisticsService.recordPenaltyOutcome(
       match,
       event.teamId,

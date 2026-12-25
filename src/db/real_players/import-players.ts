@@ -169,12 +169,12 @@ export function toPlayer(r: Row): ImportedPlayer {
   const a = attributes(r, position!);
 
   return {
-    id: r.player_id,
-    name: r.short_name,
-    position,
-    personality: personality(a, position),
+    id: r.player_id!,
+    name: r.short_name!,
+    position: position!,
+    personality: personality(a, position!),
     attributes: toTwenty(a), // traits and personality above use the 1-99 values
-    traits: traits(r, position, a),
+    traits: traits(r, position!, a),
     secondaryPositions,
     overall: num(r, "overall"),
     potential: num(r, "potential"),
@@ -182,8 +182,8 @@ export function toPlayer(r: Row): ImportedPlayer {
     heightCm: num(r, "height_cm"),
     preferredFoot: r.preferred_foot === "Left" ? "LEFT" : "RIGHT",
     weakFoot: num(r, "weak_foot"),
-    club: r.club_name,
-    nationality: r.nationality_name,
+    club: r.club_name!,
+    nationality: r.nationality_name!,
   };
 }
 
