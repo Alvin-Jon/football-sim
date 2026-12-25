@@ -8,6 +8,6 @@ const getPlayer = (team: any, player_name: string) => {
   return squad.find((player: any) => player.name.includes(player_name.slice(0, 5)));
 };
 
-console.log(getSquad("Paris saint-german").splice(0, 11));
+//console.log(getSquad("Paris saint-german").splice(0, 11));
 
-//console.log(getPlayer("Real Madrid", "K. Mbappé"));
+console.log(getPlayer("Real Madrid", "K. Mbappé"));

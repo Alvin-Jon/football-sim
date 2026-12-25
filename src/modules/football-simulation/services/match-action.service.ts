@@ -164,7 +164,7 @@ export class MatchActionService {
   
   private static readonly OPPONENT_CONTEST_SCALE = 0.3;
   private static readonly POSSESSION_SHIELD_TICKS = 15;
-  private static readonly MIN_HOLD_TICKS = 80;
+  private static readonly MIN_HOLD_TICKS = 120;
   private static readonly PRESSURE_HOLD_TICKS = 10;
   private static readonly MIN_HOLD_FLOOR_TICKS = 6;
   private static readonly SHOT_ERROR_BASE = 0.3;
@@ -535,6 +535,24 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     context: DecisionContext,
   ): void {
     this.cancelRunningAction(player.id, state);
+    const limits: Record<string, number> = {
+    CB: 4, DM: 5, LB: 10, RB: 10, CM: 8,
+  };
+  const limit = limits[player.position] ?? Infinity;
+  const origin = this.possessionOrigins.get(player.id);
+  const carried = origin
+    ? PitchService.getDistance(origin, state.position)
+    : 0;
+
+  if (
+    carried >= limit &&
+    calculatePressure(state.position, context.opponents) < 0.3
+  ) {
+    state.targetPosition = null;
+    state.isMoving = false;
+    state.currentAction = "IDLE";
+    return;
+  }
     state.targetPosition = chooseCarryTarget(
       state.position,
       this.positionService.getAttackSign(context.attackingDirection),
