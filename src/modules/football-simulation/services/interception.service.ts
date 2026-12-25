@@ -175,11 +175,21 @@ export class InterceptionService {
         sample.position,
       );
 
+      // Only momentum towards the sample point helps the defender get there.
+      const speedToward = distance > 0
+        ? Math.max(
+            0,
+            (state.velocity.x * (sample.position.x - state.position.x) +
+              state.velocity.y * (sample.position.y - state.position.y)) /
+              distance,
+          )
+        : 0;
+
       const reachableDistance = this.getReachableDistance(
         availableTime,
         effectiveMaxSpeed,
         acceleration,
-        state.currentSpeed,
+        speedToward,
       );
 
       if (
@@ -194,7 +204,7 @@ export class InterceptionService {
         distance,
         effectiveMaxSpeed,
         acceleration,
-        state.currentSpeed,
+        speedToward,
       );
 
       if (estimatedArrivalTime === null) {

@@ -244,10 +244,24 @@ export class DecisionEngineService {
         carrierDistance <= TacticsService.CLOSE_PRESS_DISTANCE
       )
       ) {
+        // Near our goal, close down from the goal side of the carrier.
+          const ownGoal = {
+            x: PITCH_DIMENSIONS.length - context.goalPosition.x,
+            y: PITCH_DIMENSIONS.width / 2,
+          };
+          const carrierPos = defensiveTarget.state.position;
+          const toGoal = PitchService.getDistance(carrierPos, ownGoal);
+          const pressTarget =
+            ballCarrier && toGoal > 1.5 && toGoal < 30
+              ? {
+                  x: carrierPos.x + ((ownGoal.x - carrierPos.x) / toGoal) * 1.2,
+                  y: carrierPos.y + ((ownGoal.y - carrierPos.y) / toGoal) * 1.2,
+                }
+              : carrierPos;
         candidates.push({
           action: "PRESS",
           score: 0,
-          targetPosition: defensiveTarget.state.position,
+          targetPosition: pressTarget,
           targetPlayerId: defensiveTarget.player.id,
           reasoning: ["Apply pressure to the opposition"],
         });
@@ -274,6 +288,38 @@ export class DecisionEngineService {
         // and only if they are inside this player's zone.
         let markTarget: DecisionContext["opponents"][number] | undefined;
         let markDistance = Infinity;
+
+        if (ballCarrier) {
+        const from = ballCarrier.state.position;
+        const ownGoal = {
+          x: PITCH_DIMENSIONS.length - context.goalPosition.x,
+          y: PITCH_DIMENSIONS.width / 2,
+        };
+        const gap = PitchService.getDistance(from, ownGoal);
+
+        if (gap > 3 && gap < 25) {
+          const step = Math.min(4, gap / 2);
+          const point = {
+            x: from.x + ((ownGoal.x - from.x) / gap) * step,
+            y: from.y + ((ownGoal.y - from.y) / gap) * step,
+          };
+          const mine = PitchService.getDistance(playerPosition, point);
+          const closer = context.teammates.filter(
+            (t) =>
+              t.player.position !== "GK" &&
+              PitchService.getDistance(t.state.position, point) < mine,
+          ).length;
+
+          if (mine < 15 && closer < 2) {
+            return [{
+              action: "COVER_GOAL",
+              score: 0,
+              targetPosition: point,
+              reasoning: ["Get into the shooting lane"],
+            }];
+          }
+        }
+      }
         const cover = GoalCoverService.getAssignment(context);
 
         if (cover) {
@@ -307,10 +353,23 @@ export class DecisionEngineService {
               formation.shapePosition,
             ) <= formation.roamRadius)
         ) {
+          const goal = {
+              x: PITCH_DIMENSIONS.length - context.goalPosition.x,
+              y: PITCH_DIMENSIONS.width / 2,
+            };
+            const mark = markTarget.state.position;
+            const gap = PitchService.getDistance(mark, goal);
+            const markPosition =
+              gap > 2 && gap < 35
+                ? {
+                    x: mark.x + ((goal.x - mark.x) / gap) * 1.5,
+                    y: mark.y + ((goal.y - mark.y) / gap) * 1.5,
+                  }
+                : mark;
           candidates.push({
             action: "MARK",
             score: 0,
-            targetPosition: markTarget.state.position,
+            targetPosition: markPosition,
             targetPlayerId: markTarget.player.id,
             reasoning: ["Opponent available to mark"],
           });

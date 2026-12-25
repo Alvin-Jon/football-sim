@@ -26,7 +26,7 @@ export interface Deflection {
 //later we would use jumping to increase height and maybe reflexes for high chance 
 
 export class ShotBlockService {
-  static readonly BLOCK_RADIUS = 1.3;
+  static readonly BLOCK_RADIUS = 1.7;
   static readonly MAX_BLOCK_HEIGHT = 1.8;
   static readonly MIN_SHOT_SPEED = 8;
   static readonly MAX_BLOCKERS = 2;
@@ -157,6 +157,7 @@ export class ShotBlockService {
 
     for (const { defender } of touching) {
       record.players.add(defender.player.id);
+       
 
       const chance = this.chance(
         defender.player,
@@ -198,20 +199,20 @@ export class ShotBlockService {
 }
 
   // Chance that a defender blocks a shot he is in the path of. A defender who
-  // has set himself for the block (committed) is better placed.
+  // has set himself for the block (committed) is better placed. 
   chance(player: Player, shotSpeed: number, committed: boolean): number {
     const a = player.attributes;
     const norm = (value: number): number => (value - 1) / 19;
 
     const raw =
-      0.2 +
+      0.45 +   // was 0.2
       0.2 * norm(a.anticipation) +
       0.15 * norm(a.positioning) +
       0.1 * norm(a.agility) +
       (committed ? 0.15 : 0) -
       0.008 * Math.max(0, shotSpeed - 12);
 
-    return Math.max(0.05, Math.min(0.75, raw));
+    return Math.max(0.05, Math.min(0.9, raw)); // cap was 0.75
   }
 
   private findOpportunity(

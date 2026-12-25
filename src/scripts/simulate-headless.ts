@@ -19,7 +19,7 @@ import type {
   PassFailureReason,
   PassKind,
 } from "../modules/football-simulation/types/statistics.types.js";
-import { BAYVIEW, MANFIELD } from "../db/teams/index.js";
+import { BAYVIEW, MANFIELD, CHELSEA, MANCHESTER_CITY } from "../db/teams/index.js";
 
 const MATCHES = Number(process.argv[2] ?? 3);
 const BASE_SEED = Number(process.argv[3] ?? 1);
@@ -462,8 +462,8 @@ function playMatch(index: number): Match {
 
   let match = MatchInitializationService.initialize(
     `headless-${index}`,
-    withTactics(SWAP ? MANFIELD : BAYVIEW, "HOME"),
-    withTactics(SWAP ? BAYVIEW : MANFIELD, "AWAY"),
+    withTactics(SWAP ? CHELSEA : BAYVIEW, "HOME"),
+    withTactics(SWAP ? BAYVIEW : MANCHESTER_CITY, "AWAY"),
   );
 
   match = engine.start(match);

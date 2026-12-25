@@ -39,8 +39,12 @@ export class ClearanceEvaluationService {
         ),
     ).length;
 
-    let score = -15 + danger * 30 + pressure * 35;
-    if (safeOutlets === 0) score += 15;
+    // Don't clear when there's time on the ball, unless right by goal.
+    if (pressure < 0.25 && toGoal > 12) return -100;
+
+    let score = -8 + danger * 30 + pressure * 35;
+    if (toGoal < 14) score += 10;
+    if (safeOutlets === 0) score += 10;
 
     const attributes = context.player.player.attributes;
     score +=
