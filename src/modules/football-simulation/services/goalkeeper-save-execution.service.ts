@@ -20,6 +20,7 @@ export class GoalkeeperSaveExecutionService {
     goalkeeperState: PlayerMatchState,
     ball: BallState,
     saveType: GoalkeeperSaveType,
+    isShotSave = false,
   ): boolean {
     const distance = PitchService.getDistance(
       goalkeeperState.position,
@@ -27,7 +28,10 @@ export class GoalkeeperSaveExecutionService {
     );
 
     // The goalkeeper must physically reach the ball.
-    if (distance > GOALKEEPER_CONSTANTS.SAVE_CONTACT_RADIUS) {
+    if (
+      distance > GOALKEEPER_CONSTANTS.SAVE_CONTACT_RADIUS ||
+      (isShotSave && ball.height > GOALKEEPER_CONSTANTS.MAX_SAVE_HEIGHT)
+    ) {
       return false;
     }
 
@@ -54,12 +58,6 @@ export class GoalkeeperSaveExecutionService {
     goalkeeperState: PlayerMatchState,
     ball: BallState,
   ): boolean {
-    if (
-      ball.height > GOALKEEPER_CONSTANTS.MAX_SAVE_HEIGHT
-    ) {
-      return false;
-    }
-
     this.ballInteractionService.assignPossession(
       context.goalkeeper.playerId,
       context.goalkeeper.teamId,

@@ -26,6 +26,7 @@ import { DRIBBLE_CONSTANTS } from "../constants/dribble.constants.js";
 import { INTERCEPTION_CONSTANTS } from "../constants/interception.constants.js";
 import { PITCH_DIMENSIONS } from "../constants/pitch.constants.js";
 import { RECEIVING_CONSTANTS } from "../constants/receiving.constants.js";
+import { STAMINA_CONSTANTS } from "../constants/stamina.constants.js";
 import { DIVE_CONSTANTS } from "../constants/goalkeeper-dive.constants.js";
 import { ActionEngineService } from "./action-engine.service.js";
 import { BallInteractionService } from "./ball-interaction.service.js";
@@ -1493,17 +1494,6 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       );
     }
 
-    const penalty = this.pendingShots.get(match.id);
-    if (
-      penalty?.isPenalty &&
-      penalty.teamId !== team.id &&
-      match.ball.possessionPlayerId === null
-    ) {
-      penalty.rollChance = 0.2;
-      penalty.rollSucceeded ??= this.random() < 0.2;
-      if (!penalty.rollSucceeded) return; // he can dive, but not touch it
-    }
-
     if (decision.action === "DISTRIBUTE") {
       this.distributeGoalkeeperBall(
         match,
@@ -1559,6 +1549,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         !this.rollShotSave(
           match,
           goalkeeper.id,
+          state,
           context,
           effectiveShot,
           decision.saveType,
@@ -1575,6 +1566,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       state,
       match.ball,
       decision.saveType,
+      true,
     );
 
     if (saved) {
@@ -2352,6 +2344,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       context.opponents.map((opponent) => opponent.state),
     );
     if (result.successful) {
+      this.drainStamina(state, STAMINA_CONSTANTS.SHOT_COST);
       this.setLastTouchTeamId(match, team.id);
       this.lockOut(match, player.id);
       state.currentAction = "SHOOTING";
@@ -3217,20 +3210,35 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
   private rollShotSave(
     match: MatchState,
     goalkeeperId: string,
+    goalkeeperState: PlayerMatchState,
     context: GoalkeeperContext,
     predictedShot: PredictedShot,
     saveType: GoalkeeperSaveType,
   ): boolean {
-    if (this.pendingShots.get(match.id)?.isPenalty) return true;
     const shot = this.pendingShots.get(match.id);
     const key = shot ? `${shot.shooterId}:${shot.tick}` : null;
 
     if (key !== null) {
       const previous = this.saveRolls.get(goalkeeperId);
       if (previous?.key === key) return previous.successful;
+      this.drainStamina(
+        goalkeeperState,
+        STAMINA_CONSTANTS.GOALKEEPER_SAVE_ATTEMPT_COST,
+      );
     }
 
-    const result = this.goalkeeperSave.evaluateSave(context, predictedShot, saveType);
+    const saveContext = {
+      ...context,
+      goalkeeper: {
+        ...context.goalkeeper,
+        stamina: goalkeeperState.stamina,
+      },
+    };
+    const result = this.goalkeeperSave.evaluateSave(
+      saveContext,
+      predictedShot,
+      saveType,
+    );
 
     if (shot && shot.teamId !== this.getPlayerTeamId(match, goalkeeperId)) {
       shot.rollChance = result.saveChance;

@@ -46,7 +46,7 @@ export class GoalkeeperSaveService {
       chance += attributes.aerialAbility * 0.015;
     }
 
-    chance -= shot.timeToGoal * 0.08;
+    chance += shot.timeToGoal * 0.08;
 
     // Harder to save: further to cover, faster, and nearer the post.
     const keeper = context.goalkeeper.position;

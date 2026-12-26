@@ -12,6 +12,9 @@ export const STAMINA_CONSTANTS = {
   HIGH_SPEED_DRAIN: 0.02,
   JOG_DRAIN: 0.006,
 
+  SHOT_COST: 0.5,
+  GOALKEEPER_SAVE_ATTEMPT_COST: 5,
+
   // Recovery per second (positive = stamina regained).
   WALK_RECOVERY: 0.004,
   IDLE_RECOVERY: 0.025,
@@ -25,5 +28,5 @@ export const STAMINA_CONSTANTS = {
   MAX_RECOVERY_MULTIPLIER: 1.2,
 
   // Stamina points regained at half-time.
-  HALF_TIME_RECOVERY: 25,
+  HALF_TIME_RECOVERY: 20,
 } as const;

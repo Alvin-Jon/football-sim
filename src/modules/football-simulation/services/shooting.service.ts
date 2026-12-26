@@ -69,6 +69,7 @@ export class ShootingService {
 
     const power = this.calculatePower(
       player,
+      playerState,
       options.type,
       options.technique ?? "FOOT",
       options.executionSkill,
@@ -155,6 +156,7 @@ export class ShootingService {
 
   private calculatePower(
     player: Player,
+    playerState: PlayerMatchState,
     type: ShotOptions["type"],
     technique: ShotTechnique,
     executionSkillOverride?: number,
@@ -181,8 +183,12 @@ export class ShootingService {
     const executionBonus = normalizedExecutionSkill * 2;
 
     const multiplier = this.getPowerMultiplier(type);
+    const stamina = Math.max(0, Math.min(100, playerState.stamina)) / 100;
+    const staminaMultiplier =
+      SHOOTING_CONSTANTS.MIN_STAMINA_POWER_MULTIPLIER +
+      stamina * (1 - SHOOTING_CONSTANTS.MIN_STAMINA_POWER_MULTIPLIER);
 
-    return (basePower + executionBonus) * multiplier;
+    return (basePower + executionBonus) * multiplier * staminaMultiplier;
   }
 
   private getPowerMultiplier(

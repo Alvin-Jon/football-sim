@@ -92,11 +92,21 @@ this.awayPanel.key(["down", "j"], () => {
     this.awayPanel.setLabel(` ${match.awayTeam.name} `);
 
     this.homePanel.setContent(
-      this.renderTeamPlayers(match.homeTeam.players, players, ratings),
+      this.renderTeamPlayers(
+        match.homeTeam.players,
+        match.homeTeamState.playerStates,
+        players,
+        ratings,
+      ),
     );
 
     this.awayPanel.setContent(
-      this.renderTeamPlayers(match.awayTeam.players, players, ratings),
+      this.renderTeamPlayers(
+        match.awayTeam.players,
+        match.awayTeamState.playerStates,
+        players,
+        ratings,
+      ),
     );
 
     this.screen.render();
@@ -104,6 +114,7 @@ this.awayPanel.key(["down", "j"], () => {
 
   private renderTeamPlayers(
     teamPlayers: Match["homeTeam"]["players"],
+    playerStates: Match["homeTeamState"]["playerStates"],
     statistics: Match["statistics"]["players"],
     ratings: ReadonlyMap<string, number>,
   ): string {
@@ -125,6 +136,7 @@ this.awayPanel.key(["down", "j"], () => {
       this.pad("FC/FS", 6),
       this.pad("YC/RC", 5),
       this.pad("OFF", 3),
+      this.pad("STA", 4),
       this.pad("RAT", 4),
     ].join(" ");
 
@@ -132,6 +144,10 @@ this.awayPanel.key(["down", "j"], () => {
 
     const rows = teamPlayers.map((player) => {
       const stats = statistics[player.id] ?? this.emptyStats();
+      const playerState = playerStates[player.id];
+      if (!playerState) {
+        throw new Error(`Missing match state for player: ${player.id}`);
+      }
       const rating = ratings.get(player.id);
       if (rating === undefined) {
         throw new Error(`Missing match rating for player: ${player.id}`);
@@ -155,6 +171,7 @@ this.awayPanel.key(["down", "j"], () => {
           this.pad(`${stats.foulsCommitted}/${stats.foulsSuffered}`, 6),
           this.pad(`${stats.yellowCards}/${stats.redCards}`, 5),
           this.pad(String(stats.offsides), 3),
+          this.pad(`${Math.round(playerState.stamina)}%`, 4),
           this.colorRating(rating),
         ].join(" ");
       return playerRow;

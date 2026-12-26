@@ -78,6 +78,7 @@ export class MatchRatingService {
   private static readonly MAX_RATING = 10;
   private static readonly MIN_RATING = 4;
   private static readonly RED_CARD_DEDUCTION = 1.5;
+  private static readonly PENALTY_CONCEDED_DEDUCTION = 0.3;
   private static readonly OFFSIDE_LINE_BONUS = 0.1;
   private static readonly OFFSIDE_LAST_DEFENDER_BONUS = 0.15;
   private static readonly MAX_GOALS_COUNTED = 6;
@@ -317,7 +318,9 @@ export class MatchRatingService {
       impact < 0 ? impact * MatchRatingService.FORGIVENESS : impact;
     const rating =
       this.toRating(finalImpact) -
-      (stats.redCards > 0 ? MatchRatingService.RED_CARD_DEDUCTION : 0);
+      (stats.redCards > 0 ? MatchRatingService.RED_CARD_DEDUCTION : 0) -
+      stats.penaltiesConceded *
+        MatchRatingService.PENALTY_CONCEDED_DEDUCTION;
 
     return {
       playerId: player.id,
