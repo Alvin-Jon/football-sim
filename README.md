@@ -56,7 +56,8 @@ The following systems are implemented as services and exported from
   goalkeeper decisions, evaluates save chances, executes catches/parries/
   punches, selects a distribution target, and maintains goalkeeper statistics.
 - **Positioning and player traits:** provides formation-position preferences
-  and attribute/action influences for the supported player traits.
+  and attribute/action influences, including Workhorse pressing and stamina
+  behavior, Dictates Tempo passing support, and coordinated offside traps.
 - **Match rules and restarts:** models fouls, cards, offside decisions,
   throw-ins, corners, free kicks, penalties, kick-offs, and
   goalkeeper free-kick or distribution decisions.

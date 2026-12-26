@@ -31,6 +31,8 @@ export class DecisionPersistenceService {
 
     BLOCK_SHOT: 1,
     COVER_GOAL: 4,
+    GET_OPEN: 4,
+    STEP_UP: 4,
 
     TACKLE: 1,
     HARD_TACKLE: 1,
@@ -81,12 +83,15 @@ export class DecisionPersistenceService {
       const offsideLineX = OffsideService.getEffectiveOffsideLineX(
         context.ball.position,
         context.attackingDirection,
-        context.opponents,
+        OffsideService.perceivedBy(context.player, context.opponents),
       );
       const targetMargin =
         (offsideLineX - decision.targetPosition.x) * sign;
 
-      if (targetMargin < OffsideService.ONSIDE_MOVEMENT_MARGIN) {
+      if (
+        targetMargin <
+        OffsideService.runMargin(context.player, context.tick) - 0.1
+      ) {
         return true;
       }
     }
@@ -95,6 +100,9 @@ export class DecisionPersistenceService {
     if (!!context.blockOpportunity !== (decision.action === "BLOCK_SHOT")) {
         return true;
       }
+
+    if (!!context.stepUpTarget !== (decision.action === "STEP_UP")) return true;
+    if (!!context.tempoSpot !== (decision.action === "GET_OPEN")) return true;
 
     // A defender who has closed to tackle range should re-evaluate immediately.
     if (context.phase === "DEFENDING" && decision.action !== "TACKLE" && decision.action !== "HARD_TACKLE") {
@@ -218,7 +226,9 @@ export class DecisionPersistenceService {
       "MARK",
       "TRACK_BACK",
       "INTERCEPT",
-      "COVER_GOAL"
+      "COVER_GOAL",
+      "GET_OPEN",
+      "STEP_UP",
     ].includes(action);
   }
 

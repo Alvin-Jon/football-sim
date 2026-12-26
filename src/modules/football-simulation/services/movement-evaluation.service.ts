@@ -23,6 +23,11 @@ export class MovementEvaluationService {
     const sign = this.positionService.getAttackSign(
       context.attackingDirection,
     );
+    const perceivedOpponents = OffsideService.perceivedBy(
+      context.player,
+      context.opponents,
+    );
+    const margin = OffsideService.runMargin(context.player, context.tick);
 
     const makeTarget = (x: number, y: number) =>
       PitchService.clampPosition(
@@ -30,7 +35,8 @@ export class MovementEvaluationService {
           { x, y },
           ballPosition,
           context.attackingDirection,
-          context.opponents,
+          perceivedOpponents,
+          margin,
         ),
       );
 
@@ -213,21 +219,18 @@ export class MovementEvaluationService {
     const sign = this.positionService.getAttackSign(
       context.attackingDirection,
     );
-    const offsideLineX = this.getOffsideLineX(context);
-    const margin = (offsideLineX - target.x) * sign;
-
-    if (margin < 0) return -40;
-    if (margin < 1.5) return -8;
-    if (margin < 4) return 4;
-    return 0;
-  }
-
-  private getOffsideLineX(context: DecisionContext): number {
-    return OffsideService.getEffectiveOffsideLineX(
+    const lineX = OffsideService.getEffectiveOffsideLineX(
       context.ball.position,
       context.attackingDirection,
-      context.opponents,
+      OffsideService.perceivedBy(context.player, context.opponents),
     );
+    const extra =
+      (lineX - target.x) * sign -
+      OffsideService.runMargin(context.player, context.tick);
+
+    if (extra < -0.5) return -40;
+    if (extra < 2.5) return 4;
+    return 0;
   }
 
   private evaluateAvailableSpace(

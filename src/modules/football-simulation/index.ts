@@ -26,6 +26,8 @@ export * from "./services/player-traits.service.js";
 export * from "./services/decision-evaluation.service.js";
 export * from "./services/decision-engine.service.js";
 export * from "./services/tactics.service.js";
+export * from "./services/dictate-tempo.service.js";
+export * from "./services/offside-trap.service.js";
 
 export * from "./services/pitch.service.js";
 export * from "./services/formation.service.js";

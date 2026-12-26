@@ -15,6 +15,7 @@ export interface TrapView {
   attackers: DecisionPlayer[];
   ball: Vector2D;
   ownGoalX: number;
+  forceLineFollow?: boolean;
 }
 
 const LINE = ["CB", "LB", "RB"];
@@ -22,6 +23,8 @@ const TRAP_TICKS = 30;
 const COOLDOWN_TICKS = 200;
 
 export class OffsideTrapService {
+  readonly stats: Record<string, number> = {};
+
   private readonly traps = new Map<string, Trap>();
   private readonly readyAt = new Map<string, number>();
   // Keyed by the DEFENDING team: when the opposing carrier can release.
@@ -29,21 +32,27 @@ export class OffsideTrapService {
 
   constructor(private readonly random: () => number) {}
 
+  private count(reason: string): false {
+    this.stats[reason] = (this.stats[reason] ?? 0) + 1;
+    return false;
+  }
+
   notePassIntent(teamKey: string, tick: number, releaseAt: number): void {
     this.passIntents.set(teamKey, { tick, releaseAt });
   }
 
   // Must fire BEFORE the ball is played: offside is judged at release.
   tryTrigger(teamKey: string, tick: number, view: TrapView): boolean {
-    if (tick < (this.readyAt.get(teamKey) ?? 0)) return false;
+    if (tick < (this.readyAt.get(teamKey) ?? 0)) return this.count("cooldown");
 
     const intent = this.passIntents.get(teamKey);
-    if (!intent || tick - intent.tick > 1) return false;
+    if (!intent) return this.count("no-intent");
+    if (tick - intent.tick > 1) return this.count("stale-intent");
 
     const attributes = view.trapper.player.attributes;
-    // Better anticipation means an earlier read: 8..20 ticks.
-    const lead = 8 + attributes.anticipation * 0.6;
-    if (intent.releaseAt - tick > lead) return false;
+    // Give the line enough time to move before release: 20..28 ticks.
+    const lead = 20 + attributes.anticipation * 0.4;
+    if (intent.releaseAt - tick > lead) return this.count("timing");
 
     const depth = (p: Vector2D) => Math.abs(p.x - view.ownGoalX);
     const line = view.teammates.filter(
@@ -53,15 +62,18 @@ export class OffsideTrapService {
     const ballDepth = depth(view.ball);
 
     // Not in our own box, and there must be room behind the ball.
-    if (lineDepth < 16 || ballDepth - lineDepth < 8) return false;
+    if (lineDepth < 16) return this.count("own-box");
+    if (ballDepth - lineDepth < 8) return this.count("insufficient-space");
     // A free carrier can just chip or run through the trap.
-    if (calculatePressure(view.ball, view.teammates) < 0.2) return false;
-    // Only worth it if someone is playing on the shoulder.
+    if (calculatePressure(view.ball, view.teammates) < 0.1) {
+      return this.count("pressure");
+    }
+    // Trigger early enough for runners to reach the defensive line.
     const runner = view.attackers.some((a) => {
       const d = depth(a.state.position);
-      return d >= lineDepth - 0.5 && d <= lineDepth + 4;
+      return d >= lineDepth - 2 && d <= lineDepth + 8;
     });
-    if (!runner) return false;
+    if (!runner) return this.count("no-runner");
 
     const newDepth = Math.min(
       lineDepth + 5,
@@ -75,7 +87,7 @@ export class OffsideTrapService {
         !line.includes(t) &&
         depth(t.state.position) < newDepth,
     );
-    if (straggler) return false;
+    if (straggler) return this.count("straggler");
 
     // Poor teamwork means a defender misses the cue and breaks the trap.
     const followers = new Set(
@@ -83,6 +95,7 @@ export class OffsideTrapService {
         .filter(
           (t) =>
             t.player.id === view.trapper.player.id ||
+            view.forceLineFollow ||
             this.random() < 0.65 + t.player.attributes.teamwork * 0.0175,
         )
         .map((t) => t.player.id),
@@ -94,6 +107,7 @@ export class OffsideTrapService {
       followers,
     });
     this.readyAt.set(teamKey, tick + COOLDOWN_TICKS);
+    this.stats.fired = (this.stats.fired ?? 0) + 1;
     return true;
   }
 
@@ -102,10 +116,15 @@ export class OffsideTrapService {
     tick: number,
     player: DecisionPlayer,
     ownGoalX: number,
+    ball: Vector2D,
   ): Vector2D | undefined {
     const trap = this.traps.get(teamKey);
     if (!trap || tick >= trap.expiresAt) return undefined;
     if (!trap.followers.has(player.player.id)) return undefined;
+
+    const { x, y } = player.state.position;
+    if (Math.hypot(ball.x - x, ball.y - y) <= 4) return undefined;
+    if (Math.abs(x - ownGoalX) >= trap.lineDepth - 0.5) return undefined;
 
     const sign = ownGoalX === 0 ? 1 : -1;
     return {

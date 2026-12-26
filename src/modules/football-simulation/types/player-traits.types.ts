@@ -20,6 +20,7 @@ export type PlayerTrait =
   | "GETS_INTO_OPPOSITION_AREA"
   | "LIKES_TO_MOVE_INTO_CHANNELS"
   | "COMES_DEEP_TO_GET_BALL"
+  | "LIKES_TO_PLAY_DEEP"
   | "MAKES_LATE_RUNS"
 
   // Crossing
@@ -30,4 +31,7 @@ export type PlayerTrait =
   | "STOPPER"
   | "STAYS_BACK_AT_ALL_TIMES"
   | "DIVES_INTO_TACKLES"
-  | "MARKS_TIGHTLY";
+  | "MARKS_TIGHTLY"
+  | "WORKHORSE"
+  | "DICTATES_TEMPO"
+  | "OFFSIDE_TRAPPER";

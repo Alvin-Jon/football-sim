@@ -28,6 +28,10 @@ export class CrossEvaluationService {
     let attackers = 0;
     let defenders = 0;
     let keeper = 0;
+    const perceivedOpponents = OffsideService.perceivedBy(
+      context.player,
+      context.opponents,
+    );
 
     for (const teammate of context.teammates) {
       if (teammate.player.position === "GK") continue;
@@ -37,8 +41,8 @@ export class CrossEvaluationService {
           teammate.state.position,
           context.ball.position,
           context.attackingDirection,
-          context.opponents,
-          -1,
+          perceivedOpponents,
+          OffsideService.passerTolerance(context.player),
         )
       ) {
         continue;

@@ -83,10 +83,20 @@ Proximity-only take-ons add a small rating impact: +0.05 to the duel component f
 | **Command of area** | Stored on the player but not currently read by match gameplay. |
 | **Communication** | Stored on the player but not currently read by match gameplay. |
 
+## Gameplay traits
+
+| Trait | Current gameplay effect |
+|---|---|
+| **WORKHORSE** | Extends press-engagement range, increases formation roam radius by 20%, improves press/tracking-back/support scores, and increases running stamina drain by 15%. |
+| **DICTATES_TEMPO** | A supporting midfielder can find a passing angle and call for the ball; the carrier gets a bonus for a clean pass to that caller and a one-second hold limit for the call. Calls last 2.5 seconds and have a 15-second cooldown. |
+| **OFFSIDE_TRAPPER** | Can initiate a coordinated defensive step-up when no team-level trap setting is specified. `TeamTactics.offsideTrap: true` enables the behavior for the back line; `false` disables it. The trap lasts 1.5 seconds and has a 10-second cooldown. |
+
 ## Related implementation
 
 - [Attribute definitions](src/modules/football-simulation/types/player.types.ts)
+- [Team tactics](src/modules/football-simulation/types/team.types.ts)
 - [Decision scoring](src/modules/football-simulation/services/decision-evaluation.service.ts)
+- [Trait scoring](src/modules/football-simulation/services/player-traits.service.ts) · [tempo calls](src/modules/football-simulation/services/dictate-tempo.service.ts) · [offside traps](src/modules/football-simulation/services/offside-trap.service.ts)
 - [Movement and stamina](src/modules/football-simulation/services/player-movement.service.ts) · [stamina service](src/modules/football-simulation/services/player-stamina.service.ts)
 - [Passing](src/modules/football-simulation/services/passing.service.ts) · [receiving](src/modules/football-simulation/services/receiving.service.ts) · [shooting](src/modules/football-simulation/services/shooting.service.ts)
 - [Duels](src/modules/football-simulation/services/tackle-duel.service.ts) · [interceptions](src/modules/football-simulation/services/interception.service.ts) · [aerial contests](src/modules/football-simulation/services/aerial-duel.service.ts)

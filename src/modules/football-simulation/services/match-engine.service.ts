@@ -4,6 +4,7 @@ import { MatchClockService } from "./match-clock.service.js";
 import { MatchActionService } from "./match-action.service.js";
 import { MatchStatisticsService } from "./match-statistics.service.js";
 import { RefereeService } from "./referee.service.js";
+import { PlayerTraitService } from "./player-traits.service.js";
 
 import type {
   MatchState,
@@ -85,6 +86,7 @@ export class MatchEngineService {
         updatedState,
         deltaTime,
         player.attributes.stamina,
+        PlayerTraitService.hasTrait(player.traits, "WORKHORSE") ? 1.15 : 1,
       );
 
       updatedStates[player.id] = updatedState;

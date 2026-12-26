@@ -37,6 +37,7 @@ export interface TeamTactics {
   cornerAttackersInBox?: number;
   pressing?: PressingStyle;
   defensiveLine?: DefensiveLine;
+  offsideTrap?: boolean;
 }
 
 export interface Team {

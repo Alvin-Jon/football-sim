@@ -68,7 +68,8 @@ export const VALENCIA: Team = {
         setPieceTakerId,
         cornerAttackersInBox: 6,
         pressing:"MID_BLOCK",
-        defensiveLine: "STANDARD",
+        defensiveLine: "HIGH",
+
     },
     players: players,
 };

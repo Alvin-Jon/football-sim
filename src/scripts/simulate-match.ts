@@ -84,8 +84,8 @@ async function simulateMatch() {
   const tui = new MatchTUI();
 
   try {
-    const homeTeam = VALENCIA;
-    const awayTeam = REAL_MADRID;
+    const homeTeam = MANCHESTER_UNITED;
+    const awayTeam = NORTHBRIDGE;
 
     let match = MatchInitializationService.initialize(
       "test-match-001", 

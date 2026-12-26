@@ -76,6 +76,9 @@ import type { OffsideCandidateSnapshot } from "./offside.service.js";
 import { ExpectedGoalsService } from "./expected-goals.service.js";
 import { PostShotXgService } from "./post-shot-xg.service.js";
 import { ClearanceService } from "./clearance.service.js";
+import { DictateTempoService } from "./dictate-tempo.service.js";
+import { OffsideTrapService } from "./offside-trap.service.js";
+import { PlayerTraitService } from "./player-traits.service.js";
 
 
 interface PendingPass {
@@ -191,6 +194,8 @@ export class MatchActionService {
 
   private readonly random: () => number;
   private readonly decisionEngine = new DecisionEngineService();
+  private readonly dictateTempo = new DictateTempoService();
+  private readonly offsideTrap: OffsideTrapService;
   private readonly actionEngine = new ActionEngineService();
   private readonly ballInteraction = new BallInteractionService();
   private readonly ballPhysics = new BallPhysicsService();
@@ -251,6 +256,7 @@ export class MatchActionService {
 
   constructor(random: () => number = Math.random) {
     this.random = random;
+    this.offsideTrap = new OffsideTrapService(random);
     this.referee = new RefereeService(random);
     this.passing = new PassingService(this.ballInteraction, random);
     this.receiving = new ReceivingService(this.ballInteraction, random);
@@ -1633,14 +1639,19 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       team.id === match.homeTeam.id
         ? this.getDecisionPlayers(match.awayTeam, match.awayTeamState)
         : this.getDecisionPlayers(match.homeTeam, match.homeTeamState);
+    const goalkeeperPasser = { player: goalkeeper, state };
+    const perceivedOpponents = OffsideService.perceivedBy(
+      goalkeeperPasser,
+      opponents,
+    );
     const eligibleTeammates = teammates.filter(
       ({ state }) =>
         !OffsideService.isOffsidePosition(
           state.position,
           match.ball.position,
           context.attackingDirection,
-          opponents,
-          -1,
+          perceivedOpponents,
+          OffsideService.passerTolerance(goalkeeperPasser),
         ),
     );
     const target = this.goalkeeperDistribution.selectDistributionTarget(
@@ -1779,6 +1790,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       ? PITCH_DIMENSIONS.length
       : 0;
     const decisionPlayers = this.getDecisionPlayers(team, teamState);
+    const rivals = this.getDecisionPlayers(opponents, opponentState);
     const blockOpportunity = this.blockOpportunities.get(player.id);
 
     const phase = match.ball.possessionTeamId === null
@@ -1822,25 +1834,134 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         }
       : undefined;
 
-      // Back line and DM stay goal side of the ball when the opponent has it.
-      if (
-        formation &&
-        match.ball.lastTouchTeamId === opponents.id &&
-        ["CB", "LB", "RB", "DM", "CM"].includes(player.position)
-      ) {
-        const ownGoalX = PITCH_DIMENSIONS.length - goalX;
-        const sign = this.positionService.getAttackSign(direction);
-        const ballDepth = Math.abs(match.ball.position.x - ownGoalX);
-        const cushion = player.position === "CM" ? 0 : player.position === "DM" ? 2 : 6;
-        const maxDepth = Math.max(6, ballDepth - cushion);
+    if (
+      formation &&
+      PlayerTraitService.hasTrait(player.traits, "WORKHORSE")
+    ) {
+      formation.roamRadius *= 1.2;
+    }
 
-        if (Math.abs(formation.shapePosition.x - ownGoalX) > maxDepth) {
-          formation.shapePosition = {
-            x: ownGoalX + sign * maxDepth,
-            y: formation.shapePosition.y,
-          };
+    const ownGoalX = PITCH_DIMENSIONS.length - goalX;
+    if (
+      formation &&
+      phase === "ATTACKING" &&
+      PlayerTraitService.hasTrait(player.traits, "LIKES_TO_PLAY_DEEP")
+    ) {
+      const sign = this.positionService.getAttackSign(direction);
+      const ballDepth = Math.abs(match.ball.position.x - ownGoalX);
+      const shapeDepth = Math.abs(formation.shapePosition.x - ownGoalX);
+      const deeper = Math.max(
+        15,
+        Math.min(
+          shapeDepth - 5,
+          ballDepth - 8,
+          PITCH_DIMENSIONS.length * 0.55,
+        ),
+      );
+
+      formation.shapePosition = {
+        x: ownGoalX + sign * Math.min(shapeDepth, deeper),
+        y: formation.shapePosition.y,
+      };
+    }
+
+    // Back line and DM stay goal side of the ball when the opponent has it.
+    if (
+      formation &&
+      match.ball.lastTouchTeamId === opponents.id &&
+      ["CB", "LB", "RB", "DM", "CM"].includes(player.position)
+    ) {
+      const sign = this.positionService.getAttackSign(direction);
+      const ballDepth = Math.abs(match.ball.position.x - ownGoalX);
+      const cushion =
+        player.position === "CM" ? 0 : player.position === "DM" ? 2 : 6;
+      const trapper = PlayerTraitService.hasTrait(
+        player.traits,
+        "OFFSIDE_TRAPPER",
+      );
+      const maxDepth = Math.max(
+        6,
+        ballDepth - cushion - (trapper ? 1.5 : 0),
+      );
+
+      if (Math.abs(formation.shapePosition.x - ownGoalX) > maxDepth) {
+        formation.shapePosition = {
+          x: ownGoalX + sign * maxDepth,
+          y: formation.shapePosition.y,
+        };
+      }
+    }
+
+    const teamKey = `${match.id}:${team.id}`;
+    const self = { player, state };
+    const carrier = decisionPlayers.find(
+      (item) => item.player.id === match.ball.possessionPlayerId,
+    );
+
+    let tempoSpot: Vector2D | undefined;
+    let ballCall = carrier
+      ? this.dictateTempo.getCall(teamKey, match.tick, carrier.player.id)
+      : undefined;
+
+    if (
+      carrier &&
+      carrier.player.id !== player.id &&
+      PlayerTraitService.hasTrait(player.traits, "DICTATES_TEMPO") &&
+      DictateTempoService.canDictateFrom(carrier) &&
+      PitchService.getDistance(state.position, carrier.state.position) < 30
+    ) {
+      const view = {
+        carrier,
+        teammates: decisionPlayers,
+        opponents: rivals,
+        direction,
+      };
+
+      if (ballCall?.callerId === player.id) {
+        tempoSpot = { ...state.position };
+      } else if (
+        !ballCall &&
+        this.dictateTempo.isReady(teamKey, player.id, match.tick)
+      ) {
+        tempoSpot = this.dictateTempo.findSpot(self, view);
+        if (this.dictateTempo.tryCall(teamKey, match.tick, self, view)) {
+          this.decisionEngine.invalidateDecision(carrier.player.id);
+          ballCall = this.dictateTempo.getCall(
+            teamKey,
+            match.tick,
+            carrier.player.id,
+          );
         }
       }
+    }
+
+    const dictating =
+      match.ball.possessionPlayerId === player.id &&
+      this.dictateTempo.isDictating(teamKey, match.tick, player.id);
+
+    const isTrapLineDefender = ["CB", "LB", "RB"].includes(player.position);
+    const canInitiateTrap = team.tactics.offsideTrap === true
+      ? isTrapLineDefender
+      : team.tactics.offsideTrap === undefined &&
+        PlayerTraitService.hasTrait(player.traits, "OFFSIDE_TRAPPER");
+
+    if (phase === "DEFENDING" && canInitiateTrap) {
+      this.offsideTrap.tryTrigger(teamKey, match.tick, {
+        trapper: self,
+        teammates: decisionPlayers,
+        attackers: rivals,
+        ball: match.ball.position,
+        ownGoalX,
+        forceLineFollow: team.tactics.offsideTrap === true,
+      });
+    }
+    const stepUpTarget = this.offsideTrap.getStepTarget(
+      teamKey,
+      match.tick,
+      self,
+      ownGoalX,
+      match.ball.position,
+    );
 
     return {
       tick: match.tick,
@@ -1856,7 +1977,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       teammates: decisionPlayers.filter(
         (item) => item.player.id !== player.id,
       ),
-      opponents: this.getDecisionPlayers(opponents, opponentState),
+      opponents: rivals,
       goalPosition: {
         x: goalX,
         y: PITCH_DIMENSIONS.width / 2,
@@ -1873,6 +1994,10 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         },
       }),
       ...(blockOpportunity && { blockOpportunity }),
+      ...(tempoSpot && { tempoSpot }),
+      ...(ballCall && { ballCall }),
+      ...(dictating && { dictating }),
+      ...(stepUpTarget && { stepUpTarget }),
     };
   }
 
@@ -1938,7 +2063,8 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         constrainedTarget,
         context.ball.position,
         context.attackingDirection,
-        context.opponents,
+        OffsideService.perceivedBy(context.player, context.opponents),
+        OffsideService.runMargin(context.player, context.tick),
       );
     }
 
@@ -1954,6 +2080,19 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
     context: DecisionContext,
     decision: DecisionResult,
   ): void {
+    if (match.ball.possessionPlayerId === player.id) {
+      const call = this.dictateTempo.getCall(
+        `${match.id}:${team.id}`,
+        match.tick,
+        player.id,
+      );
+      if (call && context.ballCall?.callerId !== call.callerId) {
+        context = { ...context, ballCall: call };
+        this.decisionEngine.invalidateDecision(player.id);
+        decision = this.decisionEngine.decide(context);
+      }
+    }
+
     this.waitingToRelease.delete(player.id);
 
     if (
@@ -1970,6 +2109,8 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       
       case "BLOCK_SHOT":
       case "COVER_GOAL":
+      case "GET_OPEN":
+      case "STEP_UP":
         // No formation clamp: so they can leave their zone.
         this.actionEngine.execute(state, decision, match.tick);
         return;
@@ -2026,24 +2167,43 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       case "PASS":
       case "THROUGH_BALL":
       case "LONG_BALL": {
-        if (this.mustKeepBall(match, player.id, context)) {
+        const toCaller =
+          context.ballCall !== undefined &&
+          decision.targetPlayerId === context.ballCall.callerId;
+        const maxHold = toCaller || context.dictating
+          ? DictateTempoService.CALL_HOLD_TICKS
+          : undefined;
+
+        if (this.mustKeepBall(match, player.id, context, maxHold)) {
+          const started = this.possessionStarts.get(player.id)!;
+          const hold = Math.min(
+            this.getHoldTicks(context),
+            maxHold ?? Infinity,
+          );
+          const otherId =
+            team.id === match.homeTeam.id
+              ? match.awayTeam.id
+              : match.homeTeam.id;
+          this.offsideTrap.notePassIntent(
+            `${match.id}:${otherId}`,
+            match.tick,
+            started + hold,
+          );
           this.carryAndReassess(player, state, context);
           return;
         }
 
-        const receiver = decision.targetPlayerId
-          ? context.teammates.find(
-              (teammate) =>
-                teammate.player.id === decision.targetPlayerId,
-            )
-          : undefined;
+        const receiver = context.teammates.find(
+          (teammate) => teammate.player.id === decision.targetPlayerId,
+        );
         if (
           receiver &&
           OffsideService.isOffsidePosition(
             receiver.state.position,
-            match.ball.position,
+            context.ball.position,
             context.attackingDirection,
-            context.opponents,
+            OffsideService.perceivedBy(context.player, context.opponents),
+            OffsideService.passerTolerance(context.player),
           )
         ) {
           this.carryAndReassess(player, state, context);
@@ -2055,9 +2215,14 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
       }
 
       case "CROSS":
-        if (this.mustKeepBall(match, player.id, context)) {
-          this.carryAndReassess(player, state, context);
-          return;
+        {
+          const maxHold = context.dictating
+            ? DictateTempoService.CALL_HOLD_TICKS
+            : undefined;
+          if (this.mustKeepBall(match, player.id, context, maxHold)) {
+            this.carryAndReassess(player, state, context);
+            return;
+          }
         }
         this.executeCross(match, team, player, state, context, decision);
         return;
@@ -2153,6 +2318,21 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
        // `[pass] release_failed match=${match.id} tick=${match.tick} passer=${player.name} kind=${passType} reason=${result.message ?? "unknown"}`,
       //);
       return;
+    }
+
+    const target = context.teammates.find(
+      (teammate) => teammate.player.id === decision.targetPlayerId,
+    );
+    const sign = context.attackingDirection === "LEFT_TO_RIGHT" ? 1 : -1;
+    if (
+      context.dictating &&
+      target &&
+      ["ST", "LW", "RW", "LAM", "RAM", "AM"].includes(
+        target.player.position,
+      ) &&
+      (target.state.position.x - state.position.x) * sign > 5
+    ) {
+      this.dictateTempo.stats.forwardPasses++;
     }
 
     this.setLastTouchTeamId(match, team.id);

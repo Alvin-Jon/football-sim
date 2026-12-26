@@ -7,6 +7,7 @@ export class PlayerStaminaService {
     state: PlayerMatchState,
     deltaTime: number,
     staminaAttribute = 10,
+    drainScale = 1,
   ): PlayerMatchState {
     if (deltaTime <= 0) {
       return state;
@@ -42,7 +43,9 @@ export class PlayerStaminaService {
       recovery = c.IDLE_RECOVERY;
     }
 
-    const change = (recovery * recoveryMultiplier - drain * drainMultiplier) * deltaTime;
+    const change =
+      (recovery * recoveryMultiplier - drain * drainMultiplier * drainScale) *
+      deltaTime;
 
     return {
       ...state,

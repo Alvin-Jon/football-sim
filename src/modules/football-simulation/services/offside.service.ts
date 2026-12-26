@@ -10,7 +10,47 @@ export interface OffsideCandidateSnapshot {
 }
 
 export class OffsideService {
-  static readonly ONSIDE_MOVEMENT_MARGIN = 3;
+  static readonly ONSIDE_MOVEMENT_MARGIN = 1;
+  static TEST_BIAS = 1;
+
+  static perceivedBy(
+    passer: DecisionPlayer,
+    opponents: DecisionPlayer[],
+  ): DecisionPlayer[] {
+    const { vision, decisions } = passer.player.attributes;
+    const awareness = vision * 0.5 + decisions * 0.5; // 1..20
+    const lag = Math.max(0.1, 0.6 - awareness * 0.025); // seconds
+
+    return opponents.map(({ player, state }) => ({
+      player,
+      state: {
+        ...state,
+        position: {
+          x: state.position.x - state.velocity.x * lag,
+          y: state.position.y - state.velocity.y * lag,
+        },
+      },
+    }));
+  }
+
+  static runMargin(runner: DecisionPlayer, tick: number): number {
+    const { anticipation, positioning } = runner.player.attributes;
+    const skill = (anticipation + positioning) / 2;
+    let hash = 0;
+    for (const ch of runner.player.id) {
+      hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    }
+    const wobble = Math.sin(hash + Math.floor(tick / 40) * 12.9898);
+    return (skill - 8) * 0.1 + wobble * 1.5 - OffsideService.TEST_BIAS;
+  }
+
+  static passerTolerance(passer: DecisionPlayer): number {
+    const { vision, decisions } = passer.player.attributes;
+    return (
+      Math.max(0, (14 - (vision + decisions) / 2) * 0.1) +
+      OffsideService.TEST_BIAS
+    );
+  }
 
   static getEffectiveOffsideLineX(
     ballPosition: Vector2D,
@@ -36,6 +76,7 @@ export class OffsideService {
     ballPosition: Vector2D,
     direction: PlayingDirection,
     opponents: DecisionPlayer[],
+    margin = OffsideService.ONSIDE_MOVEMENT_MARGIN,
   ): Vector2D {
     const sign = direction === "LEFT_TO_RIGHT" ? 1 : -1;
     const lineX = this.getEffectiveOffsideLineX(
@@ -48,11 +89,11 @@ export class OffsideService {
       x: sign > 0
         ? Math.min(
             target.x,
-            lineX - OffsideService.ONSIDE_MOVEMENT_MARGIN,
+            lineX - margin,
           )
         : Math.max(
             target.x,
-            lineX + OffsideService.ONSIDE_MOVEMENT_MARGIN,
+            lineX + margin,
           ),
     };
   }

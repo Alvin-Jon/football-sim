@@ -50,7 +50,6 @@ export class PassingEvaluationService {
     TURNOVER_FINAL_THIRD: 6,
     SHORTFALL_PENALTY: 60,
     RELEASE_URGENCY: 6,
-    OFFSIDE_LOOKAHEAD_SECONDS: 0.3,
     ACTIVE_CHASERS: 2, // opponents nearest the ball who run at a pass
     CONTEST_WINDOW_SECONDS: 0.4, // one roll per defender per window
 
@@ -127,23 +126,13 @@ export class PassingEvaluationService {
     );
     if (!receiver) return -100;
 
-    const receiverAtRelease = {
-      x:
-        receiver.state.position.x +
-        receiver.state.velocity.x *
-          PassingEvaluationService.EVAL.OFFSIDE_LOOKAHEAD_SECONDS,
-      y:
-        receiver.state.position.y +
-        receiver.state.velocity.y *
-          PassingEvaluationService.EVAL.OFFSIDE_LOOKAHEAD_SECONDS,
-    };
     if (
       OffsideService.isOffsidePosition(
-        receiverAtRelease,
+        receiver.state.position,
         context.ball.position,
         context.attackingDirection,
-        context.opponents,
-        -1,
+        OffsideService.perceivedBy(context.player, context.opponents),
+        OffsideService.passerTolerance(context.player),
       )
     ) {
       return -100;

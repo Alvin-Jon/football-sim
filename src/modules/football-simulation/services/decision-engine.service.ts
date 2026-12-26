@@ -24,6 +24,8 @@ import { PITCH_DIMENSIONS } from "../constants/pitch.constants.js";
 import { GoalCoverService } from "./goal-cover.service.js";
 import { OffsideService } from "./offside.service.js";
 import { ClearanceEvaluationService } from "./clearance-evaluation.service.js";
+import { DictateTempoService } from "./dictate-tempo.service.js";
+import { PlayerTraitService } from "./player-traits.service.js";
 
 
 export class DecisionEngineService {
@@ -120,6 +122,10 @@ export class DecisionEngineService {
     }
 
     // Passing options
+    const perceivedOpponents = OffsideService.perceivedBy(
+      context.player,
+      context.opponents,
+    );
     for (const teammate of context.teammates) {
       if (teammate.player.id === context.player.player.id) {
         continue;
@@ -131,7 +137,8 @@ export class DecisionEngineService {
           teammatePosition,
           context.ball.position,
           context.attackingDirection,
-          context.opponents,
+          perceivedOpponents,
+          OffsideService.passerTolerance(context.player),
         )
       ) {
         continue;
@@ -206,6 +213,24 @@ export class DecisionEngineService {
           reasoning: ["Get in the way of the shot"],
         }];
       }
+
+    if (context.stepUpTarget) {
+      return [{
+        action: "STEP_UP",
+        score: 0,
+        targetPosition: context.stepUpTarget,
+        reasoning: ["Spring the offside trap"],
+      }];
+    }
+
+    if (context.tempoSpot) {
+      return [{
+        action: "GET_OPEN",
+        score: 0,
+        targetPosition: context.tempoSpot,
+        reasoning: ["Find an angle to dictate play"],
+      }];
+    }
     
     let candidates: DecisionCandidate[] = [];
 
@@ -222,6 +247,10 @@ export class DecisionEngineService {
 
     const ballCarrier = context.opponents.find(
       (opponent) => opponent.player.id === context.ball.possessionPlayerId,
+    );
+    const workhorse = PlayerTraitService.hasTrait(
+      context.player.player.traits,
+      "WORKHORSE",
     );
 
     const defensiveTarget = ballCarrier ?? nearestOpponent;
@@ -240,8 +269,10 @@ export class DecisionEngineService {
       const inZone = TacticsService.isInPressZone(context);
       if (defensiveTarget !== undefined &&
       (
-        (inZone && (isChaser || carrierDistance <= 6)) ||
-        carrierDistance <= TacticsService.CLOSE_PRESS_DISTANCE
+        (inZone &&
+          (isChaser || carrierDistance <= (workhorse ? 10 : 6))) ||
+        carrierDistance <=
+          TacticsService.CLOSE_PRESS_DISTANCE + (workhorse ? 3 : 0)
       )
       ) {
         // Near our goal, close down from the goal side of the carrier.
@@ -401,7 +432,8 @@ export class DecisionEngineService {
             formation.shapePosition,
             context.ball.position,
             context.attackingDirection,
-            context.opponents,
+            OffsideService.perceivedBy(context.player, context.opponents),
+            OffsideService.runMargin(context.player, context.tick),
           ),
           reasoning: ["Hold attacking shape"],
         });
@@ -630,7 +662,13 @@ export class DecisionEngineService {
             shootScore +
             positionScore +
             crossScore +
-            clearanceScore,
+            clearanceScore +
+            DictateTempoService.getPassBonus(
+              context,
+              context.ballCall,
+              candidate,
+            ) +
+            DictateTempoService.getTurnBonus(context, candidate),
         };
       },
     );

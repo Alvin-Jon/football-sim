@@ -61,6 +61,8 @@ export class ActionEngineService {
       case "INTERCEPT":
       case "BLOCK_SHOT":
       case "COVER_GOAL":
+      case "GET_OPEN":
+      case "STEP_UP":
         return this.startMovement(execution, state, tick);
 
       default:
@@ -105,6 +107,7 @@ export class ActionEngineService {
 
       case "BLOCK_SHOT":
       case "MAKE_RUN":
+      case "STEP_UP":
         state.currentAction = "RUNNING";
         break;
 

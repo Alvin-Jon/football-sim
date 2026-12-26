@@ -22,7 +22,15 @@ export type DecisionAction =
   | "TACKLE"
   | "HARD_TACKLE"
   | "BLOCK_SHOT"
-  | "COVER_GOAL";
+  | "COVER_GOAL"
+  | "GET_OPEN"
+  | "STEP_UP";
+
+export interface BallCall {
+  callerId: string;
+  carrierId: string;
+  expiresAt: number;
+}
 
 export interface DecisionCandidate {
   action: DecisionAction;
@@ -75,6 +83,10 @@ export interface DecisionContext {
   tactics: TacticalModifiers;
 
   blockOpportunity?: BlockOpportunity;
+  tempoSpot?: Vector2D;
+  ballCall?: BallCall;
+  dictating?: boolean;
+  stepUpTarget?: Vector2D;
 
   carry?: { distance: number }; // metres carried since he got the ball
 

@@ -63,6 +63,14 @@ const TRAIT_INFLUENCES: Partial<
     MAKE_RUN: -4,
   },
 
+  LIKES_TO_PLAY_DEEP: {
+    SUPPORT: 5,
+    PASS: 4,
+    LONG_BALL: 8,
+    MAKE_RUN: -15,
+    SHOOT: -3,
+  },
+
   MAKES_LATE_RUNS: {
     MAKE_RUN: 12,
   },
@@ -97,6 +105,23 @@ const TRAIT_INFLUENCES: Partial<
 
   MARKS_TIGHTLY: {
     MARK: 12,
+  },
+
+  WORKHORSE: {
+    PRESS: 6,
+    TRACK_BACK: 8,
+    SUPPORT: 4,
+    HOLD_BALL: -3,
+  },
+
+  DICTATES_TEMPO: {
+    PASS: 6,
+    HOLD_BALL: 4,
+    DRIBBLE: -3,
+  },
+
+  OFFSIDE_TRAPPER: {
+    INTERCEPT: 4,
   },
 };
 
