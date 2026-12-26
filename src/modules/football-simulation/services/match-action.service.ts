@@ -77,6 +77,7 @@ import { ExpectedGoalsService } from "./expected-goals.service.js";
 import { PostShotXgService } from "./post-shot-xg.service.js";
 import { ClearanceService } from "./clearance.service.js";
 import { DictateTempoService } from "./dictate-tempo.service.js";
+import { CreatorTraitService } from "./creator-trait.service.js";
 import { OffsideTrapService } from "./offside-trap.service.js";
 import { PlayerTraitService } from "./player-traits.service.js";
 
@@ -1915,6 +1916,12 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         teammates: decisionPlayers,
         opponents: rivals,
         direction,
+        ...(formation &&
+          PlayerTraitService.hasTrait(player.traits, "LIKES_TO_PLAY_DEEP") && {
+            furthestX:
+              formation.shapePosition.x +
+              this.positionService.getAttackSign(direction) * 5,
+          }),
       };
 
       if (ballCall?.callerId === player.id) {
@@ -2170,7 +2177,8 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         const toCaller =
           context.ballCall !== undefined &&
           decision.targetPlayerId === context.ballCall.callerId;
-        const maxHold = toCaller || context.dictating
+        const creating = CreatorTraitService.getBonus(context, decision) > 0;
+        const maxHold = toCaller || context.dictating || creating
           ? DictateTempoService.CALL_HOLD_TICKS
           : undefined;
 
@@ -2216,7 +2224,8 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
 
       case "CROSS":
         {
-          const maxHold = context.dictating
+          const creating = CreatorTraitService.getBonus(context, decision) > 0;
+          const maxHold = context.dictating || creating
             ? DictateTempoService.CALL_HOLD_TICKS
             : undefined;
           if (this.mustKeepBall(match, player.id, context, maxHold)) {

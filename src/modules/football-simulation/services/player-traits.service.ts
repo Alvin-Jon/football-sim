@@ -26,6 +26,13 @@ const TRAIT_INFLUENCES: Partial<
     LONG_BALL: 5,
   },
 
+  CREATOR: {
+    THROUGH_BALL: 6,
+    CROSS: 4,
+    HOLD_BALL: 2,
+    SHOOT: -3,
+  },
+
   // Shooting
   SHOOTS_FROM_DISTANCE: {
     SHOOT: 12,

@@ -25,6 +25,7 @@ import { GoalCoverService } from "./goal-cover.service.js";
 import { OffsideService } from "./offside.service.js";
 import { ClearanceEvaluationService } from "./clearance-evaluation.service.js";
 import { DictateTempoService } from "./dictate-tempo.service.js";
+import { CreatorTraitService } from "./creator-trait.service.js";
 import { PlayerTraitService } from "./player-traits.service.js";
 
 
@@ -627,7 +628,10 @@ export class DecisionEngineService {
           candidate,
         );
 
-        const tempoBias = this.evaluateTempoBias(context, candidate);
+        const creatorBonus = CreatorTraitService.getBonus(context, candidate);
+        const tempoBias = creatorBonus > 0
+          ? 0
+          : this.evaluateTempoBias(context, candidate);
 
         const shootScore = this.shootingEvaluationService.evaluate(
           context,
@@ -663,6 +667,7 @@ export class DecisionEngineService {
             positionScore +
             crossScore +
             clearanceScore +
+            creatorBonus +
             DictateTempoService.getPassBonus(
               context,
               context.ballCall,

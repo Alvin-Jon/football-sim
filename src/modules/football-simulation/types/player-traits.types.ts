@@ -4,6 +4,7 @@ export type PlayerTrait =
   | "LIKES_TO_SWITCH_BALL"
   | "PLAYS_SIMPLE_PASSES"
   | "TRIES_RISKY_PASSES"
+  | "CREATOR"
 
   // Shooting
   | "SHOOTS_FROM_DISTANCE"

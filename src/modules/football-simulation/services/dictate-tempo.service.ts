@@ -15,6 +15,7 @@ export interface TempoView {
   teammates: DecisionPlayer[]; // whole team, dictator and carrier included
   opponents: DecisionPlayer[];
   direction: PlayingDirection;
+  furthestX?: number; // he won't go beyond this towards the opponent's goal
 }
 
 // Ticks are 0.05 s.
@@ -143,8 +144,13 @@ export class DictateTempoService {
     const current = Math.atan2(me.y - centre.y, me.x - centre.x);
     const pointAt = (step: number) => {
       const angle = current + (step * Math.PI) / 6;
+      const sign = view.direction === "LEFT_TO_RIGHT" ? 1 : -1;
+      let x = centre.x + Math.cos(angle) * ORBIT_RADIUS;
+      if (view.furthestX !== undefined && (x - view.furthestX) * sign > 0) {
+        x = view.furthestX;
+      }
       return PitchService.clampPosition({
-        x: centre.x + Math.cos(angle) * ORBIT_RADIUS,
+        x,
         y: centre.y + Math.sin(angle) * ORBIT_RADIUS,
       });
     };
@@ -210,6 +216,11 @@ export class DictateTempoService {
     dictator: DecisionPlayer,
     view: TempoView,
   ): boolean {
+    if (view.furthestX !== undefined) {
+      const sign = view.direction === "LEFT_TO_RIGHT" ? 1 : -1;
+      if ((point.x - view.furthestX) * sign > 0.5) return false;
+    }
+
     const ball = view.carrier.state.position;
     const distance = PitchService.getDistance(ball, point);
     if (distance < 6 || distance > 28) return false;
