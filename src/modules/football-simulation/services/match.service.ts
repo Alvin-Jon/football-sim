@@ -7,11 +7,13 @@ export class MatchService {
     id: string,
     homeTeam: Team,
     awayTeam: Team,
+    neutralVenue = false,
   ): MatchState {
     return MatchInitializationService.initialize(
       id,
       homeTeam,
       awayTeam,
+      neutralVenue,
     );
   }
 }

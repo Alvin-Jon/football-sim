@@ -23,6 +23,7 @@ function playMatch(job: MatchJob): MatchResult {
     job.matchId,
     job.home,
     job.away,
+    job.neutralVenue,
   );
 
   match = engine.start(match);

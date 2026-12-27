@@ -11,7 +11,7 @@ export interface OffsideCandidateSnapshot {
 
 export class OffsideService {
   static readonly ONSIDE_MOVEMENT_MARGIN = 1;
-  static TEST_BIAS = 1;
+  static TEST_BIAS = 0.3;
 
   static perceivedBy(
     passer: DecisionPlayer,

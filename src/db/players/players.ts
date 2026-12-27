@@ -47,7 +47,7 @@ const Brain_Allen: PlayerSeed = {
   name: "Brain Allen",
   position: "DM",
   personality: "AGGRESSIVE",
-  traits: [],
+  traits: ["CREATOR", "TRIES_RISKY_PASSES"],
   attributes: {
     pace: 14,
     acceleration: 14,
@@ -359,7 +359,7 @@ const Alvin_J: PlayerSeed = {
   name: "Alvin.J",
   position: "LB",
   personality: "ADVENTUROUS",
-  traits: ["DIVES_INTO_TACKLES", "MARKS_TIGHTLY", "PLACES_SHOTS", "TRIES_LONG_BALLS"],
+  traits: ["DIVES_INTO_TACKLES", "MARKS_TIGHTLY", "PLACES_SHOTS", "TRIES_LONG_BALLS", "SHOOTS_FROM_DISTANCE"],
   attributes: {
     pace: 16,
     acceleration: 16,
@@ -369,7 +369,7 @@ const Alvin_J: PlayerSeed = {
     jumping: 11,
 
     passing: 13,
-    shooting: 14,
+    shooting: 16,
     crossing: 16,
     dribbling: 16,
     ballControl: 16,
@@ -515,7 +515,7 @@ const Pitrarch: PlayerSeed = {
   name: "Pitrarch",
   position: "CM",
   personality: "ADVENTUROUS",
-  traits: ["TRIES_LONG_BALLS", "LIKES_TO_SWITCH_BALL", "TRIES_RISKY_PASSES", "DIVES_INTO_TACKLES","DICTATES_TEMPO", "STAYS_BACK_AT_ALL_TIMES", "MARKS_TIGHTLY"],
+  traits: ["TRIES_LONG_BALLS", "LIKES_TO_SWITCH_BALL", "TRIES_RISKY_PASSES", "DIVES_INTO_TACKLES","DICTATES_TEMPO","LIKES_TO_PLAY_DEEP", "MARKS_TIGHTLY"],
   attributes: {
     pace: 16,
     acceleration: 14,
@@ -1532,10 +1532,10 @@ const Yusuf_Adeyemi: PlayerSeed = {
   name: "Y. Adeyemi",
   position: "DM",
   personality: "CAUTIOUS",
-  traits: ["STAYS_BACK_AT_ALL_TIMES", "PLAYS_SIMPLE_PASSES", "MARKS_TIGHTLY"],
+  traits: ["STAYS_BACK_AT_ALL_TIMES", "PLAYS_SIMPLE_PASSES", "MARKS_TIGHTLY", "DICTATES_TEMPO", "LIKES_TO_PLAY_DEEP"],
   attributes: {
-    pace: 12,
-    acceleration: 12,
+    pace: 13,
+    acceleration: 14,
     stamina: 17,
     strength: 16,
     agility: 12,

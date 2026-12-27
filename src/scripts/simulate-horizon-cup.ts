@@ -10,6 +10,7 @@ import { runFixtures, type MatchResult } from "./helpers/run-fixtures.js";
 const BASE_SEED = Number(process.argv[2] ?? 1);
 const WORKERS = Number(process.env.WORKERS ?? 4);
 const OUTPUT = resolve(process.argv[3] ?? "horizon-cup-results.json");
+const SEASON_INPUT = resolve(process.argv[4] ?? "season-results.json");
 const BATCH_SIZE = 4;
 
 if (!Number.isInteger(BASE_SEED) || BASE_SEED < 0) {
@@ -33,7 +34,7 @@ interface LeagueResults {
 }
 
 const league = JSON.parse(
-  readFileSync(resolve("season-results.json"), "utf8"),
+  readFileSync(SEASON_INPUT, "utf8"),
 ) as LeagueResults;
 const teamsById = new Map(COMPETITION_TEAMS.map((team) => [team.id, team]));
 const orderedTeams = league.standings.map((standing) => {
@@ -338,6 +339,7 @@ async function playRound(
         seed: BASE_SEED + matchNumber * 1009,
         home: fixture.home,
         away: fixture.away,
+        neutralVenue: true,
       };
     });
     const results = await runFixtures(jobs, { workers: WORKERS });

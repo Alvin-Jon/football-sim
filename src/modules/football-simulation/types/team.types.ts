@@ -34,6 +34,9 @@ export interface TeamTactics {
   mentality: TeamMentality;
   formationFluidity: FormationFluidity;
   setPieceTakerId: string;
+  penaltyTakerId?: string;
+  freeKickTakerId?: string;
+  cornerTakerId?: string;
   cornerAttackersInBox?: number;
   pressing?: PressingStyle;
   defensiveLine?: DefensiveLine;

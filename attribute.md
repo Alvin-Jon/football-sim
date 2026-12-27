@@ -43,7 +43,8 @@ to JSON for loading at runtime.
 
 | Attribute | Current gameplay effect |
 |---|---|
-| **Passing** | Influences choosing passes and their execution accuracy. Short passes use passing; through balls and long balls combine passing with vision. |
+| **Passing** | Influences choosing passes and their execution accuracy. Short passes use passing; through balls combine passing with vision. Long passes use the optional long-passing rating when provided, otherwise passing, with vision contributing in either case. |
+| **Long passing** | Optional specialist rating for long-pass accuracy. If omitted, long passes use the player's passing rating. |
 | **Shooting** | Influences choosing to shoot and foot-shot accuracy and power. |
 | **Crossing** | Influences choosing a cross and affects the cross's target error and launch speed. |
 | **Dribbling** | Influences choosing to dribble and the carrier's strength in take-on and shielding duels. Along with ball control, it improves carrying speed and reduces heavy-touch risk. |
@@ -52,7 +53,6 @@ to JSON for loading at runtime.
 | **Heading** | Contributes to aerial-contest strength and controls headed-shot accuracy and power. It also affects the aim and pace of headed clearances. |
 | **Work rate** | Scales tackle cooldowns and defensive decision re-evaluation intervals; higher work rate shortens them. It also increases the score for tracking back. |
 | **Set piece** | Combined with crossing for corner delivery, with crossing and passing for free-kick delivery, and with shooting for penalty execution. It also helps select a penalty taker; the team's configured set-piece taker remains preferred for corners and free kicks when available. |
-| **Long balls** | Not an active attribute; it is commented out in the player-attribute type. Long-ball execution currently uses passing and vision. |
 
 Dribble attempts are opened when a dribbling carrier runs toward a defender within 6 metres and a 45-degree forward cone. A resolved attempt is won when the carrier keeps possession and gets more than 3 metres ahead of that defender, or beats a defender in a take-on duel. Losing possession to the defending team counts as an attempt without a win. Attempts abandoned by a pass, shot, or defender backing off expire uncounted. Heavy touches are tracked separately; pressured heavy touches can join an open attempt, but a heavy touch while waiting to release the ball is not a take-on attempt.
 

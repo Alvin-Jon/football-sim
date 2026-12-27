@@ -16,6 +16,21 @@ import type {
 
 import type { Player } from "../types/player.types.js";
 
+const AWAY_PENALTY = 0.9;
+
+const withAwayNerves = (team: Team): Team => ({
+  ...team,
+  players: team.players.map((player) => ({
+    ...player,
+    attributes: {
+      ...player.attributes,
+      composure: player.attributes.composure * AWAY_PENALTY,
+      decisions: player.attributes.decisions * AWAY_PENALTY,
+      concentration: player.attributes.concentration * AWAY_PENALTY,
+    },
+  })),
+});
+
 export class MatchInitializationService {
   private static validateTeam(team: Team): void {
     if (team.players.length !== 11) {
@@ -34,6 +49,18 @@ export class MatchInitializationService {
       throw new Error(
         `${team.name} set-piece taker must be one of its players`,
       );
+    }
+
+    for (const [restartName, takerId] of [
+      ["penalty", team.tactics.penaltyTakerId],
+      ["free-kick", team.tactics.freeKickTakerId],
+      ["corner", team.tactics.cornerTakerId],
+    ] as const) {
+      if (takerId !== undefined && !team.players.some((player) => player.id === takerId)) {
+        throw new Error(
+          `${team.name} ${restartName} taker must be one of its players`,
+        );
+      }
     }
 
     const cornerAttackersInBox = team.tactics.cornerAttackersInBox ?? 6;
@@ -143,6 +170,7 @@ export class MatchInitializationService {
     id: string,
     homeTeam: Team,
     awayTeam: Team,
+    neutralVenue = false,
   ): MatchState {
     this.validateTeam(homeTeam);
     this.validateTeam(awayTeam);
@@ -150,6 +178,10 @@ export class MatchInitializationService {
     if (homeTeam.id === awayTeam.id) {
       throw new Error("A team cannot play against itself");
     }
+
+    const matchAwayTeam = neutralVenue
+      ? awayTeam
+      : withAwayNerves(awayTeam);
 
     const homeDirection: PlayingDirection = "LEFT_TO_RIGHT";
     const awayDirection: PlayingDirection = "RIGHT_TO_LEFT";
@@ -159,7 +191,7 @@ export class MatchInitializationService {
         away: createTeamStatistics(),
 
         players: Object.fromEntries(
-          [...homeTeam.players, ...awayTeam.players].map((player) => [
+          [...homeTeam.players, ...matchAwayTeam.players].map((player) => [
             player.id,
             createPlayerStatistics(),
           ]),
@@ -170,7 +202,7 @@ export class MatchInitializationService {
       id,
 
       homeTeam,
-      awayTeam,
+      awayTeam: matchAwayTeam,
 
       homeTeamState: this.createTeamState(
         homeTeam,
@@ -178,7 +210,7 @@ export class MatchInitializationService {
       ),
 
       awayTeamState: this.createTeamState(
-        awayTeam,
+        matchAwayTeam,
         awayDirection,
       ),
 

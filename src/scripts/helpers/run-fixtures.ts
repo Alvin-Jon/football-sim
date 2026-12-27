@@ -9,6 +9,7 @@ export interface MatchJob {
   seed: number;
   home: Team;
   away: Team;
+  neutralVenue?: boolean;
 }
 
 // Only plain data crosses the thread boundary.

@@ -35,7 +35,7 @@ export interface PlayerAttributes {
   
   // Technical
   passing: number;
-  longPassing?: number;
+  longPassing?: number; // Long passes fall back to passing when omitted.
   shooting: number;
   crossing: number;
   dribbling: number;
@@ -44,7 +44,6 @@ export interface PlayerAttributes {
   heading: number; // Aerial contests and header execution
   workRate: number; // Defensive timing and recovery
   setPiece: number; //new
-  //longBalls: number; // new
 
   // Mental
   vision: number;
