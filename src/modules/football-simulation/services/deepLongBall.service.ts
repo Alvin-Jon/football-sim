@@ -10,7 +10,7 @@ import { PlayerTraitService } from "./player-traits.service.js";
 import { TacticsService } from "./tactics.service.js";
 
 const DEEP_PROGRESS = 0.5; // ball still in his own half
-const MAX_ERROR_RADIUS = 4; // metres: lower = he must be more accurate
+const MAX_ERROR_RADIUS = 1.3; // metres: lower = he must be more accurate
 const MAX_PRESSURE = 0.4;
 const LANDING_SPACE = 5; // no opponent this close to where the forward will be
 const FORWARDS = ["ST", "LW", "RW", "LAM", "RAM", "AM"];

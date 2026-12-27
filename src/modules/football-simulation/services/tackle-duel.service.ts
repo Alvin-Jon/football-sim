@@ -143,7 +143,7 @@ export class TackleDuelService {
     for (const [key, weight] of Object.entries(weights) as Array<
       [keyof PlayerAttributes, number]
     >) {
-      total += attributes[key] * weight;
+      total += (attributes[key] ?? 0) * weight;
     }
 
     return total;

@@ -43,7 +43,7 @@ export class CreatorTraitService {
       DANGER_DISTANCE;
 
     // 1..20 vision gives 1.2..24 points.
-    const bonus = player.attributes.vision * 1.2;
+    const bonus = player.attributes.vision * 0.8;
 
     if (candidate.action === "CROSS" && candidate.targetPosition) {
       const zone = candidate.targetPosition;

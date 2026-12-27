@@ -133,6 +133,7 @@ export class MatchInitializationService {
     return {
       teamId: team.id,
       score: 0,
+      teamMomentum: "normal",
       playerStates,
       hasPossession: false,
     };

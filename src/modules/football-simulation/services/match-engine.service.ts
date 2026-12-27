@@ -216,5 +216,33 @@ export class MatchEngineService {
       deltaTime,
     );
 
-    return this.matchActionService.update(updatedMatch, deltaTime);  }
+    return this.updateTeamMomentum(
+      this.matchActionService.update(updatedMatch, deltaTime),
+    );
+  }
+
+  private updateTeamMomentum(match: MatchState): MatchState {
+    const update = (
+      teamState: MatchState["homeTeamState"],
+      opponentState: MatchState["awayTeamState"],
+    ) => {
+      const scoreDifference = teamState.score - opponentState.score;
+      const teamMomentum: typeof teamState.teamMomentum =
+        scoreDifference >= 3
+          ? "low"
+          : teamState.teamMomentum === "low"
+            ? "normal"
+            : teamState.teamMomentum;
+
+      return teamMomentum === teamState.teamMomentum
+        ? teamState
+        : { ...teamState, teamMomentum };
+    };
+
+    return {
+      ...match,
+      homeTeamState: update(match.homeTeamState, match.awayTeamState),
+      awayTeamState: update(match.awayTeamState, match.homeTeamState),
+    };
+  }
 }

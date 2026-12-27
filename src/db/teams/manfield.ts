@@ -23,8 +23,8 @@ const MANFIELD_PLAYERS: Player[] = [
   PLAYERS.Brain_Allen,
   PLAYERS.Diego_Lopez,
   PLAYERS.Ahmed_Lucas,
-  PLAYERS.A_Gomez,
   PLAYERS.Rodrigo,
+  PLAYERS.A_Gomez,
 ];
 
 const formation = FORMATION_4231_DM;
@@ -75,7 +75,8 @@ export const MANFIELD: Team = {
     setPieceTakerId,
     cornerAttackersInBox: 6,
     pressing: "OWN_HALF",
-    defensiveLine: "HIGH"
+    defensiveLine: "HIGH",
+    offsideTrap: true,
   },
 
   players,

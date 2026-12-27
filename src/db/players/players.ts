@@ -554,7 +554,7 @@ const D_Wright: PlayerSeed = {
   name: "D. Wright",
   position: "CM",
   personality: "AGGRESSIVE",
-  traits: ["COMES_DEEP_TO_GET_BALL", "RUNS_WITH_BALL", "SHOOTS_FROM_DISTANCE", "TRIES_RISKY_PASSES", "STOPPER"],
+  traits: ["COMES_DEEP_TO_GET_BALL", "RUNS_WITH_BALL", "SHOOTS_FROM_DISTANCE", "TRIES_RISKY_PASSES", "CREATOR"],
   attributes: {
     pace: 15,
     acceleration: 13,
@@ -593,11 +593,11 @@ const Jason_Todd: PlayerSeed = {
   name: "Jason Todd",
   position: "CM",
   personality: "AGGRESSIVE",
-  traits: ["WORKHORSE"],
+  traits: ["WORKHORSE", "STOPPER"],
   attributes: {
     pace: 14,
     acceleration: 15,
-    stamina: 15,
+    stamina: 19,
     strength: 13,
     agility: 14,
     jumping: 11,
@@ -1178,11 +1178,11 @@ const Elias: PlayerSeed = {
   name: "Elias",
   position: "AM",
   personality: "ADVENTUROUS",
-  traits: ["TRIES_RISKY_PASSES", "TRICKSTER", "SHOOTS_FROM_DISTANCE"],
-  attributes: {
+  traits: ["TRIES_RISKY_PASSES", "TRICKSTER", "SHOOTS_FROM_DISTANCE", "CREATOR"],
+  attributes: { 
     pace: 15,
     acceleration: 16,
-    stamina: 14,
+    stamina: 16,
     strength: 10,
     agility: 17,
     jumping: 9,
@@ -1649,7 +1649,7 @@ const Elias_Berg: PlayerSeed = {
   name: "E. Berg",
   position: "AM",
   personality: "ADVENTUROUS",
-  traits: ["TRIES_RISKY_PASSES", "LIKES_TO_MOVE_INTO_CHANNELS", "MAKES_LATE_RUNS", "SHOOTS_FROM_DISTANCE", "TRICKSTER"],
+  traits: ["TRIES_RISKY_PASSES", "LIKES_TO_MOVE_INTO_CHANNELS", "MAKES_LATE_RUNS", "SHOOTS_FROM_DISTANCE", "TRICKSTER", "CREATOR"],
   attributes: {
     pace: 14,
     acceleration: 15,

@@ -35,6 +35,7 @@ export interface PlayerAttributes {
   
   // Technical
   passing: number;
+  longPassing?: number;
   shooting: number;
   crossing: number;
   dribbling: number;

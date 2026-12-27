@@ -26,6 +26,7 @@ import { OffsideService } from "./offside.service.js";
 import { ClearanceEvaluationService } from "./clearance-evaluation.service.js";
 import { DictateTempoService } from "./dictate-tempo.service.js";
 import { CreatorTraitService } from "./creator-trait.service.js";
+import { DeepLongBallService } from "./deepLongBall.service.js";
 import { PlayerTraitService } from "./player-traits.service.js";
 
 
@@ -629,7 +630,12 @@ export class DecisionEngineService {
         );
 
         const creatorBonus = CreatorTraitService.getBonus(context, candidate);
-        const tempoBias = creatorBonus > 0
+        const deepBonus = DeepLongBallService.getBonus(context, candidate);
+        const turnBonus =
+          candidate.action === "LONG_BALL" && deepBonus !== 0
+            ? 0
+            : DictateTempoService.getTurnBonus(context, candidate);
+        const tempoBias = deepBonus > 0 || creatorBonus > 0
           ? 0
           : this.evaluateTempoBias(context, candidate);
 
@@ -668,12 +674,13 @@ export class DecisionEngineService {
             crossScore +
             clearanceScore +
             creatorBonus +
+            deepBonus +
             DictateTempoService.getPassBonus(
               context,
               context.ballCall,
               candidate,
             ) +
-            DictateTempoService.getTurnBonus(context, candidate),
+            turnBonus,
         };
       },
     );

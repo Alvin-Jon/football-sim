@@ -45,6 +45,12 @@ export class PassingService {
     type: PassType,
     executionSkill?: number,
   ): number {
+    if (type === "LONG" && executionSkill === undefined) {
+      const skill = attributes.longPassing ?? attributes.passing;
+      const rating = skill * 0.75 + attributes.vision * 0.25;
+      return Math.min(0.98, 0.6 + rating * 0.018);
+    }
+
     const rating = executionSkill ??
       (type === "SHORT"
         ? attributes.passing

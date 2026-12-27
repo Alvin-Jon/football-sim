@@ -118,7 +118,13 @@ function attributes(r: Row, position: PlayerPosition): PlayerAttributes {
 function toTwenty(a: PlayerAttributes): PlayerAttributes {
   const scaled = { ...a };
   for (const key of Object.keys(scaled) as (keyof PlayerAttributes)[]) {
-    scaled[key] = Math.max(1, Math.min(20, Math.round(1 + ((a[key] - 1) * 19) / 98)));
+    const value = a[key];
+    if (value !== undefined) {
+      scaled[key] = Math.max(
+        1,
+        Math.min(20, Math.round(1 + ((value - 1) * 19) / 98)),
+      );
+    }
   }
   return scaled;
 }

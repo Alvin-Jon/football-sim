@@ -21,17 +21,6 @@ const BAYVIEW_PLAYERS: Player[] = [
 
 const formation = FORMATION_343;
 
-const debuff = (attributes: PlayerAttributes): PlayerAttributes => {
-  const result = { ...attributes };
-
-  for (const stat of Object.keys(result) as (keyof PlayerAttributes)[]) {
-    result[stat] -= 10;
-    if(result[stat] < 1) result[stat] = 1 
-  }
-
-  return result;
-};
-
 const players: Player[] = BAYVIEW_PLAYERS.map((player, index) => {
   const slot = formation.slots[index];
 
@@ -69,7 +58,6 @@ export const VALENCIA: Team = {
         cornerAttackersInBox: 6,
         pressing:"MID_BLOCK",
         defensiveLine: "HIGH",
-
     },
     players: players,
 };

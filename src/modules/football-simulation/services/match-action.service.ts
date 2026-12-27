@@ -78,6 +78,7 @@ import { PostShotXgService } from "./post-shot-xg.service.js";
 import { ClearanceService } from "./clearance.service.js";
 import { DictateTempoService } from "./dictate-tempo.service.js";
 import { CreatorTraitService } from "./creator-trait.service.js";
+import { DeepLongBallService } from "./deepLongBall.service.js";
 import { OffsideTrapService } from "./offside-trap.service.js";
 import { PlayerTraitService } from "./player-traits.service.js";
 
@@ -2178,7 +2179,8 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
           context.ballCall !== undefined &&
           decision.targetPlayerId === context.ballCall.callerId;
         const creating = CreatorTraitService.getBonus(context, decision) > 0;
-        const maxHold = toCaller || context.dictating || creating
+        const deepLong = DeepLongBallService.getBonus(context, decision) > 0;
+        const maxHold = toCaller || context.dictating || creating || deepLong
           ? DictateTempoService.CALL_HOLD_TICKS
           : undefined;
 
@@ -2531,6 +2533,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
         ...(executionSkill !== undefined && { executionSkill }),
       },
       context.opponents.map((opponent) => opponent.state),
+      this.getTeamState(match, team.id).teamMomentum,
     );
     if (result.successful) {
       this.drainStamina(state, STAMINA_CONSTANTS.SHOT_COST);

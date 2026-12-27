@@ -2,6 +2,7 @@ import type { Player } from "../types/player.types.js";
 import type { PlayerMatchState } from "../types/player-state.types.js";
 import type { BallState } from "../types/match.types.js";
 import type { Vector2D } from "../types/pitch.types.js";
+import type { TeamMomentum } from "../types/team-state.types.js";
 
 import type {
   ShotOptions,
@@ -27,6 +28,7 @@ export class ShootingService {
     ball: BallState,
     options: ShotOptions,
     opponents: PlayerMatchState[] = [],
+    teamMomentum: TeamMomentum = "normal",
   ): ShotResult {
     if (ball.possessionPlayerId !== player.id) {
       return this.failedResult(options, "Player does not possess the ball.");
@@ -55,6 +57,7 @@ export class ShootingService {
       pressure,
       options.technique ?? "FOOT",
       options.executionSkill,
+      teamMomentum,
     );
 
     const actualTargetPosition = this.applyShotError(
@@ -121,6 +124,7 @@ export class ShootingService {
     pressure: number,
     technique: ShotTechnique,
     executionSkillOverride?: number,
+    teamMomentum: TeamMomentum = "normal",
   ): number {
     const attributes = player.attributes;
     const executionSkill =
@@ -144,12 +148,14 @@ export class ShootingService {
       attributeBonus -
       distancePenalty -
       pressurePenalty;
+    const momentumMultiplier =
+      teamMomentum === "low" ? 0.3 : teamMomentum === "high" ? 1.2 : 1;
 
     return Math.max(
       SHOOTING_CONSTANTS.MIN_ACCURACY,
       Math.min(
         SHOOTING_CONSTANTS.MAX_ACCURACY,
-        accuracy,
+        accuracy * momentumMultiplier,
       ),
     );
   }

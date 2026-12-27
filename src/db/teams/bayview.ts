@@ -25,6 +25,7 @@ const debuff = (attributes: PlayerAttributes): PlayerAttributes => {
   const result = { ...attributes };
 
   for (const stat of Object.keys(result) as (keyof PlayerAttributes)[]) {
+    if (result[stat] === undefined) continue;
     result[stat] -= 10;
     if(result[stat] < 1) result[stat] = 1 
   }
