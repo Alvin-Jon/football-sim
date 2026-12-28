@@ -197,6 +197,9 @@ export class MatchActionService {
   private readonly possessionOrigins = new Map<string, Vector2D>();
 
   private readonly random: () => number;
+  private readonly onPassCompleted:
+    | ((teamId: string) => void)
+    | undefined;
   private readonly decisionEngine = new DecisionEngineService();
   private readonly dictateTempo = new DictateTempoService();
   private readonly offsideTrap: OffsideTrapService;
@@ -258,8 +261,12 @@ export class MatchActionService {
     { key: string; successful: boolean }
   >();
 
-  constructor(random: () => number = Math.random) {
+  constructor(
+    random: () => number = Math.random,
+    onPassCompleted?: (teamId: string) => void,
+  ) {
     this.random = random;
+    this.onPassCompleted = onPassCompleted;
     this.offsideTrap = new OffsideTrapService(random);
     this.referee = new RefereeService(random);
     this.passing = new PassingService(this.ballInteraction, random);
@@ -3264,6 +3271,7 @@ private resolveShotBlocks(match: MatchState, previousPosition: Vector2D, previou
           pending.kind,
         );
       }
+      this.onPassCompleted?.(pending.teamId);
 
       this.lastCompletedPasses.set(match.id, {
         passerId: pending.passerId,
@@ -4848,7 +4856,7 @@ private keepAwayFromBall(
         const side = index % 5 - 2;
         const row = Math.floor(index / 5);
         this.setRestartTarget(playerState, {
-          x: restart.position.x - attackSign * (8 + row * 2),
+          x: restart.position.x - attackSign * (10 + row * 2),
           y: PITCH_DIMENSIONS.width / 2 + side * 2.5,
         });
       }

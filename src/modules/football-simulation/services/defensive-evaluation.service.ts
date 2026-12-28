@@ -209,6 +209,12 @@ export class DefensiveEvaluationService {
 
     score += context.player.player.attributes.teamwork * 0.2;
 
+    const ownGoalX =
+      PITCH_DIMENSIONS.length - context.goalPosition.x;
+    if (Math.abs(opponent.state.position.x - ownGoalX) < 30) {
+      score += 10;
+    }
+
     // Avoid unnecessarily marking an opponent already covered.
     const teammatesNearOpponent = this.countTeammatesNearOpponent(
       opponent.state.position,
@@ -359,9 +365,7 @@ export class DefensiveEvaluationService {
 
     score += context.player.player.attributes.decisions * 0.3;
 
-    if (distance > 15) {
-      score += 5;
-    }
+    score += 20 * Math.min(1, Math.max(0, distance - 4) / 10);
 
     return score;
   }

@@ -264,6 +264,8 @@ export class DecisionEngineService {
             defensiveTarget.state.position,
           )
         : Infinity;
+      const chaseRange =
+        context.player.player.position === "CB" ? 10 : 25;
 
       // Designated chasers and anyone close to the carrier ENGAGE the ball.
       // Engaged players only press or tackle: holding shape or marking must
@@ -272,7 +274,8 @@ export class DecisionEngineService {
       if (defensiveTarget !== undefined &&
       (
         (inZone &&
-          (isChaser || carrierDistance <= (workhorse ? 10 : 6))) ||
+          ((isChaser && carrierDistance <= chaseRange) ||
+            carrierDistance <= (workhorse ? 10 : 6))) ||
         carrierDistance <=
           TacticsService.CLOSE_PRESS_DISTANCE + (workhorse ? 3 : 0)
       )
@@ -282,7 +285,11 @@ export class DecisionEngineService {
             x: PITCH_DIMENSIONS.length - context.goalPosition.x,
             y: PITCH_DIMENSIONS.width / 2,
           };
-          const carrierPos = defensiveTarget.state.position;
+          const { position, velocity } = defensiveTarget.state;
+          const carrierPos = {
+            x: position.x + velocity.x * 0.4,
+            y: position.y + velocity.y * 0.4,
+          };
           const toGoal = PitchService.getDistance(carrierPos, ownGoal);
           const pressTarget =
             ballCarrier && toGoal > 1.5 && toGoal < 30
@@ -545,7 +552,7 @@ export class DecisionEngineService {
     // Marking is about the opponent, not the shape: only penalise it when it
     // drags the player out of position, never reward it.
     let score =
-      candidate.action === "MARK"
+      candidate.action === "MARK" || candidate.action === "TRACK_BACK"
         ? 0
         : DecisionEngineService.SHAPE_BONUS *
           Math.exp(-0.5 * (distance / sigma) ** 2);

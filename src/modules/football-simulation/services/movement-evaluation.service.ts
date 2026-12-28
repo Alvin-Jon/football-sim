@@ -201,6 +201,19 @@ export class MovementEvaluationService {
         target,
       );
     const offsideRiskScore = this.evaluateOffsideRisk(target, context);
+    const laneScore =
+      candidate.action !== "SUPPORT"
+        ? 0
+        : context.opponents.every(
+            (opponent) =>
+              PitchService.getDistanceFromSegment(
+                opponent.state.position,
+                context.ball.position,
+                target,
+              ) >= 2,
+          )
+          ? 10
+          : -15;
 
     return (
       spaceScore +
@@ -208,7 +221,8 @@ export class MovementEvaluationService {
       forwardScore +
       ballDistanceScore +
       movementDistanceScore +
-      offsideRiskScore
+      offsideRiskScore +
+      laneScore
     );
   }
 

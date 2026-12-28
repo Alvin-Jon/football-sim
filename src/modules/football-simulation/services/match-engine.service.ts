@@ -19,7 +19,11 @@ export class MatchEngineService {
   private readonly random: () => number;
   private readonly refereeService: RefereeService;
 
-  constructor(tickRate = 20, random: () => number = Math.random) {
+  constructor(
+    tickRate = 20,
+    random: () => number = Math.random,
+    onPassCompleted?: (teamId: string) => void,
+  ) {
     if (!Number.isFinite(tickRate) || tickRate <= 0) {
       throw new Error("Tick rate must be greater than zero");
     }
@@ -27,7 +31,7 @@ export class MatchEngineService {
     this.tickRate = tickRate;
     this.random = random;
     this.refereeService = new RefereeService(random);
-    this.matchActionService = new MatchActionService(random);
+    this.matchActionService = new MatchActionService(random, onPassCompleted);
   }
 
   private randomAddedTime(): number {

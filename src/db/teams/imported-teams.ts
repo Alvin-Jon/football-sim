@@ -17,7 +17,7 @@ const COVER: Record<PlayerPosition, Partial<Record<PlayerPosition, number>>> = {
   DM: { CM: 4, CB: 8 },
   CM: { DM: 4, AM: 4, LAM: 10, RAM: 10 },
   AM: { CM: 4, LAM: 6, RAM: 6, LW: 8, RW: 8, ST: 10 },
-  LAM: { LW: 2, RAM: 5, AM: 6, RW: 7, CM: 10, LB: 10 },
+  LAM: { LW: 2, RAM: 5, AM: 6, RW: 7, CM: 10, LB: 10 },   
   RAM: { RW: 2, LAM: 5, AM: 6, LW: 7, CM: 10, RB: 10 },
   LW: { LAM: 2, RW: 4, RAM: 7, AM: 8, ST: 8 },
   RW: { RAM: 2, LW: 4, LAM: 7, AM: 8, ST: 8 },
