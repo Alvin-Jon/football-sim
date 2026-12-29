@@ -11,7 +11,8 @@
     "simulate-h": "npx tsx src/scripts/simulate-headless.ts",
     "goal-pass-counter": "tsx src/scripts/goal-pass-counter.ts",
     "season": "tsx src/scripts/simulate-season.ts",
-    "horizon-cup": "tsx src/scripts/simulate-horizon-cup.ts"
+    "horizon-cup": "tsx src/scripts/simulate-horizon-cup.ts",
+    "import:players": "tsx src/db/real_players/import-players.ts src/db/real_players/FC26_20250921.csv src/db/real_players/players.json"
   },
   "keywords": [],
   "author": "",

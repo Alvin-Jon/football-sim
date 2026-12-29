@@ -1,3 +1,7 @@
+/**
+ * Usage: npx tsx import-players.ts <input.csv> [output.json] [minOverall]
+ * Needs: npm i csv-parse && npm i -D tsx @types/node
+ */
 import { readFileSync, writeFileSync } from "node:fs";
 import { parse } from "csv-parse/sync";
 import type { Player, PlayerAttributes, PlayerPersonality, PlayerPosition } from "../../modules/football-simulation/index.js";
@@ -86,7 +90,8 @@ function attributes(r: Row, position: PlayerPosition): PlayerAttributes {
     matchFitness: 100,
     injuryProneness: clamp(20 + Math.max(0, age - 28) * 4 + (70 - stamina) * 0.3),
 
-    passing: mix([n("attacking_short_passing"), 3], [n("skill_long_passing"), 2]),
+    passing: n("attacking_short_passing"),
+    longPassing: n("skill_long_passing"),
     shooting: mix([n("attacking_finishing"), 4], [n("power_shot_power"), 2], [n("power_long_shots"), 2], [n("attacking_volleys"), 1]),
     crossing: n("attacking_crossing"),
     dribbling: n("skill_dribbling"),
@@ -120,13 +125,29 @@ function toTwenty(a: PlayerAttributes): PlayerAttributes {
   for (const key of Object.keys(scaled) as (keyof PlayerAttributes)[]) {
     const value = a[key];
     if (value !== undefined) {
-      scaled[key] = Math.max(
-        1,
-        Math.min(20, Math.round(1 + ((value - 1) * 19) / 98)),
-      );
+      scaled[key] = Math.max(1, Math.min(20, Math.round(1 + ((value - 1) * 19) / 98)));
     }
   }
   return scaled;
+}
+
+/** A player may keep at most this many of the shot-boosting traits. */
+const MAX_SHOOTING_TRAITS = 2;
+
+/** Shot-boosting traits, each with the stat that shows how well it suits a player. */
+const SHOOTING_TRAITS: [PlayerTrait, string][] = [
+  ["SHOOTS_FROM_DISTANCE", "power_long_shots"],
+  ["PLACES_SHOTS", "attacking_finishing"],
+  ["SHOOTS_WITH_POWER", "power_shot_power"],
+];
+
+/** Drops the shooting traits that suit the player least, down to the limit. */
+function limitShooting(r: Row, found: Set<PlayerTrait>): PlayerTrait[] {
+  SHOOTING_TRAITS.filter(([trait]) => found.has(trait))
+    .sort((a, b) => num(r, b[1]) - num(r, a[1]))
+    .slice(MAX_SHOOTING_TRAITS)
+    .forEach(([trait]) => found.delete(trait));
+  return [...found];
 }
 
 function traits(r: Row, position: PlayerPosition, a: PlayerAttributes): PlayerTrait[] {
@@ -155,7 +176,14 @@ function traits(r: Row, position: PlayerPosition, a: PlayerAttributes): PlayerTr
   add("LIKES_TO_CUT_INSIDE", inverted && a.dribbling >= 75);
   add("STAYS_BACK_AT_ALL_TIMES", position === "CB" && a.pace < 60);
   add("MARKS_TIGHTLY", ["CB", "LB", "RB", "DM"].includes(position) && num(r, "defending_marking_awareness") >= 82);
-  return [...found];
+
+  const shortPass = num(r, "attacking_short_passing");
+  add("CREATOR", ["CM", "AM", "LAM", "RAM", "LW", "RW"].includes(position) && a.vision >= 84 && shortPass >= 82);
+  add("DICTATES_TEMPO", ["DM", "CM"].includes(position) && shortPass >= 84 && a.composure >= 82 && a.vision >= 80);
+  add("LIKES_TO_PLAY_DEEP", ["DM", "CM"].includes(position) && num(r, "skill_long_passing") >= 78 && num(r, "mentality_positioning") <= 70);
+  add("WORKHORSE", a.stamina >= 85 && a.workRate >= 80);
+  add("OFFSIDE_TRAPPER", position === "CB" && num(r, "defending_marking_awareness") >= 82 && num(r, "movement_reactions") >= 80);
+  return limitShooting(r, found);
 }
 
 function personality(a: PlayerAttributes, position: PlayerPosition): PlayerPersonality {
@@ -171,16 +199,17 @@ export function toPlayer(r: Row): ImportedPlayer {
     if (!mapped) throw new Error(`Unknown position "${p}" for player ${r.player_id}`);
     return mapped;
   });
-  const [position, ...secondaryPositions] = positions;
-  const a = attributes(r, position!);
+  const [first, ...secondaryPositions] = positions;
+  const position = first!;
+  const a = attributes(r, position);
 
   return {
     id: r.player_id!,
     name: r.short_name!,
-    position: position!,
-    personality: personality(a, position!),
+    position,
+    personality: personality(a, position),
     attributes: toTwenty(a), // traits and personality above use the 1-99 values
-    traits: traits(r, position!, a),
+    traits: traits(r, position, a),
     secondaryPositions,
     overall: num(r, "overall"),
     potential: num(r, "potential"),

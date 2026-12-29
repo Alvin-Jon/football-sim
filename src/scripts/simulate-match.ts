@@ -85,7 +85,7 @@ async function simulateMatch() {
 
   try {
     const homeTeam = LIVERPOOL;
-    const awayTeam = REAL_MADRID;
+    const awayTeam = PSG;
 
     let match = MatchInitializationService.initialize(
       "test-match-001", 
