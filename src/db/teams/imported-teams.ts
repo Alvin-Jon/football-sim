@@ -69,7 +69,16 @@ interface ClubConfig {
   name: string;
   color: string;
   formation: FormationDefinition;
-  tactics: Pick<TeamTactics, "style" | "mentality" | "pressing" | "defensiveLine">;
+  tactics: Pick<
+    TeamTactics,
+    | "style"
+    | "mentality"
+    | "pressing"
+    | "defensiveLine"
+    | "cornerDelivery"
+    | "cornerDefence"
+    | "cornerCounterPlayers"
+  >;
 }
 
 function createTeam({ id, club, name, color, formation, tactics }: ClubConfig): Team {
@@ -98,9 +107,9 @@ function createTeam({ id, club, name, color, formation, tactics }: ClubConfig): 
 }
 
 export const REAL_MADRID = createTeam({ id: "REAL_MADRID", club: "Real Madrid", name: "Real Madrid", color: "white", formation: FORMATION_433,
-  tactics: { style: "COUNTER_ATTACKING", mentality: "ATTACKING", pressing: "MID_BLOCK", defensiveLine: "STANDARD" } });
+  tactics: { style: "COUNTER_ATTACKING", mentality: "ATTACKING", pressing: "MID_BLOCK", defensiveLine: "STANDARD", cornerDelivery: "FAR_POST", cornerDefence: "MIXED", cornerCounterPlayers: 2 } });
 export const BARCELONA = createTeam({ id: "BARCELONA", club: "FC Barcelona", name: "Barcelona", color: "blue", formation: FORMATION_4231_CM,
-  tactics: { style: "TIKI_TAKA", mentality: "VERY_ATTACKING", pressing: "ALL_OVER_PITCH", defensiveLine: "VERY_HIGH" } });
+  tactics: { style: "TIKI_TAKA", mentality: "VERY_ATTACKING", pressing: "ALL_OVER_PITCH", defensiveLine: "VERY_HIGH", cornerDelivery: "SHORT" } });
 export const MANCHESTER_UNITED = createTeam({ id: "MANCHESTER_UNITED", club: "Manchester United", name: "Manchester United", color: "red", formation: FORMATION_343,
   tactics: { style: "DIRECT", mentality: "BALANCED", pressing: "MID_BLOCK", defensiveLine: "STANDARD" } });
 export const LIVERPOOL = createTeam({ id: "LIVERPOOL", club: "Liverpool", name: "Liverpool", color: "red", formation: FORMATION_4123,
@@ -108,7 +117,7 @@ export const LIVERPOOL = createTeam({ id: "LIVERPOOL", club: "Liverpool", name: 
 export const CHELSEA = createTeam({ id: "CHELSEA", club: "Chelsea", name: "Chelsea", color: "blue", formation: FORMATION_4231_DM,
   tactics: { style: "POSSESSION", mentality: "BALANCED", pressing: "MID_BLOCK", defensiveLine: "HIGH" } });
 export const ARSENAL = createTeam({ id: "ARSENAL", club: "Arsenal", name: "Arsenal", color: "red", formation: FORMATION_442,
-  tactics: { style: "WING_PLAY", mentality: "VERY_DEFENSIVE", pressing: "ALL_OVER_PITCH", defensiveLine: "VERY_DEEP" } });
+  tactics: { style: "WING_PLAY", mentality: "VERY_DEFENSIVE", pressing: "ALL_OVER_PITCH", defensiveLine: "VERY_DEEP", cornerDefence: "ZONAL" } });
 
 export const BAYERN = createTeam({ id: "BAYERN", club: "FC Bayern München", name: "Bayern Munich", color: "red", formation: FORMATION_4231_CM,
   tactics: { style: "GEGENPRESS", mentality: "VERY_ATTACKING", pressing: "ALL_OVER_PITCH", defensiveLine: "VERY_HIGH" } });

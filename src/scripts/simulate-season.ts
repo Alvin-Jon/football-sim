@@ -1,17 +1,29 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { COMPETITION_TEAMS } from "../db/teams/index.js";
+import { CLUB_TEAMS } from "../db/teams/premier-league-teams.js";
+import { COMPETITION_TEAMS as PRO_LEAGUE_TEAMS } from "../db/teams/index.js";
 import { PositionInfluenceService } from "../modules/football-simulation/services/position-influence.service.js";
-import type { Player, PlayerPosition } from "../modules/football-simulation/types/player.types.js";
+import type {
+  Player,
+  PlayerPosition,
+} from "../modules/football-simulation/types/player.types.js";
 import type { PlayerMatchStatistics } from "../modules/football-simulation/types/statistics.types.js";
+import type { Team } from "../modules/football-simulation/types/team.types.js";
 import { runFixtures, type MatchResult } from "./helpers/run-fixtures.js";
 
 const BASE_SEED = Number(process.argv[2] ?? 1);
 const LEGS = process.argv[3] === "1" ? 1 : 2;
 const OUTPUT = resolve(process.argv[4] ?? "season-results.json");
+const LEAGUE = process.argv[5] ?? "pro";
+const COMPETITION_TEAMS: Team[] = LEAGUE === "premier"
+  ? CLUB_TEAMS
+  : PRO_LEAGUE_TEAMS;
 
 if (!Number.isInteger(BASE_SEED) || BASE_SEED < 0) {
   throw new Error("Season seed must be a non-negative integer");
+}
+if (LEAGUE !== "pro" && LEAGUE !== "premier") {
+  throw new Error('League must be "pro" or "premier"');
 }
 
 function mulberry32(seed: number): () => number {

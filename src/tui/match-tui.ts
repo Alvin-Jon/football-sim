@@ -4,6 +4,9 @@ import { PitchScreen } from "./screens/pitch-screen.js";
 import type { MatchInitializationService } from "../modules/football-simulation/services/match-initialization.service.js";
 import { TeamLineupScreen } from "./screens/team-lineup-screen.js";
 import { PlayerStatisticsScreen } from "./screens/player-statistics-screen.js";
+import {
+  GoalReplayService,
+} from "../modules/football-simulation/services/goal-replay.service.js";
 
 type Match = ReturnType<typeof MatchInitializationService.initialize>;
 
@@ -25,6 +28,9 @@ export class MatchTUI {
   private currentMatch: Match | null = null;
   private lineup: TeamLineupScreen;
   private playerStatistics: PlayerStatisticsScreen;
+  private readonly replays = new GoalReplayService();
+  private replaying = false;
+  private replayPausedBefore = false;
 
   private view: View = "MATCH";
   private paused = false;
@@ -100,7 +106,7 @@ export class MatchTUI {
       border: "line",
       align: "center",
       content:
-        "[1] Match  [2] Pitch  [3] Players  [4] Lineup  [H]/[A] Team  [SPACE] Pause  [+/-] Speed  [Q] Quit",
+        "[1] Match  [2] Pitch  [3] Players  [4] Lineup  [H]/[A] Team  [SPACE] Pause  [+/-] Speed  [Shift+1-9] Replay Goal  [Q] Quit",
     });
     this.screen.append(this.scoreboard);
     this.screen.append(this.possession);
@@ -154,6 +160,23 @@ export class MatchTUI {
       this.showLineupScreen("HOME");
     });
 
+    const replayAliases = [
+      ["S-1", "!"],
+      ["S-2", "@"],
+      ["S-3", "#"],
+      ["S-4", "$"],
+      ["S-5", "%"],
+      ["S-6", "^"],
+      ["S-7", "&"],
+      ["S-8", "*"],
+      ["S-9", "("],
+    ] as const;
+    replayAliases.forEach((aliases, index) => {
+      this.screen.key([...aliases], () => {
+        void this.replayGoal(index);
+      });
+    });
+
     this.screen.key(["h"], () => {
       if (this.currentMatch) {
         this.showLineupScreen("HOME");
@@ -179,6 +202,53 @@ export class MatchTUI {
     return SPEEDS[this.speedIndex] ?? 1;
   }
 
+  /** Record goal replay frames after each engine tick. */
+  captureReplay(match: Match): void {
+    this.replays.capture(match);
+  }
+
+  private async replayGoal(index: number): Promise<void> {
+    if (this.replaying) return;
+    const replay = this.replays.replays[index];
+    if (!replay) {
+      this.events.setContent(
+        `No goal ${index + 1} recorded yet.\nRecorded goals: ${this.replays.replays.length}`,
+      );
+      if (this.view !== "MATCH") this.showMatchScreen();
+      this.screen.render();
+      return;
+    }
+    if (!this.currentMatch) return;
+
+    this.replaying = true;
+    this.replayPausedBefore = this.paused;
+    this.paused = true;
+    this.refreshHeader();
+
+    const previousView = this.view;
+    this.showPitchScreen();
+    this.scoreboard.setContent(
+      `{bold}GOAL REPLAY ${index + 1}/${this.replays.replays.length}{/bold}\n` +
+        `${replay.goal.minute}:${String(replay.goal.second).padStart(2, "0")} - ${replay.scorer}`,
+    );
+
+    for (const frame of replay.frames) {
+      if (!this.replaying) break;
+      this.pitch.updateReplayFrame(frame, this.currentMatch);
+      this.screen.render();
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+
+    this.replaying = false;
+    this.paused = this.replayPausedBefore;
+    this.refreshHeader();
+
+    if (previousView === "MATCH") this.showMatchScreen();
+    else if (previousView === "PITCH") this.showPitchScreen();
+    else if (previousView === "STATS") this.showStatsScreen();
+    else if (previousView === "LINEUP") this.showLineupScreen("HOME");
+  }
+
   /**
    * Cheap: stores the match and refreshes only the widgets for the screen
    * that is currently showing. Does NOT redraw the terminal; call render()
@@ -186,6 +256,7 @@ export class MatchTUI {
    */
   update(match: Match): void {
     this.currentMatch = match;
+    this.replays.capture(match);
 
     switch (this.view) {
       case "MATCH":
@@ -400,6 +471,7 @@ export class MatchTUI {
   }
 
   destroy(): void {
+    this.replays.clear();
     this.screen.destroy();
   }
 }

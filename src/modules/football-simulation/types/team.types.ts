@@ -38,6 +38,9 @@ export interface TeamTactics {
   freeKickTakerId?: string;
   cornerTakerId?: string;
   cornerAttackersInBox?: number;
+  cornerDelivery?: "NEAR_POST" | "FAR_POST" | "MIXED" | "SHORT";
+  cornerDefence?: "ZONAL" | "MAN" | "MIXED";
+  cornerCounterPlayers?: number;
   pressing?: PressingStyle;
   defensiveLine?: DefensiveLine;
   offsideTrap?: boolean;

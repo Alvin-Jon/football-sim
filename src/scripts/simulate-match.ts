@@ -60,6 +60,7 @@ async function runHalf(
       match.clock.halfElapsedSeconds < match.clock.halfEndSeconds
     ) {
       match = engine.tick(match);
+      tui.captureReplay(match);
       done++;
 
       // Stop simulating if this frame is taking too long.
@@ -84,8 +85,8 @@ async function simulateMatch() {
   const tui = new MatchTUI();
 
   try {
-    const homeTeam = LIVERPOOL;
-    const awayTeam = PSG;
+    const homeTeam = REAL_MADRID;
+    const awayTeam = BARCELONA;
 
     let match = MatchInitializationService.initialize(
       "test-match-001", 

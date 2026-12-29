@@ -74,6 +74,17 @@ export class MatchInitializationService {
       );
     }
 
+    const cornerCounterPlayers = team.tactics.cornerCounterPlayers ?? 1;
+    if (
+      !Number.isInteger(cornerCounterPlayers) ||
+      cornerCounterPlayers < 0 ||
+      cornerCounterPlayers > 10
+    ) {
+      throw new Error(
+        `${team.name} corner counter players must be an integer from 0 to 10`,
+      );
+    }
+
     const playerIds = new Set(
       team.players.map((player) => player.id),
     );

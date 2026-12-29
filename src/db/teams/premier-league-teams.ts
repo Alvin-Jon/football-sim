@@ -69,7 +69,19 @@ interface ClubConfig {
   color: string;
   formation: FormationDefinition;
   // Every tactic except the set piece taker, which is picked from the XI
-  tactics: Required<Omit<TeamTactics, "setPieceTakerId" | "penaltyTakerId" | "freeKickTakerId" | "cornerTakerId">>;
+  tactics: Required<Omit<
+    TeamTactics,
+    | "setPieceTakerId"
+    | "penaltyTakerId"
+    | "freeKickTakerId"
+    | "cornerTakerId"
+    | "cornerDelivery"
+    | "cornerDefence"
+    | "cornerCounterPlayers"
+  >> &
+    Pick<TeamTactics,
+      "cornerDelivery" | "cornerDefence" | "cornerCounterPlayers"
+    >;
 }
 
 function createTeam({ id, club, name, color, formation, tactics }: ClubConfig): Team {
@@ -106,6 +118,7 @@ export const ARSENAL = createTeam({
     defensiveLine: "HIGH",
     offsideTrap: true,
     cornerAttackersInBox: 7,
+    cornerDefence: "ZONAL",
   },
 });
 

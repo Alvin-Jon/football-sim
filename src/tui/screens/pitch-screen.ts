@@ -4,6 +4,7 @@ import type { Player } from "../../modules/football-simulation/types/player.type
 import type { FormationSlot } from "../../modules/football-simulation/types/formation.types.js";
 import type { MatchInitializationService } from "../../modules/football-simulation/services/match-initialization.service.js";
 import { PitchService } from "../../modules/football-simulation/index.js";
+import type { ReplayFrame } from "../../modules/football-simulation/services/goal-replay.service.js";
 
 interface Position {
   x: number;
@@ -203,6 +204,35 @@ export class PitchScreen {
   updateMatch(match: Match) {
     this.updatePlayers(this.getPitchPlayers(match));
     this.updateBall(match.ball.position);
+  }
+
+  updateReplayFrame(frame: ReplayFrame, match: Match) {
+    const allPlayers = [
+      ...match.homeTeam.players.map((player) => ({
+        player,
+        team: "HOME" as const,
+        color: match.homeTeam.color,
+      })),
+      ...match.awayTeam.players.map((player) => ({
+        player,
+        team: "AWAY" as const,
+        color: match.awayTeam.color,
+      })),
+    ];
+    const players = frame.players.flatMap((framePlayer) => {
+      const entry = allPlayers.find(({ player }) =>
+        player.id === framePlayer.id,
+      );
+      return entry
+        ? [{
+            ...entry,
+            position: { x: framePlayer.x, y: framePlayer.y },
+          }]
+        : [];
+    });
+
+    this.updatePlayers(players);
+    this.updateBall(frame.ball);
   }
 
   updateBall(position: Position) {

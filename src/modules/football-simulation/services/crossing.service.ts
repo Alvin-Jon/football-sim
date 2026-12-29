@@ -53,7 +53,7 @@ export class CrossingService {
     origin: Vector2D,
     goal: Vector2D,
   ): CrossZone[] {
-    const attackSign = goal.x >= origin.x ? 1 : -1;
+    const attackSign = goal.x > PITCH_DIMENSIONS.length / 2 ? 1 : -1;
     const nearSide = origin.y < PITCH_DIMENSIONS.width / 2 ? -1 : 1;
     const centerY = PITCH_DIMENSIONS.width / 2;
 
