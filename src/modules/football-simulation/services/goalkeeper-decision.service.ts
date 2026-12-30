@@ -10,7 +10,7 @@ import {
   RUSH_POSITIONING,
   getDiveSpeed,
 } from "../constants/goalkeeper-dive.constants.js";
-
+import { BALL_CONSTANTS } from "../constants/ball.constants.js";
 import { GoalkeeperPositioningService } from "./goalkeeper-positioning.service.js";
 import { GoalkeeperPredictionService } from "./goalkeeper-prediction.service.js";
 
@@ -151,16 +151,38 @@ export class GoalkeeperDecisionService {
       ball.possessionTeamId === null
     ) {
       reasoning.push("Unclaimed aerial ball near goalkeeper.");
+      const targetPosition = PitchService.clampPosition({
+        x: ball.position.x + ball.velocity.x * 0.3,
+        y: ball.position.y + ball.velocity.y * 0.3,
+      });
 
       if (goalkeeper.attributes.aerialAbility >= 12) {
         return baseDecision("CLAIM_CROSS", {
-          targetPosition: ball.position,
+          targetPosition,
         });
       }
 
       return baseDecision("PUNCH", {
         saveType: "PUNCH",
-        targetPosition: ball.position,
+        targetPosition,
+      });
+    }
+
+    const chaseTarget = this.getLooseBallTarget(context);
+
+    if (chaseTarget) {
+      if (this.getLooseBallPressure(context) >= 0.65) {
+        reasoning.push("Loose ball under heavy pressure: clearing.");
+
+        return baseDecision("CLEAR", {
+          targetPosition: chaseTarget,
+        });
+      }
+
+      reasoning.push("Chasing a loose ball.");
+
+      return baseDecision("RUSH_OUT", {
+        targetPosition: chaseTarget,
       });
     }
 
@@ -185,6 +207,87 @@ export class GoalkeeperDecisionService {
     }
 
     return baseDecision("HOLD_POSITION");
+  }
+
+  private getLooseBallTarget(context: GoalkeeperContext): Vector2D | null {
+  const { goalkeeper, ball, goalPosition } = context;
+  if (ball.possessionPlayerId !== null || ball.height > 2.5) return null;
+
+  const sign = context.attackingDirection === "LEFT_TO_RIGHT" ? 1 : -1;
+  const speed = Math.hypot(ball.velocity.x, ball.velocity.y);
+
+  // Our team sent it away from goal: get back, don't follow it.
+  if (
+    ball.lastTouchTeamId === goalkeeper.teamId &&
+    ball.velocity.x * sign > 0
+  ) {
+    return null;
+  }
+
+  if (speed > 8 && ball.velocity.x * sign > 0) return null;
+
+  const keeper = goalkeeper.position;
+  const past = (keeper.x - ball.position.x) * sign > 0;
+  const friction = BALL_CONSTANTS.GROUND_FRICTION;
+  const near = (p: Vector2D) => PitchService.getDistance(p, goalPosition) <= 30;
+  // Run slightly beyond the meeting point so he doesn't brake short of it.
+  const through = (p: Vector2D) => {
+    const d = PitchService.getDistance(keeper, p) || 1;
+    return PitchService.clampPosition({
+      x: p.x + ((p.x - keeper.x) / d) * 1.5,
+      y: p.y + ((p.y - keeper.y) / d) * 1.5,
+    });
+  };
+
+  let last = ball.position;
+  for (let t = 0; t <= 2.5; t += 0.1) {
+    const time = friction > 0 ? Math.min(t, speed / friction) : t;
+    const along = speed > 0 ? time - (0.5 * friction * time * time) / speed : 0;
+    const point = {
+      x: ball.position.x + ball.velocity.x * along,
+      y: ball.position.y + ball.velocity.y * along,
+    };
+    if (!PitchService.isInsidePitch(point)) break;
+    last = point;
+
+    const mine = PitchService.getDistance(keeper, point) / 6;
+    if (!near(point) || mine > t + 0.2) continue;
+
+    const beaten = context.opponents.some(
+      (o) => PitchService.getDistance(o.position, point) / 6.5 + 0.3 < mine);
+    const covered = context.teammates.some(
+      (m) => PitchService.getDistance(m.position, point) + 4 < mine * 6);
+    return !past && (beaten || covered) ? null : through(point);
+  }
+
+  // Can't meet it in time, but it's behind him: still go after it.
+  return past && near(last) ? through(last) : null;
+}
+
+  private getLooseBallPressure(context: GoalkeeperContext): number {
+    const distances = context.opponents
+      .map((opponent) =>
+        PitchService.getDistance(
+          context.goalkeeper.position,
+          opponent.position,
+        ),
+      )
+      .sort((a, b) => a - b);
+
+    if (distances.length === 0) return 0;
+
+    const pressureFromDistance = (distance: number) =>
+      Math.max(
+        0,
+        Math.min(1, (7 - distance) / (7 - 1.5)),
+      );
+
+    const first = pressureFromDistance(distances[0]!);
+    const second = distances[1] === undefined
+      ? 0
+      : pressureFromDistance(distances[1]!);
+
+    return Math.min(1, first + 0.3 * second);
   }
 
   // Stand on the line between the carrier and the middle of the goal, not

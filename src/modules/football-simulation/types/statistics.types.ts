@@ -340,6 +340,7 @@ export interface TeamMatchStatistics {
 }
 
 export interface PlayerMatchStatistics {
+  minutesPlayed: number;
   passesAttempted: number;
   passesCompleted: number;
   passBreakdown: PassBreakdown;
@@ -472,6 +473,7 @@ export function createTeamStatistics(): TeamMatchStatistics {
 
 export function createPlayerStatistics(): PlayerMatchStatistics {
   return {
+    minutesPlayed: 0,
     passesAttempted: 0,
     passesCompleted: 0,
     passBreakdown: createPassBreakdown(),

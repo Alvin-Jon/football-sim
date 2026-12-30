@@ -238,6 +238,11 @@ export class DecisionEngineService {
 
     const formation = context.formation;
     const playerPosition = context.player.state.position;
+    const sign = context.attackingDirection === "LEFT_TO_RIGHT" ? 1 : -1;
+    const tooFarUp =
+      formation !== undefined &&
+      ["CB", "LB", "RB", "DM"].includes(context.player.player.position) &&
+      (context.ball.position.x - formation.shapePosition.x) * sign > 12;
 
     // Only the players closest to the ball may chase it.
     const isChaser = !formation || TacticsService.isChaser(formation.ballRank, context.tactics);
@@ -447,7 +452,7 @@ export class DecisionEngineService {
           reasoning: ["Hold attacking shape"],
         });
       }
-    } else if (isChaser) {
+    } else if (isChaser && !tooFarUp) {
       // Loose ball: only the nearest players go for it.
       candidates.push({
         action: "MOVE",
@@ -468,6 +473,39 @@ export class DecisionEngineService {
         score: 0,
         targetPosition: context.ball.position,
         reasoning: ["Attempt to win the loose ball"],
+      });
+    } else if (context.holdBack) {
+      const ownGoal = {
+        x: PITCH_DIMENSIONS.length - context.goalPosition.x,
+        y: PITCH_DIMENSIONS.width / 2,
+      };
+      const opponent = nearestOpponent;
+      if (
+        opponent &&
+        (!formation ||
+          PitchService.getDistance(
+            opponent.state.position,
+            formation.shapePosition,
+          ) <= formation.roamRadius)
+      ) {
+        const from = opponent.state.position;
+        const gap = PitchService.getDistance(from, ownGoal) || 1;
+        candidates.push({
+          action: "MARK",
+          score: 0,
+          targetPosition: {
+            x: from.x + ((ownGoal.x - from.x) / gap) * 1.5,
+            y: from.y + ((ownGoal.y - from.y) / gap) * 1.5,
+          },
+          targetPlayerId: opponent.player.id,
+          reasoning: ["Stay with a man while the ball is loose"],
+        });
+      }
+      candidates.push({
+        action: "TRACK_BACK",
+        score: 0,
+        targetPosition: formation?.shapePosition ?? context.ball.position,
+        reasoning: ["Hold the defensive shape until we win it"],
       });
     } else {
       candidates.push({

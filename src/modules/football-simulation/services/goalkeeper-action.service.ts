@@ -22,8 +22,10 @@ export class GoalkeeperActionService {
 
       case "ADJUST_POSITION":
       case "RUSH_OUT":
+      case "CLEAR":
       case "DIVE":
-      case "CLAIM_CROSS": {
+      case "CLAIM_CROSS":
+      case "PUNCH": {
         if (!decision.targetPosition) {
           return;
         }
@@ -43,7 +45,6 @@ export class GoalkeeperActionService {
 
       case "CATCH":
       case "PARRY":
-      case "PUNCH":
       case "DISTRIBUTE": {
         // These actions require ball interaction handlers.
         // Do not mark them as completed here.

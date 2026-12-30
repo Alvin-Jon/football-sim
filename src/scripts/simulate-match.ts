@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { MatchInitializationService } from "../modules/football-simulation/services/match-initialization.service.js";
 import { MatchEngineService } from "../modules/football-simulation/services/match-engine.service.js";
 import { MatchTUI } from "../tui/match-tui.js";
-import { BAYVIEW, MANFIELD, VALENCIA, NORTHBRIDGE, REAL_MADRID, BARCELONA, ARSENAL, CHELSEA, LIVERPOOL, MANCHESTER_UNITED, BAYERN, MANCHESTER_CITY, PSG} from "../db/teams/index.js";
+import { ARSENAL, REAL_MADRID } from "../db/teams/index.js";
+import { createManagerSides } from "../modules/Manager-sim/manager-setup.service.js";
 import type { RefereeInstance } from "../modules/football-simulation/types/match.types.js";
 
 type Match = ReturnType<typeof MatchInitializationService.initialize>;
+type ManagerSides = ReturnType<typeof createManagerSides>;
 
 
 const TICK_RATE = 20;
@@ -24,10 +26,42 @@ const referee: RefereeInstance = {
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+async function runManagerDecisions(
+  match: Match,
+  managers: ManagerSides,
+): Promise<void> {
+  for (const manager of [managers.home, managers.away]) {
+    const actions = await manager.brain.decide(manager.seat.view(match));
+    for (const action of actions) {
+      manager.seat.apply(match, action);
+    }
+  }
+}
+
+function updateTui(
+  tui: MatchTUI,
+  match: Match,
+  managers: ManagerSides,
+): void {
+  tui.update(match, {
+    home: managers.home.seat.view(match).bench,
+    away: managers.away.seat.view(match).bench,
+  });
+}
+
+function countSentOff(match: Match): number {
+  return [match.homeTeamState, match.awayTeamState]
+    .flatMap((state) => Object.values(state.playerStates))
+    .filter((state) => state.sentOff).length;
+}
+
 async function runHalf(
   match: Match,
   half: 1 | 2,
   tui: MatchTUI,
+  managers: ManagerSides,
+  lastCall: { minute: number },
+  lastSentOff: { count: number },
 ): Promise<Match> {
   if (match.clock.half !== half) {
     throw new Error(`Expected half ${half}, got half ${match.clock.half}`);
@@ -63,6 +97,17 @@ async function runHalf(
       tui.captureReplay(match);
       done++;
 
+      const sentOff = countSentOff(match);
+      const stoppage =
+        match.restart !== null &&
+        match.clock.minute - lastCall.minute >= 5;
+      const newDismissal = match.restart !== null && sentOff !== lastSentOff.count;
+      if (stoppage || newDismissal) {
+        lastCall.minute = match.clock.minute;
+        lastSentOff.count = sentOff;
+        await runManagerDecisions(match, managers);
+      }
+
       // Stop simulating if this frame is taking too long.
       if ((done & 15) === 0 && performance.now() - frameStart > SIM_BUDGET_MS) {
         break;
@@ -72,7 +117,7 @@ async function runHalf(
     carry = done < wanted ? 0 : carry - done;
 
     // One cheap state update and one render per FRAME, not per tick.
-    tui.update(match);
+    updateTui(tui, match, managers);
     tui.render();
 
     await sleep(Math.max(0, FRAME_MS - (performance.now() - frameStart)));
@@ -85,13 +130,22 @@ async function simulateMatch() {
   const tui = new MatchTUI();
 
   try {
-    const homeTeam = REAL_MADRID;
-    const awayTeam = BARCELONA;
+    const neutralVenue = false;
+    const managers = createManagerSides(
+      REAL_MADRID,
+      "Real Madrid",
+      ARSENAL,
+      "Arsenal",
+      neutralVenue,
+    );
+    const homeTeam = managers.home.team;
+    const awayTeam = managers.away.team;
 
     let match = MatchInitializationService.initialize(
       "test-match-001", 
       homeTeam,
       awayTeam,
+      neutralVenue,
     );
 
     assert.equal(homeTeam.players.length, 11);
@@ -100,14 +154,18 @@ async function simulateMatch() {
     assert.equal(Object.keys(match.homeTeamState.playerStates).length, 11);
     assert.equal(Object.keys(match.awayTeamState.playerStates).length, 11);
 
+    await runManagerDecisions(match, managers);
+
     match = engine.start(match, referee);
     assert.equal(match.status, "IN_PROGRESS");
 
-    tui.update(match);
+    updateTui(tui, match, managers);
     tui.render();
 
     // FIRST HALF
-    match = await runHalf(match, 1, tui);
+    const lastCall = { minute: 0 };
+    const lastSentOff = { count: 0 };
+    match = await runHalf(match, 1, tui, managers, lastCall, lastSentOff);
 
     assert.equal(
       match.clock.minute,
@@ -118,19 +176,23 @@ async function simulateMatch() {
     // HALF TIME
     match = engine.finishFirstHalf(match);
     assert.equal(match.status, "HALF_TIME");
+    lastSentOff.count = countSentOff(match);
+    await runManagerDecisions(match, managers);
+    lastCall.minute = match.clock.minute;
 
-    tui.update(match);
+    updateTui(tui, match, managers);
     tui.render();
 
     // SECOND HALF
     match = engine.startSecondHalf(match);
+    lastCall.minute = match.clock.minute;
 
     assert.equal(match.status, "IN_PROGRESS");
     assert.equal(match.clock.half, 2);
     assert.equal(match.homeDirection, "RIGHT_TO_LEFT");
     assert.equal(match.awayDirection, "LEFT_TO_RIGHT");
 
-    match = await runHalf(match, 2, tui);
+    match = await runHalf(match, 2, tui, managers, lastCall, lastSentOff);
 
     assert.equal(
       match.clock.minute,
@@ -142,7 +204,7 @@ async function simulateMatch() {
     match = engine.finishMatch(match);
     assert.equal(match.status, "FINISHED");
 
-    tui.update(match);
+    updateTui(tui, match, managers);
     tui.render();
   } catch (error) {
     tui.destroy();

@@ -40,4 +40,6 @@ export const GOALKEEPER_CONSTANTS = {
   SAVE_SPEED_PENALTY: 0.012, // per m/s above the threshold below
   SAVE_SPEED_THRESHOLD: 15,
   SAVE_CORNER_PENALTY: 0.15, // full penalty for a shot at the post
+  PENALTY_SAVE_MULTIPLIER: 0.55,
+  PENALTY_MAX_SAVE_CHANCE: 0.35,
 } as const;

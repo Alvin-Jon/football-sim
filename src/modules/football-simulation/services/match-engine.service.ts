@@ -219,7 +219,7 @@ export class MatchEngineService {
       updatedMatch,
       deltaTime,
     );
-
+    MatchStatisticsService.recordMinutesPlayed(updatedMatch, deltaTime);
     return this.updateTeamMomentum(
       this.matchActionService.update(updatedMatch, deltaTime),
     );

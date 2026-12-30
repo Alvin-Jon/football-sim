@@ -262,6 +262,7 @@ export class MatchInitializationService {
       restart: null,
       events: [],
       statistics,
+      playerRatingSnapshots: {},
     };
   }
 }

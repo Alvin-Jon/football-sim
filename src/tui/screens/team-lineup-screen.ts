@@ -86,14 +86,24 @@ export class TeamLineupScreen {
     team: Team,
     side: TeamSide,
   ): LineupPlayer[] {
-    return team.players.map((player, index) => {
-      const slot = team.formation.slots[index];
+    const slotsByPosition = new Map<string, FormationSlot[]>();
+    for (const slot of team.formation.slots) {
+      const slots = slotsByPosition.get(slot.position) ?? [];
+      slots.push(slot);
+      slotsByPosition.set(slot.position, slots);
+    }
+
+    const positionCounts = new Map<string, number>();
+    return team.players.map((player) => {
+      const index = positionCounts.get(player.position) ?? 0;
+      const slot = slotsByPosition.get(player.position)?.[index];
 
       if (!slot) {
         throw new Error(
-          `Missing formation slot for ${player.name} at index ${index}`,
+          `Missing ${player.position} formation slot for ${player.name}`,
         );
       }
+      positionCounts.set(player.position, index + 1);
 
       const coordinates =
         side === "HOME"

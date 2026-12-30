@@ -41,14 +41,36 @@ export class MatchStatisticsService {
     }
   }
 
+  static recordMinutesPlayed(match: MatchState, deltaTime: number): void {
+    for (const [team, teamState] of [
+      [match.homeTeam, match.homeTeamState],
+      [match.awayTeam, match.awayTeamState],
+    ] as const) {
+      for (const player of team.players) {
+        const state = teamState.playerStates[player.id];
+        if (!state || state.sentOff) continue;
+
+        const stats = match.statistics.players[player.id];
+        if (!stats) {
+          throw new Error(
+            `Missing match statistics for active player: ${player.id}`,
+          );
+        }
+        stats.minutesPlayed += deltaTime / 60;
+      }
+    }
+  }
+
   static recordPass(
     match: MatchState,
     teamId: string,
     playerId: string,
     kind: PassKind = "SHORT",
   ): void {
+    if (!this.isPlayerOnPitch(match, playerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
 
     team.passesAttempted++;
     this.addPass(team, kind, "attempted");
@@ -65,8 +87,10 @@ export class MatchStatisticsService {
     playerId: string,
     kind: PassKind = "SHORT",
   ): void {
+    if (!this.isPlayerOnPitch(match, playerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
 
     team.passesCompleted++;
     this.addPass(team, kind, "completed");
@@ -94,27 +118,30 @@ export class MatchStatisticsService {
     defensiveLinePlayerIds: string[],
     lastDefenderId: string,
   ): void {
+    if (!this.isPlayerOnPitch(match, playerId)) return;
+
     this.getTeamStatistics(match, attackingTeamId).offsides++;
 
-    const attacker = match.statistics.players[playerId];
+    const attacker = this.getOnPitchPlayerStatistics(match, playerId);
     if (!attacker) {
       throw new Error(`Missing match statistics for offside player: ${playerId}`);
     }
     attacker.offsides++;
 
     for (const defenderId of new Set(defensiveLinePlayerIds)) {
-      const defender = match.statistics.players[defenderId];
+      const defender = this.getOnPitchPlayerStatistics(match, defenderId);
+      if (!this.isPlayerOnPitch(match, defenderId)) continue;
       if (!defender) {
         throw new Error(`Missing match statistics for defender: ${defenderId}`);
       }
       defender.offsidesForced++;
     }
 
-    const lastDefender = match.statistics.players[lastDefenderId];
-    if (!lastDefender) {
+    const lastDefender = this.getOnPitchPlayerStatistics(match, lastDefenderId);
+    if (this.isPlayerOnPitch(match, lastDefenderId) && !lastDefender) {
       throw new Error(`Missing match statistics for last defender: ${lastDefenderId}`);
     }
-    lastDefender.offsidesAsLastDefender++;
+    if (lastDefender) lastDefender.offsidesAsLastDefender++;
   }
 
   // Compares the evaluator's predicted completion with the real outcome.
@@ -202,8 +229,10 @@ export class MatchStatisticsService {
     xg: number,
     isPenalty: boolean,
   ): void {
+    if (!this.isPlayerOnPitch(match, playerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
 
     team.shots++;
     team.xg += xg;
@@ -247,7 +276,7 @@ export class MatchStatisticsService {
     }
 
     if (scorerId) {
-      const player = match.statistics.players[scorerId];
+      const player = this.getOnPitchPlayerStatistics(match, scorerId);
 
       if (player) {
         player.goals++;
@@ -260,8 +289,10 @@ export class MatchStatisticsService {
     teamId: string,
     playerId: string,
   ): void {
+    if (!this.isPlayerOnPitch(match, playerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
 
     team.chancesCreated++;
 
@@ -276,8 +307,10 @@ export class MatchStatisticsService {
     playerId: string,
     successful: boolean,
   ): void {
+    if (!this.isPlayerOnPitch(match, playerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
 
     team.tacklesAttempted++;
 
@@ -299,10 +332,17 @@ export class MatchStatisticsService {
    * after recordTackle (which keeps counting attempts and clean wins).
    */
   static recordDuel(match: MatchState, duel: DuelRecord): void {
+    if (
+      !this.isPlayerOnPitch(match, duel.tacklerId) ||
+      !this.isPlayerOnPitch(match, duel.carrierId)
+    ) {
+      return;
+    }
+
     const tacklerTeam = this.getTeamStatistics(match, duel.tacklerTeamId);
-    const tacklerPlayer = match.statistics.players[duel.tacklerId];
+    const tacklerPlayer = this.getOnPitchPlayerStatistics(match, duel.tacklerId);
     const carrierTeam = this.getTeamStatistics(match, duel.carrierTeamId);
-    const carrierPlayer = match.statistics.players[duel.carrierId];
+    const carrierPlayer = this.getOnPitchPlayerStatistics(match, duel.carrierId);
 
     // Tackler's side.
     if (duel.result === "LOOSE") {
@@ -331,8 +371,10 @@ export class MatchStatisticsService {
     teamId: string,
     playerId: string,
   ): void {
+    if (!this.isPlayerOnPitch(match, playerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
 
     team.interceptions++;
 
@@ -343,7 +385,9 @@ export class MatchStatisticsService {
 
   // A defender got in the way of a shot and stopped it reaching the goalkeeper.
     static recordBlock(match: MatchState, playerId: string): void {
-      const player = match.statistics.players[playerId];
+      if (!this.isPlayerOnPitch(match, playerId)) return;
+
+      const player = this.getOnPitchPlayerStatistics(match, playerId);
 
       if (player) {
         player.blocks++;
@@ -354,7 +398,9 @@ export class MatchStatisticsService {
     match: MatchState,
     assisterId: string,
   ): void {
-    const player = match.statistics.players[assisterId];
+    if (!this.isPlayerOnPitch(match, assisterId)) return;
+
+    const player = this.getOnPitchPlayerStatistics(match, assisterId);
 
     if (player) {
       player.assists++;
@@ -366,8 +412,10 @@ export class MatchStatisticsService {
     teamId: string,
     goalkeeperId: string,
   ): void {
+    if (!this.isPlayerOnPitch(match, goalkeeperId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const player = match.statistics.players[goalkeeperId];
+    const player = this.getOnPitchPlayerStatistics(match, goalkeeperId);
 
     team.saves++;
 
@@ -386,22 +434,24 @@ export class MatchStatisticsService {
     keeperOutAtShot?: number,
   ): void {
     const team = this.getTeamStatistics(match, defendingTeamId);
-    const goalkeeper = match.statistics.players[goalkeeperId];
-    if (!goalkeeper) {
+    const goalkeeper = this.getOnPitchPlayerStatistics(match, goalkeeperId);
+    if (this.isPlayerOnPitch(match, goalkeeperId) && !goalkeeper) {
       throw new Error(`Missing match statistics for goalkeeper: ${goalkeeperId}`);
     }
 
-    goalkeeper.shotsOnTargetFaced++;
-    if (outcome === "SAVED") goalkeeper.shotsOnTargetSaved++;
-    if (isPenalty) goalkeeper.penaltyShotsOnTargetFaced++;
+    if (goalkeeper) {
+      goalkeeper.shotsOnTargetFaced++;
+      if (outcome === "SAVED") goalkeeper.shotsOnTargetSaved++;
+      if (isPenalty) goalkeeper.penaltyShotsOnTargetFaced++;
 
-    goalkeeper.xgotFaced += xgot;
-    if (xgot > 0.5) goalkeeper.bigChancesFaced++;
-    if (outcome === "SAVED" && xgot > 0.5) goalkeeper.bigSaves++;
+      goalkeeper.xgotFaced += xgot;
+      if (xgot > 0.5) goalkeeper.bigChancesFaced++;
+      if (outcome === "SAVED" && xgot > 0.5) goalkeeper.bigSaves++;
 
-    if (isPenalty) {
-      goalkeeper.penaltyXgotFaced += xgot;
-    } else {
+      if (isPenalty) goalkeeper.penaltyXgotFaced += xgot;
+    }
+
+    if (!isPenalty) {
       const bucket = team.shotsByXgot[getXgotBucket(xgot)];
       if (!bucket) {
         throw new Error(`Missing xGOT bucket for value: ${xgot}`);
@@ -412,18 +462,20 @@ export class MatchStatisticsService {
     }
 
     const prevented = xgot - (outcome === "GOAL" ? 1 : 0);
-    goalkeeper.goalsPrevented += prevented;
+    if (goalkeeper) {
+      goalkeeper.goalsPrevented += prevented;
 
-    if (outcome === "GOAL") {
-      goalkeeper.goalsConceded++;
-      if (isPenalty) goalkeeper.penaltyGoalsConceded++;
-    }
+      if (outcome === "GOAL") {
+        goalkeeper.goalsConceded++;
+        if (isPenalty) goalkeeper.penaltyGoalsConceded++;
+      }
 
-    if (isPenalty) goalkeeper.penaltyGoalsPrevented += prevented;
+      if (isPenalty) goalkeeper.penaltyGoalsPrevented += prevented;
 
-    if (keeperOutAtShot !== undefined) {
-      goalkeeper.keeperOutAtShotSum += keeperOutAtShot;
-      goalkeeper.keeperOutAtShotCount++;
+      if (keeperOutAtShot !== undefined) {
+        goalkeeper.keeperOutAtShotSum += keeperOutAtShot;
+        goalkeeper.keeperOutAtShotCount++;
+      }
     }
   }
 
@@ -434,10 +486,17 @@ export class MatchStatisticsService {
     fouledTeamId: string,
     fouledPlayerId: string,
   ): void {
+    if (
+      !this.isPlayerOnPitch(match, foulerId) ||
+      !this.isPlayerOnPitch(match, fouledPlayerId)
+    ) {
+      return;
+    }
+
     const offendingTeam = this.getTeamStatistics(match, offendingTeamId);
     const fouledTeam = this.getTeamStatistics(match, fouledTeamId);
-    const fouler = match.statistics.players[foulerId];
-    const fouled = match.statistics.players[fouledPlayerId];
+    const fouler = this.getOnPitchPlayerStatistics(match, foulerId);
+    const fouled = this.getOnPitchPlayerStatistics(match, fouledPlayerId);
     if (!fouler || !fouled) {
       throw new Error("Cannot record a foul for a player without match statistics");
     }
@@ -454,8 +513,10 @@ export class MatchStatisticsService {
     playerId: string,
     card: "YELLOW" | "RED",
   ): void {
+    if (!this.isPlayerOnPitch(match, playerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (!player) {
       throw new Error("Cannot record a card for a player without match statistics");
     }
@@ -476,10 +537,17 @@ export class MatchStatisticsService {
     offendingTeamId: string,
     foulerId: string,
   ): void {
+    if (
+      !this.isPlayerOnPitch(match, awardedPlayerId) ||
+      !this.isPlayerOnPitch(match, foulerId)
+    ) {
+      return;
+    }
+
     const awardedTeam = this.getTeamStatistics(match, awardedTeamId);
     const offendingTeam = this.getTeamStatistics(match, offendingTeamId);
-    const awardedPlayer = match.statistics.players[awardedPlayerId];
-    const fouler = match.statistics.players[foulerId];
+    const awardedPlayer = this.getOnPitchPlayerStatistics(match, awardedPlayerId);
+    const fouler = this.getOnPitchPlayerStatistics(match, foulerId);
     if (!awardedPlayer || !fouler) {
       throw new Error("Cannot record a penalty for a player without match statistics");
     }
@@ -495,8 +563,10 @@ export class MatchStatisticsService {
     teamId: string,
     takerId: string,
   ): void {
+    if (!this.isPlayerOnPitch(match, takerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const taker = match.statistics.players[takerId];
+    const taker = this.getOnPitchPlayerStatistics(match, takerId);
     if (!taker) {
       throw new Error("Cannot record a penalty attempt for a player without match statistics");
     }
@@ -511,8 +581,10 @@ export class MatchStatisticsService {
     takerId: string,
     outcome: Exclude<PenaltyOutcome, "AWARDED">,
   ): void {
+    if (!this.isPlayerOnPitch(match, takerId)) return;
+
     const team = this.getTeamStatistics(match, teamId);
-    const taker = match.statistics.players[takerId];
+    const taker = this.getOnPitchPlayerStatistics(match, takerId);
     if (!taker) {
       throw new Error("Cannot record a penalty outcome for a player without match statistics");
     }
@@ -564,7 +636,7 @@ export class MatchStatisticsService {
     playerId: string,
     distance: number,
   ): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
 
     if (!player) return;
 
@@ -576,7 +648,7 @@ export class MatchStatisticsService {
   }
 
   static recordHeavyTouch(match: MatchState, playerId: string): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (player) player.heavyTouches++;
   }
 
@@ -584,7 +656,7 @@ export class MatchStatisticsService {
     match: MatchState,
     playerId: string,
   ): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (player) player.pressuredHeavyTouchAttempts++;
   }
 
@@ -592,17 +664,17 @@ export class MatchStatisticsService {
     match: MatchState,
     playerId: string,
   ): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (player) player.pressuredHeavyTouchWins++;
   }
 
   static recordDribbleAttempt(match: MatchState, playerId: string): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (player) player.dribblesAttempted++;
   }
 
   static recordDribbleWin(match: MatchState, playerId: string): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (player) player.dribblesWon++;
   }
 
@@ -611,7 +683,7 @@ export class MatchStatisticsService {
     playerId: string,
     won: boolean,
   ): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (!player) return;
 
     if (won) player.proximityTakeOnsWon++;
@@ -623,7 +695,7 @@ export class MatchStatisticsService {
     playerId: string,
     inOwnBox: boolean,
   ): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (!player) return;
 
     player.clearances++;
@@ -631,12 +703,12 @@ export class MatchStatisticsService {
   }
 
   static recordClearanceWon(match: MatchState, playerId: string): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (player) player.clearancesWon++;
   }
 
   static recordClearanceFailed(match: MatchState, playerId: string): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (player) player.clearancesFailed++;
   }
 
@@ -644,7 +716,7 @@ export class MatchStatisticsService {
     match: MatchState,
     playerId: string,
   ): void {
-    const player = match.statistics.players[playerId];
+    const player = this.getOnPitchPlayerStatistics(match, playerId);
     if (player) player.clearanceShotsConceded++;
   }
 
@@ -683,6 +755,29 @@ export class MatchStatisticsService {
     field: "attempted" | "completed",
   ): void {
     holder.passBreakdown[kind][field]++;
+  }
+
+  private static isPlayerOnPitch(match: MatchState, playerId: string): boolean {
+    if (match.homeTeam.players.some((player) => player.id === playerId)) {
+      const state = match.homeTeamState.playerStates[playerId];
+      return state !== undefined && !state.sentOff;
+    }
+
+    if (match.awayTeam.players.some((player) => player.id === playerId)) {
+      const state = match.awayTeamState.playerStates[playerId];
+      return state !== undefined && !state.sentOff;
+    }
+
+    return false;
+  }
+
+  private static getOnPitchPlayerStatistics(
+    match: MatchState,
+    playerId: string,
+  ) {
+    return this.isPlayerOnPitch(match, playerId)
+      ? match.statistics.players[playerId]
+      : undefined;
   }
 
   private static getTeamStatistics(

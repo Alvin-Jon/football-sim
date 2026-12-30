@@ -2,6 +2,7 @@ import type { Team } from "./team.types.js";
 import type { TeamMatchState } from "./team-state.types.js";
 import type { Vector2D } from "./pitch.types.js";
 import type { MatchStatistics } from "./statistics.types.js";
+import type { PlayerMatchRating } from "./player-rating.types.js";
 
 export type MatchStatus =
   | "NOT_STARTED"
@@ -66,6 +67,16 @@ export interface GoalMatchEvent {
   assistPlayerId: string | null;
 }
 
+export interface SubstitutionMatchEvent {
+  type: "SUBSTITUTION";
+  tick: number;
+  minute: number;
+  second: number;
+  teamId: string;
+  playerOffId: string;
+  playerOnId: string;
+}
+
 export interface FoulMatchEvent {
   type: "FOUL";
   tick: number;
@@ -124,6 +135,7 @@ export interface PenaltyMatchEvent {
 
 export type MatchEvent =
   | GoalMatchEvent
+  | SubstitutionMatchEvent
   | FoulMatchEvent
   | CardMatchEvent
   | OffsideMatchEvent
@@ -155,4 +167,5 @@ export interface MatchState {
   events: MatchEvent[];
 
   statistics: MatchStatistics;
+  playerRatingSnapshots: Record<string, PlayerMatchRating>;
 }

@@ -25,7 +25,7 @@ const COVER: Record<PlayerPosition, Partial<Record<PlayerPosition, number>>> = {
 };
 
 /* Rating of a player in a slot, or null if he can't play there */
-function score(player: ImportedPlayer, slot: PlayerPosition): number | null {
+export function score(player: ImportedPlayer, slot: PlayerPosition): number | null {
   if (player.position === slot) return player.overall;
   if (player.secondaryPositions.includes(slot)) return player.overall - 2;
   const penalty = COVER[slot][player.position];
@@ -33,7 +33,10 @@ function score(player: ImportedPlayer, slot: PlayerPosition): number | null {
 }
 
 
-function pickXI(squad: ImportedPlayer[], formation: FormationDefinition): ImportedPlayer[] {
+export function pickXI(
+  squad: ImportedPlayer[],
+  formation: FormationDefinition,
+): ImportedPlayer[] {
   // key = bitmask of filled slots
   let best = new Map<number, { total: number; picks: ImportedPlayer[] }>([
     [0, { total: 0, picks: [] }],

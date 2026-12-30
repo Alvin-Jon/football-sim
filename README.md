@@ -64,7 +64,9 @@ The following systems are implemented as services and exported from
 - **Statistics and ratings:** records possession, passes and pass calibration,
   shots and xG, goals, assists, carries, dribbles, tackles and duel breakdowns,
   interceptions, blocks, clearances, fouls/cards, offsides, penalties, and
-  detailed goalkeeper outcomes. Match ratings are available for all players.
+  detailed goalkeeper outcomes. Match ratings freeze when a player is
+  substituted off or sent off; inactive players receive no further player
+  statistics, and substitutes are rated once they enter the pitch.
 
 The football model uses a 105-by-68 pitch, 20 ticks per second by default, and
 constants for movement, ball physics, passing, receiving, shooting,
@@ -83,6 +85,18 @@ source 1-99 ratings to the simulation's 1-20 scale, and writes a JSON player
 dataset. `load-players.ts` loads that JSON and `get-players.ts` contains a
 small club/player lookup example.
 
+### Match managers
+
+`src/modules/Manager-sim/` contains the manager seat and rule-based manager.
+The seat exposes match and opponent statistics, validates tactical changes,
+substitutions, and formation changes, and records every action and result in
+its log. The rule manager selects the strongest XI across the supplied
+formations, chooses opening tactics from relative squad ratings, adapts to the
+opponent's defensive setup and the score, and reorganises after red cards. It
+can make situational and fatigue-based substitutions, up to the five-sub limit.
+`npm run simulate` demonstrates two managers for Real Madrid and Arsenal,
+including their imported benches and away-side nerves.
+
 ### Server scaffold
 
 `src/server.ts` starts Fastify on port `5050` by default, and `src/app.ts`
@@ -100,12 +114,13 @@ product requirements:
 1. **Match progression is caller-controlled.** The engine does not automatically
    stop at 45 or 90 minutes, transition to half-time, or finish a match. The
    caller must make those transitions. There is no stoppage-time or extra-time
-   phase state, and no penalty shootout or substitution system.
+   phase state, or penalty shootout.
 2. **Restart and rule coverage is incomplete.** The central action loop includes
    fouls, cards, offsides, throws, corners, free kicks, penalties,
-   and kick-offs, but there is no substitution system or complete competition
-   rules engine. The implemented rules remain probabilistic and use simplified
-   in-match outcomes.
+   and kick-offs. Substitutions are available through the manager seat and the
+   scripted manager demo, but there is no complete competition rules engine.
+   The implemented rules remain probabilistic and use simplified in-match
+   outcomes.
 3. **Goal-event and match-history coverage is limited.** Match events are stored
    in memory for goals, fouls, cards, offsides, and penalties, but there is no
    durable timeline or public match API.
@@ -162,9 +177,11 @@ At the end of the season, the runner prints and saves:
 - top 5 goalkeepers
 - a 4-3-3 team of the season
 
-`src/scripts/simulate-match.ts` creates a TUI match between two real teams,
-starts it, advances two halves, and checks the match lifecycle. The headless
-script accepts match count and seed arguments, for example:
+`src/scripts/simulate-match.ts` creates a TUI match between Real Madrid and
+Arsenal, selects each team's strongest XI and bench, runs both rule-based
+managers at kickoff, halftime, and periodic stoppages, advances two halves, and
+checks the match lifecycle. The headless script accepts match count and seed
+arguments, for example:
 
 ```sh
 npm run simulate-h -- 3 1
@@ -190,6 +207,8 @@ team/player statistics, and cup awards. `WORKERS` can set a different pool size.
 
 - `src/modules/football-simulation/services/` — match, movement, decision,
   ball, passing, shooting, interception, and goalkeeper services.
+- `src/modules/Manager-sim/` — manager view, validated actions, formation
+  selection, and rule-based match decisions.
 - `src/modules/football-simulation/types/` and `constants/` — simulation
   data contracts and tuning values.
 - `src/modules/football-simulation/formations/` — all supplied formations.

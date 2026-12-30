@@ -6,6 +6,13 @@ import { createPlayerStatistics } from "../../modules/football-simulation/types/
 
 type Match = ReturnType<typeof MatchInitializationService.initialize>;
 
+type BenchPlayer = {
+  id: string;
+  name: string;
+  position: Match["homeTeam"]["players"][number]["position"];
+  available?: boolean;
+};
+
 export class PlayerStatisticsScreen {
   private homePanel: blessed.Widgets.BoxElement;
 private awayPanel: blessed.Widgets.BoxElement;
@@ -19,7 +26,6 @@ constructor(private screen: blessed.Widgets.Screen) {
     border: "line",
     label: " HOME PLAYER STATISTICS ",
     scrollable: true,
-    alwaysScroll: true,
     scrollbar: {
       ch: "│",
       track: {
@@ -40,7 +46,6 @@ constructor(private screen: blessed.Widgets.Screen) {
     border: "line",
     label: " AWAY PLAYER STATISTICS ",
     scrollable: true,
-    alwaysScroll: true,
     scrollbar: {
       ch: "│",
       track: {
@@ -79,7 +84,13 @@ this.awayPanel.key(["down", "j"], () => {
   this.hide();
 }
 
-  update(match: Match): void {
+  update(
+    match: Match,
+    benches: { home: BenchPlayer[]; away: BenchPlayer[] } = {
+      home: [],
+      away: [],
+    },
+  ): void {
     const { players } = match.statistics;
     const ratings = new Map(
       MatchRatingService.rateAll(match).map((rating) => [
@@ -91,12 +102,15 @@ this.awayPanel.key(["down", "j"], () => {
     this.homePanel.setLabel(` ${match.homeTeam.name} `);
     this.awayPanel.setLabel(` ${match.awayTeam.name} `);
 
+    const homeScroll = this.homePanel.getScroll();
+    const awayScroll = this.awayPanel.getScroll();
     this.homePanel.setContent(
       this.renderTeamPlayers(
         match.homeTeam.players,
         match.homeTeamState.playerStates,
         players,
         ratings,
+        benches.home,
       ),
     );
 
@@ -106,8 +120,11 @@ this.awayPanel.key(["down", "j"], () => {
         match.awayTeamState.playerStates,
         players,
         ratings,
+        benches.away,
       ),
     );
+    this.homePanel.scrollTo(homeScroll);
+    this.awayPanel.scrollTo(awayScroll);
 
     this.screen.render();
   }
@@ -117,6 +134,7 @@ this.awayPanel.key(["down", "j"], () => {
     playerStates: Match["homeTeamState"]["playerStates"],
     statistics: Match["statistics"]["players"],
     ratings: ReadonlyMap<string, number>,
+    bench: BenchPlayer[],
   ): string {
     const columns = [
       this.pad("PLAYER", 22),
@@ -126,62 +144,69 @@ this.awayPanel.key(["down", "j"], () => {
       this.pad("SH", 4),
       this.pad("SOT", 4),
       this.pad("xG", 5),
-      this.pad("PASS", 9),
-      this.pad("CLR", 5),
-      this.pad("TKL", 9),
-      this.pad("INT", 5),
-      this.pad("DRI", 5),
+      this.pad("PASS", 4),
+      this.pad("CLR", 4),
+      this.pad("TKL", 4),
+      this.pad("INT", 4),
+      this.pad("DRI", 4),
       this.pad("BL", 3),
-      this.pad("SV", 5),
+      this.pad("SV", 4),
       this.pad("FC/FS", 6),
       this.pad("YC/RC", 5),
       this.pad("OFF", 3),
+      this.pad("Mins", 5),
       this.pad("STA", 4),
       this.pad("RAT", 4),
     ].join(" ");
 
     const separator = "─".repeat(columns.length);
 
-    const rows = teamPlayers.map((player) => {
+    const renderRow = (player: BenchPlayer): string => {
       const stats = statistics[player.id] ?? this.emptyStats();
+      const playerState = playerStates[player.id];
+      const rating = ratings.get(player.id);
+
+      return [
+        this.pad(
+          `${player.available === false ? "OUT " : ""}${player.position} ${player.name}`,
+          22,
+        ),
+        this.pad(String(stats.goals), 3),
+        this.pad(String(stats.assists), 3),
+        this.pad(String(stats.chancesCreated), 4),
+        this.pad(String(stats.shots), 4),
+        this.pad(String(stats.shotsOnTarget), 4),
+        this.pad(stats.xg.toFixed(2), 5),
+        this.pad(String(stats.passesCompleted), 4),
+        this.pad(String(stats.clearancesWon), 4),
+        this.pad(String(stats.tacklesWon), 4),
+        this.pad(String(stats.interceptions), 4),
+        this.pad(String(stats.dribblesWon), 4),
+        this.pad(String(stats.blocks), 3),
+        this.pad(String(stats.saves), 4),
+        this.pad(`${stats.foulsCommitted}/${stats.foulsSuffered}`, 6),
+        this.pad(`${stats.yellowCards}/${stats.redCards}`, 5),
+        this.pad(String(stats.offsides), 3),
+        this.pad(String(Math.round(stats.minutesPlayed)), 5),
+        this.pad(playerState ? `${Math.round(playerState.stamina)}%` : "-", 4),
+        rating === undefined ? this.pad("-", 4) : this.colorRating(rating),
+      ].join(" ");
+    };
+
+    const rows = teamPlayers.map((player) => {
       const playerState = playerStates[player.id];
       if (!playerState) {
         throw new Error(`Missing match state for player: ${player.id}`);
       }
-      const rating = ratings.get(player.id);
-      if (rating === undefined) {
-        throw new Error(`Missing match rating for player: ${player.id}`);
-      }
-
-      const playerRow = [
-          this.pad(`${player.position} ${player.name}`, 22),
-          this.pad(String(stats.goals), 3),
-          this.pad(String(stats.assists), 3),
-          this.pad(String(stats.chancesCreated), 4),
-          this.pad(String(stats.shots), 4),
-          this.pad(String(stats.shotsOnTarget), 4),
-          this.pad(stats.xg.toFixed(2), 5),
-          this.pad(`${stats.passesCompleted}/${stats.passesAttempted}`, 9),
-          this.pad(`${stats.clearancesWon}/${stats.clearances}`, 5),
-          this.pad(`${stats.tacklesWon}/${stats.tacklesAttempted}`, 9),
-          this.pad(String(stats.interceptions), 5),
-          this.pad(String(stats.dribblesWon), 5),
-          this.pad(String(stats.blocks), 2),
-          this.pad(String(stats.saves), 5),
-          this.pad(`${stats.foulsCommitted}/${stats.foulsSuffered}`, 6),
-          this.pad(`${stats.yellowCards}/${stats.redCards}`, 5),
-          this.pad(String(stats.offsides), 3),
-          this.pad(`${Math.round(playerState.stamina)}%`, 4),
-          this.colorRating(rating),
-        ].join(" ");
-      return playerRow;
+      return renderRow(player);
     });
 
-    return [
-      columns,
-      separator,
-      ...rows,
-    ].join("\n");
+    if (bench.length > 0) {
+      rows.push(this.pad("BENCH", columns.length));
+      rows.push(...bench.map(renderRow));
+    }
+
+    return [columns, separator, ...rows].join("\n");
   }
 
   private emptyStats() {

@@ -81,6 +81,7 @@ export interface DecisionContext {
 
   goalPosition: Vector2D;
   tactics: TacticalModifiers;
+  holdBack?: boolean;
 
   blockOpportunity?: BlockOpportunity;
   tempoSpot?: Vector2D;

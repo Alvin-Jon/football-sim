@@ -5,10 +5,19 @@ import type {
   PlayerMatchStatistics,
 } from "../types/statistics.types.js";
 import { PASS_KINDS } from "../types/statistics.types.js";
+import type {
+  PlayerMatchRating,
+  PlayerRatingComponents,
+  RatingRole,
+} from "../types/player-rating.types.js";
 import type { PlayerRole } from "./position-influence.service.js";
 import { PositionInfluenceService } from "./position-influence.service.js";
 
-type RatingRole = PlayerRole | "GOALKEEPER";
+export type {
+  PlayerMatchRating,
+  PlayerRatingComponents,
+  RatingRole,
+} from "../types/player-rating.types.js";
 
 type TeamStatistics = MatchState["statistics"]["home"];
 
@@ -22,27 +31,6 @@ interface TeamWeights {
   conceded: number;
   cleanSheet: number;
 }
-
-export interface PlayerRatingComponents {
-  scoring: number;
-  chanceCreation: number;
-  passing: number;
-  defending: number;
-  duels: number;
-  goalkeeping: number;
-  teamResult: number;
-}
-
-export interface PlayerMatchRating {
-  playerId: string;
-  playerName: string;
-  position: string;
-  role: RatingRole;
-  rating: number;
-  impact: number;
-  components: PlayerRatingComponents;
-}
-
 
 interface MatchContext {
   interceptionAverage: Map<PlayerRole, { average: number; players: number }>;
@@ -118,13 +106,32 @@ export class MatchRatingService {
   private static readonly CLEARANCE_VALUE = 0.03;
   private static readonly FAILED_CLEARANCE_SHOT_PENALTY = 0.03;
 
+  private static getOnPitchPlayers(match: MatchState): Player[] {
+    const activePlayers = (
+      team: MatchState["homeTeam"],
+      teamState: MatchState["homeTeamState"],
+    ) =>
+      team.players.filter((player) => {
+        const state = teamState.playerStates[player.id];
+        return state !== undefined && !state.sentOff;
+      });
+
+    return [
+      ...activePlayers(match.homeTeam, match.homeTeamState),
+      ...activePlayers(match.awayTeam, match.awayTeamState),
+    ];
+  }
+
   static ratePlayer(match: MatchState, playerId: string): PlayerMatchRating {
-    const player = [...match.homeTeam.players, ...match.awayTeam.players].find(
+    const frozenRating = match.playerRatingSnapshots[playerId];
+    if (frozenRating) return frozenRating;
+
+    const player = this.getOnPitchPlayers(match).find(
       (candidate) => candidate.id === playerId,
     );
 
     if (!player) {
-      throw new Error(`Unknown player: ${playerId}`);
+      throw new Error(`Player is not on the pitch: ${playerId}`);
     }
 
     const stats = match.statistics.players[playerId];
@@ -140,11 +147,38 @@ export class MatchRatingService {
     );
   }
 
+  static freezePlayer(match: MatchState, playerId: string): PlayerMatchRating {
+    const frozenRating = match.playerRatingSnapshots[playerId];
+    if (frozenRating) return frozenRating;
+
+    const player = this.getOnPitchPlayers(match).find(
+      (candidate) => candidate.id === playerId,
+    );
+    if (!player) {
+      throw new Error(`Cannot freeze rating for off-pitch player: ${playerId}`);
+    }
+
+    const stats = match.statistics.players[playerId];
+    if (!stats) {
+      throw new Error(`Missing match statistics for player: ${playerId}`);
+    }
+
+    const rating = this.calculatePlayerRating(
+      match,
+      player,
+      stats,
+      this.buildContext(match),
+    );
+    match.playerRatingSnapshots[playerId] = rating;
+    return rating;
+  }
+
   static rateAll(match: MatchState): PlayerMatchRating[] {
     const context = this.buildContext(match);
-    const ratings: PlayerMatchRating[] = [];
+    const ratings = Object.values(match.playerRatingSnapshots);
 
-    for (const player of [...match.homeTeam.players, ...match.awayTeam.players]) {
+    for (const player of this.getOnPitchPlayers(match)) {
+      if (match.playerRatingSnapshots[player.id]) continue;
       const stats = match.statistics.players[player.id];
 
       // One player without statistics must not stop everyone else being rated.
@@ -166,7 +200,7 @@ export class MatchRatingService {
       PASS_KINDS.map((kind) => [kind, { attempted: 0, completed: 0 }]),
     ) as Record<PassKind, { attempted: number; completed: number }>;
 
-    for (const player of [...match.homeTeam.players, ...match.awayTeam.players]) {
+    for (const player of this.getOnPitchPlayers(match)) {
       if (player.position === "GK") continue;
 
       const stats = match.statistics.players[player.id];

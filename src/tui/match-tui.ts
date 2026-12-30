@@ -7,6 +7,7 @@ import { PlayerStatisticsScreen } from "./screens/player-statistics-screen.js";
 import {
   GoalReplayService,
 } from "../modules/football-simulation/services/goal-replay.service.js";
+import type { ManagerView } from "../modules/Manager-sim/manager.service.js";
 
 type Match = ReturnType<typeof MatchInitializationService.initialize>;
 
@@ -26,6 +27,11 @@ export class MatchTUI {
   private footer: blessed.Widgets.BoxElement;
   private pitch: PitchScreen;
   private currentMatch: Match | null = null;
+  private readonly playerNames = new Map<string, string>();
+  private benches: { home: ManagerView["bench"]; away: ManagerView["bench"] } = {
+    home: [],
+    away: [],
+  };
   private lineup: TeamLineupScreen;
   private playerStatistics: PlayerStatisticsScreen;
   private readonly replays = new GoalReplayService();
@@ -236,7 +242,7 @@ export class MatchTUI {
       if (!this.replaying) break;
       this.pitch.updateReplayFrame(frame, this.currentMatch);
       this.screen.render();
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 100));
     }
 
     this.replaying = false;
@@ -254,8 +260,18 @@ export class MatchTUI {
    * that is currently showing. Does NOT redraw the terminal; call render()
    * once per frame for that.
    */
-  update(match: Match): void {
+  update(
+    match: Match,
+    benches?: { home: ManagerView["bench"]; away: ManagerView["bench"] },
+  ): void {
     this.currentMatch = match;
+    if (benches) this.benches = benches;
+    for (const player of [...match.homeTeam.players, ...match.awayTeam.players]) {
+      this.playerNames.set(player.id, player.name);
+    }
+    for (const player of [...this.benches.home, ...this.benches.away]) {
+      this.playerNames.set(player.id, player.name);
+    }
     this.replays.capture(match);
 
     switch (this.view) {
@@ -272,7 +288,7 @@ export class MatchTUI {
         break;
 
       case "STATS":
-        this.playerStatistics.update(match);
+        this.playerStatistics.update(match, this.benches);
         break;
 
       case "LINEUP":
@@ -349,7 +365,6 @@ export class MatchTUI {
   }
 
   private updateEvents(match: Match): void {
-    const players = [...match.homeTeam.players, ...match.awayTeam.players];
     const teams = [match.homeTeam, match.awayTeam];
     const recentEvents = [...match.events].reverse();
 
@@ -364,39 +379,40 @@ export class MatchTUI {
           `${event.minute}:${String(event.second).padStart(2, "0")}`;
         if (event.type === "GOAL") {
           const team = teams.find((candidate) => candidate.id === event.teamId);
-          const scorer = players.find(
-            (player) => player.id === event.scorerId,
-          );
-          const assister = players.find(
-            (player) => player.id === event.assistPlayerId,
-          );
-          const assistText = assister
-            ? ` (assist: ${assister.name})`
+          const scorerName = event.scorerId === null
+            ? "Uncredited"
+            : this.playerNames.get(event.scorerId) ?? "Unknown scorer";
+          const assisterName = event.assistPlayerId
+            ? this.playerNames.get(event.assistPlayerId)
+            : undefined;
+          const assistText = assisterName
+            ? ` (assist: ${assisterName})`
             : " (unassisted)";
-          return `${time}  GOAL - ${team?.name ?? "Unknown team"}: ${scorer?.name ?? "Unknown scorer"}${assistText}`;
+          return `${time}  GOAL - ${team?.name ?? "Unknown team"}: ${scorerName}${assistText}`;
+        }
+        if (event.type === "SUBSTITUTION") {
+          const team = teams.find((candidate) => candidate.id === event.teamId);
+          const playerOff = this.playerNames.get(event.playerOffId) ?? "Unknown player";
+          const playerOn = this.playerNames.get(event.playerOnId) ?? "Unknown player";
+          return `${time}  SUBSTITUTION - ${team?.name ?? "Unknown team"}: ${playerOff} off, ${playerOn} on`;
         }
         if (event.type === "FOUL") {
-          const fouler = players.find((player) => player.id === event.foulerId);
-          return `${time}  FOUL - ${fouler?.name ?? "Unknown player"} (${event.restartType.toLowerCase().replace("_", " ")})`;
+          const fouler = this.playerNames.get(event.foulerId) ?? "Unknown player";
+          return `${time}  FOUL - ${fouler} (${event.restartType.toLowerCase().replace("_", " ")})`;
         }
         if (event.type === "PENALTY") {
-          const taker = players.find(
-            (player) => player.id === event.takerId,
-          );
-          const takerText = taker ? ` - ${taker.name}` : "";
+          const takerText = event.takerId
+            ? ` - ${this.playerNames.get(event.takerId) ?? "Unknown player"}`
+            : "";
           return `${time}  PENALTY ${event.outcome}${takerText}`;
         }
         if (event.type === "OFFSIDE") {
-          const player = players.find(
-            (candidate) => candidate.id === event.playerId,
-          );
           const team = teams.find((candidate) => candidate.id === event.teamId);
-          return `${time}  OFFSIDE - ${player?.name ?? "Unknown player"} (${team?.name ?? "Unknown team"})`;
+          const player = this.playerNames.get(event.playerId) ?? "Unknown player";
+          return `${time}  OFFSIDE - ${player} (${team?.name ?? "Unknown team"})`;
         }
-        const player = players.find(
-          (candidate) => candidate.id === event.playerId,
-        );
-        return `${time}  ${event.card} CARD - ${player?.name ?? "Unknown player"}`;
+        const player = this.playerNames.get(event.playerId) ?? "Unknown player";
+        return `${time}  ${event.card} CARD - ${player}`;
       }).join("\n"),
     );
   }
@@ -449,7 +465,7 @@ export class MatchTUI {
     this.hideAllViews();
 
     if (this.currentMatch) {
-      this.playerStatistics.update(this.currentMatch);
+      this.playerStatistics.update(this.currentMatch, this.benches);
     }
 
     this.playerStatistics.show();

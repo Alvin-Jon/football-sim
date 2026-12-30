@@ -10,6 +10,7 @@ export type GoalkeeperAction =
   | "PUNCH"
   | "DIVE"
   | "CLAIM_CROSS"
+  | "CLEAR"
   | "DISTRIBUTE";
 
 export type GoalkeeperSaveType =
@@ -48,6 +49,7 @@ export interface GoalkeeperContext {
     verticalVelocity: number;
     possessionTeamId: string | null;
     possessionPlayerId: string | null;
+    lastTouchTeamId?: string | null;
   };
 
   goalPosition: Vector2D;

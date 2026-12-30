@@ -24,6 +24,7 @@ export class GoalkeeperSaveService {
     context: GoalkeeperContext,
     shot: PredictedShot,
     saveType: GoalkeeperSaveType,
+    isPenalty = false,
   ): GoalkeeperSaveResult {
     const attributes = context.goalkeeper.attributes;
     const c = GOALKEEPER_CONSTANTS;
@@ -79,6 +80,15 @@ export class GoalkeeperSaveService {
       c.MIN_SAVE_CHANCE,
       Math.min(c.MAX_SAVE_CHANCE, chance),
     );
+
+    if (isPenalty) {
+      // A penalty is a single, well-positioned close-range finish. Normal
+      // shot-save strength overstates how often the goalkeeper should deny it.
+      chance = Math.min(
+        c.PENALTY_MAX_SAVE_CHANCE,
+        chance * c.PENALTY_SAVE_MULTIPLIER,
+      );
+    }
 
     const successful = this.random() <= chance;
 
