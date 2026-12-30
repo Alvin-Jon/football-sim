@@ -1,10 +1,13 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { COMPETITION_TEAMS } from "../db/teams/index.js";
+import { loadTeamRoster, selectMatchTeam, type TeamRoster } from "../db/teams/team-squad.service.js";
 import { PositionInfluenceService } from "../modules/football-simulation/services/position-influence.service.js";
+import { PlayerConditioningService, type PlayerConditioningUpdate } from "../modules/football-simulation/services/player-conditioning.service.js";
 import { createPlayerStatistics, createTeamStatistics } from "../modules/football-simulation/types/statistics.types.js";
 import type { Player, PlayerPosition } from "../modules/football-simulation/types/player.types.js";
 import type { PlayerMatchStatistics, TeamMatchStatistics } from "../modules/football-simulation/types/statistics.types.js";
+import type { Team } from "../modules/football-simulation/types/team.types.js";
 import { runFixtures, type MatchResult } from "./helpers/run-fixtures.js";
 
 const BASE_SEED = Number(process.argv[2] ?? 1);
@@ -31,12 +34,22 @@ interface LeagueStanding {
 
 interface LeagueResults {
   standings: LeagueStanding[];
+  playerConditioningByPlayer?: Record<string, PlayerConditioningUpdate>;
 }
 
 const league = JSON.parse(
   readFileSync(SEASON_INPUT, "utf8"),
 ) as LeagueResults;
 const teamsById = new Map(COMPETITION_TEAMS.map((team) => [team.id, team]));
+const teamRosters = new Map<string, TeamRoster>(
+  COMPETITION_TEAMS.map((team) => [team.id, loadTeamRoster(team)]),
+);
+if (league.playerConditioningByPlayer) {
+  PlayerConditioningService.applyUpdates(
+    [...teamRosters.values()].flatMap((roster) => roster.players),
+    league.playerConditioningByPlayer,
+  );
+}
 const orderedTeams = league.standings.map((standing) => {
   const team = teamsById.get(standing.teamId);
   if (!team) {
@@ -137,7 +150,9 @@ for (const team of COMPETITION_TEAMS) {
     goalsAgainst: 0,
     statistics: createTeamStatistics(),
   });
-  for (const player of team.players) {
+  const roster = teamRosters.get(team.id);
+  if (!roster) throw new Error(`Missing roster for ${team.name}`);
+  for (const player of roster.players) {
     players.set(player.id, {
       playerId: player.id,
       playerName: player.name,
@@ -236,17 +251,19 @@ function takePenalty(
 
 function resolveShootout(
   fixture: CupFixture,
+  homeMatchTeam: Team,
+  awayMatchTeam: Team,
   match: MatchResult,
   seed: number,
 ): ShootoutResult {
   const homeSentOff = new Set(
     match.sentOffPlayerIds.filter((id) =>
-      fixture.home.players.some((player) => player.id === id),
+      homeMatchTeam.players.some((player) => player.id === id),
     ),
   );
   const awaySentOff = new Set(
     match.sentOffPlayerIds.filter((id) =>
-      fixture.away.players.some((player) => player.id === id),
+      awayMatchTeam.players.some((player) => player.id === id),
     ),
   );
   const random = mulberry32(seed ^ 0xa5a5a5a5);
@@ -255,16 +272,16 @@ function resolveShootout(
   let awayScore = 0;
 
   for (let kick = 0; kick < 5; kick++) {
-    const home = takePenalty(fixture.home, fixture.away, homeSentOff, kick, random);
-    const away = takePenalty(fixture.away, fixture.home, awaySentOff, kick, random);
+    const home = takePenalty(homeMatchTeam, awayMatchTeam, homeSentOff, kick, random);
+    const away = takePenalty(awayMatchTeam, homeMatchTeam, awaySentOff, kick, random);
     kicks.push(home, away);
     if (home.outcome === "SCORED") homeScore++;
     if (away.outcome === "SCORED") awayScore++;
   }
 
   for (let kick = 5; homeScore === awayScore; kick++) {
-    const home = takePenalty(fixture.home, fixture.away, homeSentOff, kick, random);
-    const away = takePenalty(fixture.away, fixture.home, awaySentOff, kick, random);
+    const home = takePenalty(homeMatchTeam, awayMatchTeam, homeSentOff, kick, random);
+    const away = takePenalty(awayMatchTeam, homeMatchTeam, awaySentOff, kick, random);
     kicks.push(home, away);
     if (home.outcome === "SCORED") homeScore++;
     if (away.outcome === "SCORED") awayScore++;
@@ -280,6 +297,8 @@ function resolveShootout(
 
 function updateReports(
   fixture: CupFixture,
+  homeMatchTeam: Team,
+  awayMatchTeam: Team,
   result: MatchResult,
   homeGoals: number,
   awayGoals: number,
@@ -303,7 +322,7 @@ function updateReports(
     accumulate(report.statistics, teamStats);
   }
 
-  for (const team of [fixture.home, fixture.away]) {
+  for (const team of [homeMatchTeam, awayMatchTeam]) {
     const conceded = team.id === fixture.home.id ? awayGoals : homeGoals;
     for (const player of team.players) {
       const report = players.get(player.id);
@@ -329,24 +348,57 @@ async function playRound(
   firstMatchNumber: number,
 ): Promise<Map<string, CupMatchRecord>> {
   const winners = new Map<string, CupMatchRecord>();
+  if (firstMatchNumber > 1) {
+    const participants = new Map(
+      fixtures.flatMap((fixture) => [
+        [fixture.home.id, teamRosters.get(fixture.home.id)!] as const,
+        [fixture.away.id, teamRosters.get(fixture.away.id)!] as const,
+      ]),
+    );
+    PlayerConditioningService.restConditioning(
+      [...participants.values()].flatMap((roster) => roster.players),
+    );
+  }
 
   for (let offset = 0; offset < fixtures.length; offset += BATCH_SIZE) {
     const batch = fixtures.slice(offset, offset + BATCH_SIZE);
-    const jobs = batch.map((fixture, index) => {
+    const preparedBatch = batch.map((fixture) => {
+      const homeRoster = teamRosters.get(fixture.home.id);
+      const awayRoster = teamRosters.get(fixture.away.id);
+      if (!homeRoster || !awayRoster) {
+        throw new Error(`Missing roster for ${fixture.home.name} vs ${fixture.away.name}`);
+      }
+      return {
+        fixture,
+        home: selectMatchTeam(fixture.home, homeRoster),
+        away: selectMatchTeam(fixture.away, awayRoster),
+      };
+    });
+    const jobs = preparedBatch.map(({ fixture, home, away }, index) => {
       const matchNumber = firstMatchNumber + offset + index;
       return {
         matchId: `horizon-${BASE_SEED}-${matchNumber}`,
         seed: BASE_SEED + matchNumber * 1009,
-        home: fixture.home,
-        away: fixture.away,
+        home,
+        away,
         neutralVenue: true,
       };
     });
     const results = await runFixtures(jobs, { workers: WORKERS });
 
     for (let index = 0; index < batch.length; index++) {
-      const fixture = batch[index]!;
+      const prepared = preparedBatch[index]!;
+      const { fixture, home: homeMatchTeam, away: awayMatchTeam } = prepared;
       const result = results[index]!;
+      const homeRoster = teamRosters.get(fixture.home.id);
+      const awayRoster = teamRosters.get(fixture.away.id);
+      if (!homeRoster || !awayRoster) {
+        throw new Error(`Missing roster for ${fixture.home.name} vs ${fixture.away.name}`);
+      }
+      PlayerConditioningService.applyUpdates(
+        [...homeRoster.players, ...awayRoster.players],
+        result.conditioningByPlayer,
+      );
       const homeGoals = result.statistics.home.goals;
       const awayGoals = result.statistics.away.goals;
       let shootout: ShootoutResult | undefined;
@@ -355,6 +407,8 @@ async function playRound(
       if (homeGoals === awayGoals) {
         shootout = resolveShootout(
           fixture,
+          homeMatchTeam,
+          awayMatchTeam,
           result,
           BASE_SEED + (firstMatchNumber + offset + index) * 1009,
         );
@@ -365,6 +419,8 @@ async function playRound(
 
       updateReports(
         fixture,
+        homeMatchTeam,
+        awayMatchTeam,
         result,
         homeGoals,
         awayGoals,
@@ -540,6 +596,17 @@ const results = {
   matches: matchRecords.length,
   champion: { teamId: champion.id, teamName: champion.name },
   durationSeconds: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
+  playerConditioningByPlayer: Object.fromEntries(
+    [...teamRosters.values()].flatMap((roster) =>
+      roster.players.map((player) => [
+        player.id,
+        {
+          condition: player.attributes.condition,
+          fatigue: player.attributes.fatigue,
+        },
+      ]),
+    ),
+  ),
   matchesByRound: {
     preliminary: matchRecords.filter((match) => match.round === "PRELIMINARY"),
     roundOf16: matchRecords.filter((match) => match.round === "ROUND_OF_16"),

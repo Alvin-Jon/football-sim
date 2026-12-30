@@ -2,7 +2,9 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { CLUB_TEAMS } from "../db/teams/premier-league-teams.js";
 import { COMPETITION_TEAMS as PRO_LEAGUE_TEAMS } from "../db/teams/index.js";
+import { loadTeamRoster, type TeamRoster } from "../db/teams/team-squad.service.js";
 import { PositionInfluenceService } from "../modules/football-simulation/services/position-influence.service.js";
+import { PlayerConditioningService } from "../modules/football-simulation/services/player-conditioning.service.js";
 import type {
   Player,
   PlayerPosition,
@@ -10,11 +12,15 @@ import type {
 import type { PlayerMatchStatistics } from "../modules/football-simulation/types/statistics.types.js";
 import type { Team } from "../modules/football-simulation/types/team.types.js";
 import { runFixtures, type MatchResult } from "./helpers/run-fixtures.js";
+import { createRoundRobinMatchdays } from "./helpers/round-robin-schedule.js";
 
 const BASE_SEED = Number(process.argv[2] ?? 1);
 const LEGS = process.argv[3] === "1" ? 1 : 2;
 const OUTPUT = resolve(process.argv[4] ?? "season-results.json");
 const LEAGUE = process.argv[5] ?? "pro";
+const PLAYER_STATS_OUTPUT = resolve(
+  process.argv[6] ?? `${LEAGUE}-season-player-stats.json`,
+);
 const COMPETITION_TEAMS: Team[] = LEAGUE === "premier"
   ? CLUB_TEAMS
   : PRO_LEAGUE_TEAMS;
@@ -25,6 +31,10 @@ if (!Number.isInteger(BASE_SEED) || BASE_SEED < 0) {
 if (LEAGUE !== "pro" && LEAGUE !== "premier") {
   throw new Error('League must be "pro" or "premier"');
 }
+
+const teamRosters = new Map<string, TeamRoster>(
+  COMPETITION_TEAMS.map((team) => [team.id, loadTeamRoster(team)]),
+);
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -54,9 +64,13 @@ interface PlayerSeasonReport {
   playerName: string;
   teamId: string;
   teamName: string;
+  overall: number | null;
   position: PlayerPosition;
   role: string;
   appearances: number;
+  starts: number;
+  benchStarts: number;
+  minutesPlayed: number;
   goals: number;
   assists: number;
   passesAttempted: number;
@@ -118,17 +132,22 @@ function createPlayerReport(
   teamId: string,
   teamName: string,
   player: Player,
+  overall: number | null,
 ): PlayerSeasonReport {
   return {
     playerId: player.id,
     playerName: player.name,
     teamId,
     teamName,
+    overall,
     position: player.position,
     role: player.position === "GK"
       ? "GOALKEEPER"
       : PositionInfluenceService.getRole(player.position),
     appearances: 0,
+    starts: 0,
+    benchStarts: 0,
+    minutesPlayed: 0,
     goals: 0,
     assists: 0,
     passesAttempted: 0,
@@ -153,15 +172,32 @@ function createPlayerReport(
 }
 
 for (const team of COMPETITION_TEAMS) {
-  for (const player of team.players) {
+  const roster = teamRosters.get(team.id);
+  if (!roster) throw new Error(`Missing roster for ${team.name}`);
+  for (const player of roster.players) {
     if (!players.has(player.id)) {
-      players.set(player.id, createPlayerReport(team.id, team.name, player));
+      const overall =
+        "overall" in player && typeof player.overall === "number"
+          ? player.overall
+          : null;
+      players.set(
+        player.id,
+        createPlayerReport(team.id, team.name, player, overall),
+      );
     }
   }
 }
 
-function addPlayerStats(report: PlayerSeasonReport, stats: PlayerMatchStatistics): void {
+function addPlayerStats(
+  report: PlayerSeasonReport,
+  stats: PlayerMatchStatistics,
+  started: boolean,
+  enteredFromBench: boolean,
+): void {
   report.appearances++;
+  if (started) report.starts++;
+  if (enteredFromBench) report.benchStarts++;
+  report.minutesPlayed += stats.minutesPlayed;
   report.goals += stats.goals;
   report.assists += stats.assists;
   report.passesAttempted += stats.passesAttempted;
@@ -180,7 +216,20 @@ function addPlayerStats(report: PlayerSeasonReport, stats: PlayerMatchStatistics
   report.redCards += stats.redCards;
 }
 
-function finishMatch(fixture: Fixture, match: MatchResult): void {
+function finishMatch(
+  fixture: Fixture,
+  match: MatchResult,
+): void {
+  const homeRoster = teamRosters.get(fixture.home.id);
+  const awayRoster = teamRosters.get(fixture.away.id);
+  if (!homeRoster || !awayRoster) {
+    throw new Error(`Missing roster for fixture ${fixture.home.name} vs ${fixture.away.name}`);
+  }
+  PlayerConditioningService.applyUpdates(
+    [...homeRoster.players, ...awayRoster.players],
+    match.conditioningByPlayer,
+  );
+
   const home = standings.get(fixture.home.id);
   const away = standings.get(fixture.away.id);
   if (!home || !away) {
@@ -215,19 +264,30 @@ function finishMatch(fixture: Fixture, match: MatchResult): void {
   home.goalDifference = home.goalsFor - home.goalsAgainst;
   away.goalDifference = away.goalsFor - away.goalsAgainst;
 
-  for (const [team, conceded] of [
-    [fixture.home, awayGoals],
-    [fixture.away, homeGoals],
-  ] as const) {
-    for (const player of team.players) {
-      const report = players.get(player.id);
-      const stats = match.statistics.players[player.id];
-      if (!report || !stats) continue;
+  const startingIds = new Set(match.startingPlayerIds);
+  const benchIds = new Set(match.benchPlayerIds);
+  const participantIds = [
+    ...match.startingPlayerIds,
+    ...match.benchPlayerIds.filter((playerId) =>
+      (match.statistics.players[playerId]?.minutesPlayed ?? 0) > 0
+    ),
+  ];
+  for (const playerId of participantIds) {
+    const report = players.get(playerId);
+    const stats = match.statistics.players[playerId];
+    if (!report || !stats) {
+      throw new Error(`Missing season report or match statistics for ${playerId}`);
+    }
 
-      addPlayerStats(report, stats);
-      if (report.position === "GK" && conceded === 0) {
-        report.cleanSheets++;
-      }
+    addPlayerStats(
+      report,
+      stats,
+      startingIds.has(playerId),
+      !startingIds.has(playerId) && benchIds.has(playerId),
+    );
+    const conceded = report.teamId === fixture.home.id ? awayGoals : homeGoals;
+    if (report.position === "GK" && stats.minutesPlayed > 0 && conceded === 0) {
+      report.cleanSheets++;
     }
   }
 
@@ -239,48 +299,72 @@ function finishMatch(fixture: Fixture, match: MatchResult): void {
   }
 }
 
-function createFixtureList(legs: number): Fixture[] {
-  const fixtures: Fixture[] = [];
-  for (let index = 0; index < COMPETITION_TEAMS.length; index++) {
-    for (let opponent = index + 1; opponent < COMPETITION_TEAMS.length; opponent++) {
-      const first = COMPETITION_TEAMS[index]!;
-      const second = COMPETITION_TEAMS[opponent]!;
-      fixtures.push({ home: first, away: second });
-      if (legs === 2) fixtures.push({ home: second, away: first });
-    }
-  }
-
-  const random = mulberry32(BASE_SEED);
-  for (let index = fixtures.length - 1; index > 0; index--) {
-    const swapIndex = Math.floor(random() * (index + 1));
-    [fixtures[index], fixtures[swapIndex]!] = [fixtures[swapIndex]!, fixtures[index]!];
-  }
-  return fixtures;
-}
-
-const fixtures = createFixtureList(LEGS);
-const startedAt = Date.now();
-
-const matchResults = await runFixtures(
-  fixtures.map((fixture, index) => ({
-    matchId: `season-${BASE_SEED}-${index + 1}`,
-    seed: BASE_SEED + (index + 1) * 1009,
-    home: fixture.home,
-    away: fixture.away,
-  })),
-  {
-    workers: Number(process.env.WORKERS) || undefined,
-    onResult: (_result, done, total) => {
-      if (done % 20 === 0 || done === total) {
-        console.log(`Season progress: ${done}/${total} matches`);
-      }
-    },
-  },
+const matchdays = createRoundRobinMatchdays(
+  COMPETITION_TEAMS,
+  LEGS,
+  mulberry32(BASE_SEED),
 );
+const totalMatches = matchdays.reduce((total, matchday) => total + matchday.length, 0);
+const startedAt = Date.now();
+let completedMatches = 0;
 
-matchResults.forEach((result, index) => {
-  finishMatch(fixtures[index]!, result);
-});
+for (let matchdayIndex = 0; matchdayIndex < matchdays.length; matchdayIndex++) {
+  const fixtures = matchdays[matchdayIndex]!;
+  const matchdayStart = completedMatches;
+  const preparedFixtures = fixtures.map((fixture) => {
+    const homeRoster = teamRosters.get(fixture.home.id);
+    const awayRoster = teamRosters.get(fixture.away.id);
+    if (!homeRoster || !awayRoster) {
+      throw new Error(`Missing roster for fixture ${fixture.home.name} vs ${fixture.away.name}`);
+    }
+    if (
+      LEAGUE === "premier" &&
+      (homeRoster.kind !== "full" || awayRoster.kind !== "full")
+    ) {
+      throw new Error("Premier League manager matches require full imported squads");
+    }
+    return {
+      fixture,
+      homeSquad: homeRoster.kind === "full" ? homeRoster.players : undefined,
+      awaySquad: awayRoster.kind === "full" ? awayRoster.players : undefined,
+    };
+  });
+  const matchResults = await runFixtures(
+    preparedFixtures.map(({ fixture, homeSquad, awaySquad }, index) => {
+      const matchNumber = matchdayStart + index + 1;
+      return {
+        matchId: `season-${BASE_SEED}-${matchNumber}`,
+        seed: BASE_SEED + matchNumber * 1009,
+        home: fixture.home,
+        away: fixture.away,
+        managerBrain: LEAGUE === "premier",
+        ...(homeSquad ? { homeSquad } : {}),
+        ...(awaySquad ? { awaySquad } : {}),
+      };
+    }),
+    {
+      workers: Number(process.env.WORKERS) || undefined,
+      onResult: (_result, done) => {
+        const totalDone = matchdayStart + done;
+        if (totalDone % 20 === 0 || totalDone === totalMatches) {
+          console.log(`Season progress: ${totalDone}/${totalMatches} matches`);
+        }
+      },
+    },
+  );
+
+  matchResults.forEach((result, index) => {
+    const prepared = preparedFixtures[index]!;
+    finishMatch(prepared.fixture, result);
+  });
+  completedMatches += fixtures.length;
+
+  if (matchdayIndex < matchdays.length - 1) {
+    PlayerConditioningService.restConditioning(
+      [...teamRosters.values()].flatMap((roster) => roster.players),
+    );
+  }
+}
 
 for (const report of players.values()) {
   report.averageRating =
@@ -393,9 +477,20 @@ const results = {
     seed: BASE_SEED,
     legs: LEGS,
     teams: COMPETITION_TEAMS.length,
-    matches: fixtures.length,
+    matches: totalMatches,
     durationSeconds: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
   },
+  playerConditioningByPlayer: Object.fromEntries(
+    [...teamRosters.values()].flatMap((roster) =>
+      roster.players.map((player) => [
+        player.id,
+        {
+          condition: player.attributes.condition,
+          fatigue: player.attributes.fatigue,
+        },
+      ]),
+    ),
+  ),
   standings: sortedStandings,
   awards: {
     topPlayers,
@@ -408,6 +503,22 @@ const results = {
 };
 
 writeFileSync(OUTPUT, JSON.stringify(results, null, 2));
+const playerUsage = [...players.values()]
+  .map((report) => ({
+    playerId: report.playerId,
+    playerName: report.playerName,
+    teamId: report.teamId,
+    teamName: report.teamName,
+    starts: report.starts,
+    benchStarts: report.benchStarts,
+    totalMinutesPlayed: report.minutesPlayed,
+    overall: report.overall,
+  }))
+  .sort((a, b) =>
+    a.teamName.localeCompare(b.teamName) ||
+    a.playerName.localeCompare(b.playerName)
+  );
+writeFileSync(PLAYER_STATS_OUTPUT, JSON.stringify(playerUsage, null, 2));
 
 console.log("\nFINAL STANDINGS");
 console.table(sortedStandings);
@@ -457,3 +568,4 @@ console.table(goalkeepers.map((player) => ({
 console.log("\nTEAM OF THE SEASON");
 console.table(teamOfSeason);
 console.log(`\nSeason results written to ${OUTPUT}`);
+console.log(`Player usage stats written to ${PLAYER_STATS_OUTPUT}`);

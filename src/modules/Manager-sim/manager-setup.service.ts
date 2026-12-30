@@ -76,8 +76,11 @@ function applyAwayNerves(player: Squad): Squad {
   };
 }
 
-function prepareTeam(team: Team, club: string) {
-  const squad = getSquad(club);
+function prepareTeam(
+  team: Team,
+  club: string,
+  squad: ImportedPlayer[] = getSquad(club),
+) {
   if (squad.length < 11) {
     throw new Error(`${club} needs at least 11 imported players`);
   }
@@ -94,7 +97,6 @@ function prepareTeam(team: Team, club: string) {
 
     return {
       ...player,
-      id: `${slot.id}_${player.id}`,
       position: slot.position,
       naturalPosition: player.position,
     };
@@ -127,7 +129,6 @@ function prepareTeam(team: Team, club: string) {
     .slice(0, 9)
     .map((player) => ({
       ...player,
-      id: `BENCH_${player.id}`,
       naturalPosition: player.position,
     }));
 
@@ -149,9 +150,10 @@ export function createManagerSides(
   awayTeam: Team,
   awayClub: string,
   neutralVenue = false,
+  squads?: { home: ImportedPlayer[]; away: ImportedPlayer[] },
 ) {
-  const home = prepareTeam(homeTeam, homeClub);
-  const away = prepareTeam(awayTeam, awayClub);
+  const home = prepareTeam(homeTeam, homeClub, squads?.home);
+  const away = prepareTeam(awayTeam, awayClub, squads?.away);
   const awayBench = neutralVenue
     ? away.bench
     : away.bench.map(applyAwayNerves);
@@ -169,20 +171,18 @@ export function createManagerSides(
       team: homeStart.team,
       seat: new ManagerSeat("home", home.bench, FORMATIONS, rate),
       brain: new RuleManager(
-        [...homeStart.team.players, ...home.bench],
-        rate,
         homeStart.plan,
         homeStart.team.formation.name,
+        homeStart.team.name,
       ),
     },
     away: {
       team: awayStart.team,
       seat: new ManagerSeat("away", awayBench, FORMATIONS, rate),
       brain: new RuleManager(
-        [...awayStart.team.players, ...awayBench],
-        rate,
         awayStart.plan,
         awayStart.team.formation.name,
+        awayStart.team.name,
       ),
     },
   };

@@ -87,6 +87,7 @@ function attributes(r: Row, position: PlayerPosition): PlayerAttributes {
 
     // Not in the dataset: these are starting values for your game to change
     condition: 100,
+    fatigue: 0,
     matchFitness: 100,
     injuryProneness: clamp(20 + Math.max(0, age - 28) * 4 + (70 - stamina) * 0.3),
 
@@ -119,10 +120,11 @@ function attributes(r: Row, position: PlayerPosition): PlayerAttributes {
   };
 }
 
-/** Converts the finished 1-99 attributes to your 1-20 scale. */
+/** Scales player skills to 1-20 while keeping condition and fitness as percentages. */
 function toTwenty(a: PlayerAttributes): PlayerAttributes {
   const scaled = { ...a };
   for (const key of Object.keys(scaled) as (keyof PlayerAttributes)[]) {
+    if (key === "condition" || key === "fatigue" || key === "matchFitness") continue;
     const value = a[key];
     if (value !== undefined) {
       scaled[key] = Math.max(1, Math.min(20, Math.round(1 + ((value - 1) * 19) / 98)));

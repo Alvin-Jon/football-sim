@@ -5,12 +5,18 @@ import type {
 } from "../types/player-state.types.js";
 
 import type { Vector2D } from "../types/pitch.types.js";
+import { STAMINA_CONSTANTS } from "../constants/stamina.constants.js";
 
 export class PlayerService {
   static createPlayerState(
     player: Player,
     startingPosition: Vector2D,
   ): PlayerMatchState {
+    const stamina = Math.max(
+      0,
+      Math.min(STAMINA_CONSTANTS.MAX_STAMINA, player.attributes.condition),
+    );
+
     return {
       playerId: player.id,
 
@@ -25,7 +31,7 @@ export class PlayerService {
 
       currentSpeed: 0,
 
-      stamina: 100,
+      stamina,
 
       currentAction: "IDLE",
 

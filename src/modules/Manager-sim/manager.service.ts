@@ -1,5 +1,6 @@
 import type { MatchState } from "../football-simulation/types/match.types.js";
-import type { Player, PlayerPosition } from "../football-simulation/types/player.types.js";
+import type { Player, PlayerAttributes, PlayerPosition } from "../football-simulation/types/player.types.js";
+import type { PlayerTrait } from "../football-simulation/types/player-traits.types.js";
 import type { Team, TeamTactics } from "../football-simulation/types/team.types.js";
 import type { FormationDefinition } from "../football-simulation/types/formation.types.js";
 import { createPlayerStatistics } from "../football-simulation/types/statistics.types.js";
@@ -8,6 +9,9 @@ import { MatchRatingService } from "../football-simulation/services/match-rating
 import { TacticsService } from "../football-simulation/services/tactics.service.js";
 import { PitchService } from "../football-simulation/services/pitch.service.js";
 import { FormationCoordinatesService } from "../football-simulation/services/formation-coordinate.service.js";
+import { PITCH_DIMENSIONS } from "../football-simulation/constants/pitch.constants.js";
+import { debugLog } from "../football-simulation/utils/debug-log.js";
+import { positionPenalty } from "./lineUp.js";
 
 export const MAX_SUBS = 5;
 export const ATTACKING: PlayerPosition[] = ["ST", "LW", "RW", "LAM", "RAM", "AM"];
@@ -23,26 +27,53 @@ const ALLOWED = {
 /** Rating of a player in a slot, or null if he can't play there. */
 export type Rate<P> = (player: P, slot: PlayerPosition) => number | null;
 
-export type SquadPlayer = Player & { naturalPosition?: PlayerPosition };
+export type SquadPlayer = Player & {
+  naturalPosition?: PlayerPosition;
+  secondaryPositions?: PlayerPosition[];
+};
 
 export type TacticsChange = Partial<
   Pick<TeamTactics, "style" | "mentality" | "pressing" | "defensiveLine" | "offsideTrap">
 >;
 
 export type ManagerAction =
-  | { type: "SUBSTITUTE"; offId: string; onId: string }
   | { type: "SET_TACTICS"; tactics: TacticsChange }
-  | { type: "CHANGE_FORMATION"; formation: string }
-  | { type: "SWAP_POSITIONS"; aId: string; bId: string };
+  // Applied all at once or not at all.
+  | {
+      type: "MAKE_CHANGES";
+      subs: { offId: string; onId: string }[];
+      formation: string;
+      positions: Record<string, PlayerPosition>; // every player who will be active
+    };
 
-export interface SquadView {
+export interface PlayerProfile {
   id: string;
   name: string;
-  position: PlayerPosition;
+  naturalPosition: PlayerPosition;
+  secondaryPositions: PlayerPosition[];
+  ratings: Partial<Record<PlayerPosition, number>>; // only positions he can play
+  attributes: PlayerAttributes; // skills 1..20; condition and fatigue 0..100
+  traits: PlayerTrait[];
+}
+
+/** 0..100. depth: own goal to opponent goal. width: across the pitch, in attacking frame. */
+export interface PitchSpot {
+  depth: number;
+  width: number;
+}
+
+export interface SquadView extends PlayerProfile {
+  position: PlayerPosition; // the slot he is playing now
+  spot: PitchSpot;
   stamina: number;
   yellowCards: number;
   sentOff: boolean;
   form: number | null; // 3..10, null until he has been involved enough
+}
+
+export interface BenchView extends PlayerProfile {
+  position: PlayerPosition; // same as naturalPosition, used by the TUI
+  available: boolean;
 }
 
 export interface SideStats {
@@ -62,21 +93,24 @@ export interface ManagerView extends SideStats {
   goalsFor: number;
   goalsAgainst: number;
   formation: string;
-  formations: { name: string; attackers: number; defenders: number }[];
+  formations: { name: string; slots: PlayerPosition[] }[];
   tactics: TeamTactics;
   onPitch: SquadView[];
-  bench: {
-    id: string;
-    name: string;
-    position: PlayerPosition;
-    available: boolean;
-  }[];
+  bench: BenchView[];
   opponent: SideStats & {
     formation: string;
     style: TeamTactics["style"];
     mentality: TeamTactics["mentality"];
     pressing: NonNullable<TeamTactics["pressing"]>;
     defensiveLine: NonNullable<TeamTactics["defensiveLine"]>;
+    // Visible on the day: no attributes or stamina.
+    players: {
+      name: string;
+      position: PlayerPosition;
+      spot: PitchSpot; // in the opponent's own attacking frame
+      yellowCards: number;
+      form: number | null;
+    }[];
   };
 }
 
@@ -88,6 +122,8 @@ export interface ActionResult {
   ok: boolean;
   reason?: string;
 }
+
+const natural = (p: SquadPlayer) => p.naturalPosition ?? p.position;
 
 // A simple match rating from what the player has done so far.
 function formRating(match: MatchState, id: string): number | null {
@@ -111,7 +147,7 @@ function formRating(match: MatchState, id: string): number | null {
 
 export class ManagerSeat<P extends SquadPlayer> {
   private subsUsed = 0;
-  private readonly substitutedOut: SquadPlayer[] = [];
+  private readonly substitutedOut: P[] = [];
   readonly log: { tick: number; action: ManagerAction; result: ActionResult }[] = [];
 
   constructor(
@@ -122,7 +158,7 @@ export class ManagerSeat<P extends SquadPlayer> {
   ) {}
 
   view(match: MatchState): ManagerView {
-    const { team, state, other, otherTeam } = this.sides(match);
+    const { team, state, other, otherTeam, direction, otherDirection } = this.sides(match);
     const home = this.side === "home";
     const mine = home ? match.statistics.home : match.statistics.away;
     const theirs = home ? match.statistics.away : match.statistics.home;
@@ -134,6 +170,18 @@ export class ManagerSeat<P extends SquadPlayer> {
       xg: Number(stats.xg.toFixed(2)),
       possession: Math.round((stats.possessionSeconds / total) * 100),
     });
+    const spot = (
+      position: { x: number; y: number } | undefined,
+      dir: typeof direction,
+    ): PitchSpot => {
+      const x = (position?.x ?? 0) / PITCH_DIMENSIONS.length;
+      const y = (position?.y ?? 0) / PITCH_DIMENSIONS.width;
+      const forward = dir === "LEFT_TO_RIGHT";
+      return {
+        depth: Math.round((forward ? x : 1 - x) * 100),
+        width: Math.round((forward ? y : 1 - y) * 100),
+      };
+    };
 
     return {
       ...summary(team, state, mine),
@@ -146,33 +194,26 @@ export class ManagerSeat<P extends SquadPlayer> {
       formation: team.formation.name,
       formations: this.formations.map(({ name, slots }) => ({
         name,
-        attackers: slots.filter((s) => ATTACKING.includes(s.position)).length,
-        defenders: slots.filter((s) => DEFENSIVE.includes(s.position)).length,
+        slots: slots.map((s) => s.position),
       })),
       tactics: { ...team.tactics },
-      onPitch: team.players.map((p) => ({
-        id: p.id,
-        name: p.name,
-        position: p.position,
-        stamina: Math.round(state.playerStates[p.id]?.stamina ?? 0),
-        yellowCards: state.playerStates[p.id]?.yellowCards ?? 0,
-        sentOff: state.playerStates[p.id]?.sentOff ?? false,
-        form: formRating(match, p.id),
+      onPitch: team.players.map((p) => {
+        const s = state.playerStates[p.id];
+        return {
+          ...this.profile(p as P),
+          position: p.position,
+          spot: spot(s?.position, direction),
+          stamina: Math.round(s?.stamina ?? 0),
+          yellowCards: s?.yellowCards ?? 0,
+          sentOff: s?.sentOff ?? false,
+          form: formRating(match, p.id),
+        };
+      }),
+      bench: [...this.bench, ...this.substitutedOut].map((p) => ({
+        ...this.profile(p),
+        position: natural(p),
+        available: this.bench.includes(p),
       })),
-      bench: [
-        ...this.bench.map((p) => ({
-          id: p.id,
-          name: p.name,
-          position: p.naturalPosition ?? p.position,
-          available: true,
-        })),
-        ...this.substitutedOut.map((p) => ({
-          id: p.id,
-          name: p.name,
-          position: p.naturalPosition ?? p.position,
-          available: false,
-        })),
-      ],
       opponent: {
         ...summary(otherTeam, other, theirs),
         formation: otherTeam.formation.name,
@@ -180,60 +221,50 @@ export class ManagerSeat<P extends SquadPlayer> {
         mentality: otherTeam.tactics.mentality,
         pressing: TacticsService.getEffectivePressing(otherTeam.tactics),
         defensiveLine: TacticsService.getEffectiveDefensiveLine(otherTeam.tactics),
+        players: otherTeam.players
+          .filter((p) => !other.playerStates[p.id]?.sentOff)
+          .map((p) => ({
+            name: p.name,
+            position: p.position,
+            spot: spot(other.playerStates[p.id]?.position, otherDirection),
+            yellowCards: other.playerStates[p.id]?.yellowCards ?? 0,
+            form: formRating(match, p.id),
+          })),
       },
     };
   }
 
   // Call between ticks. Never trust the input.
   apply(match: MatchState, action: ManagerAction): ActionResult {
-    let result: ActionResult;
-    switch (action.type) {
-      case "SUBSTITUTE":
-        result = this.substitute(match, action.offId, action.onId);
-        break;
-      case "SET_TACTICS":
-        result = this.setTactics(match, action.tactics);
-        break;
-      case "CHANGE_FORMATION":
-        result = this.changeFormation(match, action.formation);
-        break;
-      case "SWAP_POSITIONS":
-        result = this.swapPositions(match, action.aId, action.bId);
-        break;
-      default:
-        result = { ok: false, reason: "Unknown action" };
-    }
-    if (result.ok && action.type !== "SET_TACTICS") this.lineUp(match);
+    const result =
+      action.type === "SET_TACTICS" ? this.setTactics(match, action.tactics)
+      : action.type === "MAKE_CHANGES" ? this.makeChanges(match, action)
+      : { ok: false, reason: "Unknown action" };
     this.log.push({ tick: match.tick, action, result });
+    debugLog(
+      `[manager ${this.side}] minute=${match.clock.minute} tick=${match.tick} applied=${result.ok} action=${JSON.stringify(action)}${result.reason ? ` rejection=${result.reason}` : ""}`,
+    );
     return result;
   }
 
-  private lineUp(match: MatchState): void {
-    const { team, state } = this.sides(match);
-    const direction = this.side === "home" ? match.homeDirection : match.awayDirection;
-
-    for (const player of team.players) {
-      const playerState = state.playerStates[player.id];
-      if (!playerState || playerState.sentOff) continue;
-
-      const slots = team.formation.slots.filter(
-        (slot) => slot.position === player.position,
-      );
-      const peers = team.players.filter(
-        (candidate) => candidate.position === player.position,
-      );
-      const slot = slots[peers.indexOf(player)] ?? slots[0];
-      if (!slot) continue;
-
-      playerState.position = PitchService.transformPosition(
-        FormationCoordinatesService.toPitch(slot.defensivePosition),
-        direction,
-      );
-      playerState.targetPosition = null;
-      playerState.velocity = { x: 0, y: 0 };
-      playerState.currentSpeed = 0;
-      playerState.isMoving = false;
+  private profile(player: P): PlayerProfile {
+    const position = natural(player);
+    const secondary = player.secondaryPositions ?? [];
+    const ratings: PlayerProfile["ratings"] = {};
+    for (const slot of new Set(this.formations.flatMap((f) => f.slots.map((s) => s.position)))) {
+      const penalty = positionPenalty(position, secondary, slot);
+      const rating = penalty === null ? null : this.rate(player, slot);
+      if (rating !== null) ratings[slot] = Math.round(rating - penalty!);
     }
+    return {
+      id: player.id,
+      name: player.name,
+      naturalPosition: position,
+      secondaryPositions: secondary,
+      ratings,
+      attributes: { ...player.attributes },
+      traits: [...player.traits],
+    };
   }
 
   private isStoppage(match: MatchState): boolean {
@@ -247,6 +278,8 @@ export class ManagerSeat<P extends SquadPlayer> {
       otherTeam: home ? match.awayTeam : match.homeTeam,
       state: home ? match.homeTeamState : match.awayTeamState,
       other: home ? match.awayTeamState : match.homeTeamState,
+      direction: home ? match.homeDirection : match.awayDirection,
+      otherDirection: home ? match.awayDirection : match.homeDirection,
     };
   }
 
@@ -266,160 +299,122 @@ export class ManagerSeat<P extends SquadPlayer> {
     return { ok: true };
   }
 
-  // Also used with the current formation to reorganise after a red card.
-  private changeFormation(match: MatchState, name: string): ActionResult {
-    if (!this.isStoppage(match)) return { ok: false, reason: "Ball is in play" };
-    const formation = this.formations.find((f) => f.name === name);
-    if (!formation) return { ok: false, reason: `Unknown formation ${name}` };
+  private makeChanges(
+    match: MatchState,
+    change: Extract<ManagerAction, { type: "MAKE_CHANGES" }>,
+  ): ActionResult {
+    const fail = (reason: string) => ({ ok: false, reason });
+    if (!this.isStoppage(match)) return fail("Ball is in play");
+    const formation = this.formations.find((f) => f.name === change.formation);
+    if (!formation) return fail(`Unknown formation ${change.formation}`);
+    if (change.subs.length > MAX_SUBS - this.subsUsed) return fail("No substitutions left");
 
+    // 1. Validate everything before touching the match.
     const { team, state } = this.sides(match);
-    const isOff = (p: { id: string }) => Boolean(state.playerStates[p.id]?.sentOff);
-    const positions = this.assign(
-      team.players.filter((p) => !isOff(p)) as P[],
-      formation.slots.map((s) => s.position),
-    );
-    if (!positions) return { ok: false, reason: `Cannot fill ${name}` };
-
-    // Sent-off players hold the slots nobody is filling.
-    const empty = formation.slots.map((s) => s.position);
-    for (const position of positions.values()) empty.splice(empty.indexOf(position), 1);
-    for (const player of team.players.filter(isOff)) {
-      positions.set(player.id, empty.shift() ?? player.position);
+    const isOff = (id: string) => Boolean(state.playerStates[id]?.sentOff);
+    const players = [...team.players] as P[];
+    const pairs: { out: P; on: P }[] = [];
+    for (const { offId, onId } of change.subs) {
+      const index = players.findIndex((p) => p.id === offId);
+      const out = players[index];
+      const on = this.bench.find((p) => p.id === onId);
+      if (!out || isOff(offId)) return fail(`${offId} cannot be taken off`);
+      if (!on || players.some((p) => p.id === onId)) return fail(`${onId} is not available`);
+      players[index] = on;
+      pairs.push({ out, on });
     }
 
-    this.replaceTeam(match, {
-      ...team,
-      formation,
-      players: team.players.map((p) => ({ ...p, position: positions.get(p.id) ?? p.position })),
-    });
-    return { ok: true };
-  }
-
-  private swapPositions(match: MatchState, aId: string, bId: string): ActionResult {
-    if (!this.isStoppage(match)) return { ok: false, reason: "Ball is in play" };
-    const { team, state } = this.sides(match);
-    const a = team.players.find((p) => p.id === aId);
-    const b = team.players.find((p) => p.id === bId);
-    if (!a || !b || a === b) return { ok: false, reason: "Need two players on the pitch" };
-    if (state.playerStates[aId]?.sentOff || state.playerStates[bId]?.sentOff) {
-      return { ok: false, reason: "Player was sent off" };
-    }
-    if (a.position === "GK" || b.position === "GK") {
-      return { ok: false, reason: "The keeper stays in goal" };
-    }
-
-    this.replaceTeam(match, {
-      ...team,
-      players: team.players.map((p) =>
-        p.id === aId ? { ...p, position: b.position }
-        : p.id === bId ? { ...p, position: a.position }
-        : p),
-    });
-    return { ok: true };
-  }
-
-  // Everyone keeps his position if the formation still has it. Only the rest move.
-  private assign(players: P[], slots: PlayerPosition[]): Map<string, PlayerPosition> | null {
-    const open = [...slots];
-    const result = new Map<string, PlayerPosition>();
-    const loose: P[] = [];
-    const rating = (player: P, slot: PlayerPosition) =>
-      this.rate(player, slot) ?? -100;
-
-    for (const player of players) {
-      const index = open.indexOf(player.position);
-      if (index < 0) {
-        loose.push(player);
-      } else {
-        result.set(player.id, open.splice(index, 1)[0]!);
+    const active = players.filter((p) => !isOff(p.id));
+    const open = formation.slots.map((s) => s.position);
+    const hasKeeper = active.some((p) => natural(p) === "GK");
+    const canBringKeeper =
+      this.subsUsed + pairs.length < MAX_SUBS && this.bench.some((p) => natural(p) === "GK");
+    for (const player of active) {
+      const slot = change.positions[player.id];
+      const index = slot === undefined ? -1 : open.indexOf(slot);
+      if (index < 0) return fail(`No free slot for ${player.name}`);
+      // An outfielder goes in goal only when there is no other way.
+      const emergency = slot === "GK" && !hasKeeper && !canBringKeeper;
+      if (!emergency && positionPenalty(natural(player), player.secondaryPositions ?? [], slot!) === null) {
+        return fail(`${player.name} cannot play ${slot}`);
       }
+      open.splice(index, 1);
     }
 
-    for (const player of loose) {
-      const slot = open
-        .filter(
-          (position) =>
-            (position === "GK") === (player.position === "GK"),
-        )
-        .sort((a, b) => rating(player, b) - rating(player, a))[0];
-      if (!slot) return null;
-      open.splice(open.indexOf(slot), 1);
-      result.set(player.id, slot);
+    // 2. Commit. Sent-off players hold the empty slots, never the goal if avoidable.
+    open.sort((a, b) => Number(a === "GK") - Number(b === "GK"));
+    const positioned = players.map((p) => ({
+      ...p,
+      position: isOff(p.id) ? open.shift()! : change.positions[p.id]!,
+    }));
+    const tactics = { ...team.tactics };
+
+    for (const { out, on } of pairs) {
+      const outState = state.playerStates[out.id]!;
+      MatchRatingService.freezePlayer(match, out.id);
+      state.playerStates[on.id] = PlayerService.createPlayerState(
+        positioned.find((p) => p.id === on.id)!,
+        { ...outState.position },
+      );
+      outState.sentOff = true; // the engine's "no longer playing" flag
+      outState.targetPosition = null;
+      outState.velocity = { x: 0, y: 0 };
+      match.statistics.players[on.id] = createPlayerStatistics();
+
+      for (const key of ["setPieceTakerId", "penaltyTakerId", "freeKickTakerId", "cornerTakerId"] as const) {
+        if (tactics[key] === out.id) tactics[key] = on.id;
+      }
+      if (match.restart?.takerId === out.id) delete match.restart.takerId;
+      if (match.restart?.receiverIds?.includes(out.id)) delete match.restart.receiverIds;
+
+      match.events.push({
+        type: "SUBSTITUTION",
+        tick: match.tick,
+        minute: match.clock.minute,
+        second: match.clock.second,
+        teamId: team.id,
+        playerOffId: out.id,
+        playerOnId: on.id,
+      });
+      this.bench = this.bench.filter((p) => p.id !== on.id);
+      this.substitutedOut.push(out);
+      if (!match.playerRoster.some((player) => player.id === on.id)) {
+        match.playerRoster.push(on);
+      }
+      this.subsUsed++;
     }
 
-    // A man short: a forward drops back so the gap is up front.
-    const forwards: PlayerPosition[] = ["ST", "LW", "RW"];
-    for (const gap of [...open]) {
-      if (!DEFENSIVE.includes(gap) && gap !== "CM") continue;
-      const up = players.filter((player) => forwards.includes(result.get(player.id)!));
-      if (up.length < 2) break;
-      const donor = up.sort((a, b) => rating(b, gap) - rating(a, gap))[0]!;
-      open.splice(open.indexOf(gap), 1, result.get(donor.id)!);
-      result.set(donor.id, gap);
-    }
-
-    return result;
+    this.replaceTeam(match, { ...team, formation, players: positioned, tactics });
+    // Mid-half, players run to their new roles. Only the break resets them.
+    if (match.status === "HALF_TIME") this.lineUp(match);
+    return { ok: true };
   }
 
-  private substitute(match: MatchState, offId: string, onId: string): ActionResult {
-    if (!this.isStoppage(match)) return { ok: false, reason: "Ball is in play" };
-    if (this.subsUsed >= MAX_SUBS) return { ok: false, reason: "No substitutions left" };
+  private lineUp(match: MatchState): void {
+    const { team, state, direction } = this.sides(match);
 
-    const { team, state } = this.sides(match);
-    const index = team.players.findIndex((p) => p.id === offId);
-    const out = team.players[index];
-    const incoming = this.bench.find((p) => p.id === onId);
-    const outState = state.playerStates[offId];
-    if (!out || !outState) return { ok: false, reason: "Player is not on the pitch" };
-    if (!incoming) {
-      return {
-        ok: false,
-        reason: this.substitutedOut.some((p) => p.id === onId)
-          ? "A substituted player cannot re-enter"
-          : "Player is not on the bench",
-      };
+    for (const player of team.players) {
+      const playerState = state.playerStates[player.id];
+      if (!playerState || playerState.sentOff) continue;
+
+      const slots = team.formation.slots.filter((slot) => slot.position === player.position);
+      const peers = team.players.filter((candidate) => candidate.position === player.position);
+      const slot = slots[peers.indexOf(player)] ?? slots[0];
+      if (!slot) continue;
+
+      playerState.position = PitchService.transformPosition(
+        FormationCoordinatesService.toPitch(slot.defensivePosition),
+        direction,
+      );
+      playerState.targetPosition = null;
+      playerState.velocity = { x: 0, y: 0 };
+      playerState.currentSpeed = 0;
+      playerState.isMoving = false;
     }
-    if (outState.sentOff) return { ok: false, reason: "Player was sent off" };
-    if ((out.position === "GK") !== ((incoming.naturalPosition ?? incoming.position) === "GK")) {
-      return { ok: false, reason: "A keeper can only replace a keeper" };
-    }
-
-    MatchRatingService.freezePlayer(match, offId);
-    const player = { ...incoming, position: out.position };
-    state.playerStates[player.id] = PlayerService.createPlayerState(player, { ...outState.position });
-    outState.sentOff = true;
-    outState.targetPosition = null;
-    outState.velocity = { x: 0, y: 0 };
-    match.statistics.players[player.id] = createPlayerStatistics();
-
-    const players = [...team.players];
-    players[index] = player;
-    const tactics = { ...team.tactics };
-    for (const key of ["setPieceTakerId", "penaltyTakerId", "freeKickTakerId", "cornerTakerId"] as const) {
-      if (tactics[key] === offId) tactics[key] = player.id;
-    }
-    this.replaceTeam(match, { ...team, players, tactics });
-    match.events.push({
-      type: "SUBSTITUTION",
-      tick: match.tick,
-      minute: match.clock.minute,
-      second: match.clock.second,
-      teamId: team.id,
-      playerOffId: out.id,
-      playerOnId: player.id,
-    });
-
-    if (match.restart?.takerId === offId) delete match.restart.takerId;
-    if (match.restart?.receiverIds?.includes(offId)) delete match.restart.receiverIds;
-
-    this.bench = this.bench.filter((p) => p.id !== onId);
-    this.substitutedOut.push({ ...out, naturalPosition: out.position });
-    this.subsUsed++;
-    return { ok: true };
   }
 
   private replaceTeam(match: MatchState, team: Team): void {
     if (this.side === "home") match.homeTeam = team;
     else match.awayTeam = team;
   }
-} 
+}

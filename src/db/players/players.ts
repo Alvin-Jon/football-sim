@@ -7,6 +7,7 @@ type PlayerSeed = Omit<Player, "attributes"> & {
   attributes: Omit<
     PlayerAttributes,
     | "condition"
+    | "fatigue"
     | "matchFitness"
     | "injuryProneness"
     | "heading"
@@ -24,6 +25,7 @@ function deriveAttributes(
   return {
     ...attributes,
     condition: 100,
+    fatigue: 0,
     matchFitness: 100,
     injuryProneness: rating(21 - attributes.stamina),
     heading: rating(

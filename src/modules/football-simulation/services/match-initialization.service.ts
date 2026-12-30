@@ -18,6 +18,15 @@ import type { Player } from "../types/player.types.js";
 
 const AWAY_PENALTY = 0.9;
 
+const cloneTeam = (team: Team): Team => ({
+  ...team,
+  players: team.players.map((player) => ({
+    ...player,
+    attributes: { ...player.attributes },
+    traits: [...player.traits],
+  })),
+});
+
 const withAwayNerves = (team: Team): Team => ({
   ...team,
   players: team.players.map((player) => ({
@@ -190,8 +199,9 @@ export class MatchInitializationService {
       throw new Error("A team cannot play against itself");
     }
 
+    const matchHomeTeam = cloneTeam(homeTeam);
     const matchAwayTeam = neutralVenue
-      ? awayTeam
+      ? cloneTeam(awayTeam)
       : withAwayNerves(awayTeam);
 
     const homeDirection: PlayingDirection = "LEFT_TO_RIGHT";
@@ -202,7 +212,7 @@ export class MatchInitializationService {
         away: createTeamStatistics(),
 
         players: Object.fromEntries(
-          [...homeTeam.players, ...matchAwayTeam.players].map((player) => [
+          [...matchHomeTeam.players, ...matchAwayTeam.players].map((player) => [
             player.id,
             createPlayerStatistics(),
           ]),
@@ -212,11 +222,12 @@ export class MatchInitializationService {
     return {
       id,
 
-      homeTeam,
+      homeTeam: matchHomeTeam,
       awayTeam: matchAwayTeam,
+      playerRoster: [...matchHomeTeam.players, ...matchAwayTeam.players],
 
       homeTeamState: this.createTeamState(
-        homeTeam,
+        matchHomeTeam,
         homeDirection,
       ),
 

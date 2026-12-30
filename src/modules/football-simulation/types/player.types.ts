@@ -29,8 +29,9 @@ export interface PlayerAttributes {
   strength: number;
   agility: number;
   jumping: number; // Aerial reach and contest strength
-  condition: number; // new
-  matchFitness: number; // new
+  condition: number; // match-start stamina percentage (0-100)
+  fatigue: number; // accumulated physical exhaustion (0-100)
+  matchFitness: number; // 100
   injuryProneness: number; // new
   
   // Technical

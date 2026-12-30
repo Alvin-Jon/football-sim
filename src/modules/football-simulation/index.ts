@@ -9,6 +9,7 @@ export * from "./types/formation.types.js";
 export * from "./services/player.service.js";
 export * from "./services/player-movement.service.js";
 export * from "./services/player-stamina.service.js";
+export * from "./services/player-conditioning.service.js";
 
 export * from "./types/team-state.types.js";
 

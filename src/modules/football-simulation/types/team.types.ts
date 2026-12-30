@@ -49,6 +49,7 @@ export interface TeamTactics {
 export interface Team {
   id: string;
   name: string;
+  squadName?: string;
   color: string;
   players: Player[];
 

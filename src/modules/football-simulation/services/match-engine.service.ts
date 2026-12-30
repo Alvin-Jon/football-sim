@@ -5,6 +5,7 @@ import { MatchActionService } from "./match-action.service.js";
 import { MatchStatisticsService } from "./match-statistics.service.js";
 import { RefereeService } from "./referee.service.js";
 import { PlayerTraitService } from "./player-traits.service.js";
+import { PlayerConditioningService } from "./player-conditioning.service.js";
 
 import type {
   MatchState,
@@ -158,10 +159,19 @@ export class MatchEngineService {
       throw new Error("Match is not at full time");
     }
 
-    return {
+    const finishedMatch: MatchState = {
       ...match,
       status: "FINISHED",
     };
+    PlayerConditioningService.postMatchConditioning(
+      finishedMatch.playerRoster,
+      {
+        ...finishedMatch.homeTeamState.playerStates,
+        ...finishedMatch.awayTeamState.playerStates,
+      },
+      finishedMatch.statistics.players,
+    );
+    return finishedMatch;
   }
 
   tick(match: MatchState): MatchState {

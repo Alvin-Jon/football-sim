@@ -101,3 +101,5 @@ Proximity-only take-ons add a small rating impact: +0.05 to the duel component f
 - [Passing](src/modules/football-simulation/services/passing.service.ts) · [receiving](src/modules/football-simulation/services/receiving.service.ts) · [shooting](src/modules/football-simulation/services/shooting.service.ts)
 - [Duels](src/modules/football-simulation/services/tackle-duel.service.ts) · [interceptions](src/modules/football-simulation/services/interception.service.ts) · [aerial contests](src/modules/football-simulation/services/aerial-duel.service.ts)
 - [Goalkeeper decisions](src/modules/football-simulation/services/goalkeeper-decision.service.ts) · [saves](src/modules/football-simulation/services/goalkeeper-save.service.ts)
+
+

@@ -12,6 +12,7 @@
     "goal-pass-counter": "tsx src/scripts/goal-pass-counter.ts",
     "season": "tsx src/scripts/simulate-season.ts",
     "horizon-cup": "tsx src/scripts/simulate-horizon-cup.ts",
+    "reset:conditioning": "tsx src/db/real_players/reset-conditioning.ts",
     "import:players": "tsx src/db/real_players/import-players.ts src/db/real_players/FC26_20250921.csv src/db/real_players/players.json"
   },
   "keywords": [],

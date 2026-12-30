@@ -58,6 +58,7 @@ export function createAttributes(
     agility: skill(),
     jumping: skill(),
     condition: 100,
+    fatigue: 0,
     matchFitness: 100,
     injuryProneness: skill(),
     passing: skill(),

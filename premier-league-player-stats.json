@@ -1,0 +1,5472 @@
+[
+  {
+    "playerId": "246669",
+    "playerName": "B. Saka",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3018.716666665154,
+    "overall": 88
+  },
+  {
+    "playerId": "231936",
+    "playerName": "B. White",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 30,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 2994.6399999982964,
+    "overall": 83
+  },
+  {
+    "playerId": "210697",
+    "playerName": "C. Nørgaard",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 166.6566666666428,
+    "overall": 80
+  },
+  {
+    "playerId": "234378",
+    "playerName": "D. Rice",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3131.6799999983846,
+    "overall": 87
+  },
+  {
+    "playerId": "220901",
+    "playerName": "David Raya",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3852.999999997727,
+    "overall": 87
+  },
+  {
+    "playerId": "235794",
+    "playerName": "E. Eze",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 15,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 1487.6933333325762,
+    "overall": 83
+  },
+  {
+    "playerId": "271807",
+    "playerName": "E. Nwaneri",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 76
+  },
+  {
+    "playerId": "232580",
+    "playerName": "Gabriel",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3852.999999997727,
+    "overall": 88
+  },
+  {
+    "playerId": "230666",
+    "playerName": "Gabriel Jesus",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 80
+  },
+  {
+    "playerId": "251566",
+    "playerName": "Gabriel Martinelli",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 5,
+    "benchStarts": 11,
+    "totalMinutesPlayed": 697.529999999705,
+    "overall": 81
+  },
+  {
+    "playerId": "251805",
+    "playerName": "J. Timber",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 22,
+    "benchStarts": 11,
+    "totalMinutesPlayed": 2476.5566666653654,
+    "overall": 82
+  },
+  {
+    "playerId": "235790",
+    "playerName": "K. Havertz",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 8,
+    "totalMinutesPlayed": 141.4366666666441,
+    "overall": 82
+  },
+  {
+    "playerId": "206585",
+    "playerName": "Kepa",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 79
+  },
+  {
+    "playerId": "207421",
+    "playerName": "L. Trossard",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 30,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2864.0966666650515,
+    "overall": 83
+  },
+  {
+    "playerId": "278773",
+    "playerName": "M. Lewis-Skelly",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 78
+  },
+  {
+    "playerId": "222665",
+    "playerName": "M. Ødegaard",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 28,
+    "benchStarts": 8,
+    "totalMinutesPlayed": 2832.6233333317546,
+    "overall": 87
+  },
+  {
+    "playerId": "225193",
+    "playerName": "Mikel Merino",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 26,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 2641.946666665141,
+    "overall": 83
+  },
+  {
+    "playerId": "264846",
+    "playerName": "Mosquera",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 77
+  },
+  {
+    "playerId": "254796",
+    "playerName": "N. Madueke",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 27,
+    "totalMinutesPlayed": 834.2833333332173,
+    "overall": 80
+  },
+  {
+    "playerId": "256197",
+    "playerName": "P. Hincapié",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 24,
+    "benchStarts": 8,
+    "totalMinutesPlayed": 2430.3599999987186,
+    "overall": 83
+  },
+  {
+    "playerId": "257711",
+    "playerName": "R. Calafiori",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 78
+  },
+  {
+    "playerId": "241651",
+    "playerName": "V. Gyökeres",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3788.8999999977855,
+    "overall": 87
+  },
+  {
+    "playerId": "243715",
+    "playerName": "W. Saliba",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3657.443333331239,
+    "overall": 87
+  },
+  {
+    "playerId": "248148",
+    "playerName": "Zubimendi",
+    "teamId": "ARSENAL",
+    "teamName": "Arsenal",
+    "starts": 10,
+    "benchStarts": 22,
+    "totalMinutesPlayed": 1512.436666666108,
+    "overall": 83
+  },
+  {
+    "playerId": "257057",
+    "playerName": "A. Onana",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 13,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 1266.9133333326536,
+    "overall": 79
+  },
+  {
+    "playerId": "275468",
+    "playerName": "Andrés García",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "80816",
+    "playerName": "B. Burrowes",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 65
+  },
+  {
+    "playerId": "236987",
+    "playerName": "B. Kamara",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3756.623333331148,
+    "overall": 83
+  },
+  {
+    "playerId": "231447",
+    "playerName": "D. Malen",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 22,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 1972.509999998943,
+    "overall": 79
+  },
+  {
+    "playerId": "226162",
+    "playerName": "E. Buendía",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 1.576666666666676,
+    "overall": 77
+  },
+  {
+    "playerId": "258444",
+    "playerName": "E. Guessand",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 28,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 2958.1233333316495,
+    "overall": 79
+  },
+  {
+    "playerId": "227678",
+    "playerName": "E. Konsa",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3448.5399999980955,
+    "overall": 82
+  },
+  {
+    "playerId": "202811",
+    "playerName": "E. Martínez",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3841.999999997737,
+    "overall": 85
+  },
+  {
+    "playerId": "246174",
+    "playerName": "H. Elliott",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 0,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 201.38999999997714,
+    "overall": 78
+  },
+  {
+    "playerId": "248465",
+    "playerName": "I. Maatsen",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 8,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 1045.5933333327905,
+    "overall": 79
+  },
+  {
+    "playerId": "210881",
+    "playerName": "J. McGinn",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 25,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 2485.803333331941,
+    "overall": 81
+  },
+  {
+    "playerId": "233049",
+    "playerName": "J. Sancho",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 3,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 358.5433333331371,
+    "overall": 80
+  },
+  {
+    "playerId": "264209",
+    "playerName": "L. Bogarde",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "200458",
+    "playerName": "L. Digne",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 27,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2437.793333331993,
+    "overall": 80
+  },
+  {
+    "playerId": "200110",
+    "playerName": "M. Bizot",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 78
+  },
+  {
+    "playerId": "227174",
+    "playerName": "M. Cash",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 35,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3539.999999997915,
+    "overall": 79
+  },
+  {
+    "playerId": "260247",
+    "playerName": "M. Rogers",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 26,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 2471.196666665394,
+    "overall": 82
+  },
+  {
+    "playerId": "221697",
+    "playerName": "O. Watkins",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3784.496666664456,
+    "overall": 84
+  },
+  {
+    "playerId": "241464",
+    "playerName": "Pau Torres",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 32,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 3253.866666664856,
+    "overall": 80
+  },
+  {
+    "playerId": "199189",
+    "playerName": "R. Barkley",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 0,
+    "benchStarts": 22,
+    "totalMinutesPlayed": 342.4866666666546,
+    "overall": 77
+  },
+  {
+    "playerId": "212419",
+    "playerName": "T. Mings",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 9,
+    "benchStarts": 15,
+    "totalMinutesPlayed": 1283.5933333327678,
+    "overall": 78
+  },
+  {
+    "playerId": "221660",
+    "playerName": "V. Lindelöf",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "216393",
+    "playerName": "Y. Tielemans",
+    "teamId": "ASTON_VILLA",
+    "teamName": "Aston Villa",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3810.949999997765,
+    "overall": 85
+  },
+  {
+    "playerId": "255223",
+    "playerName": "A. Adli",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 27,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 2304.409999998982,
+    "overall": 78
+  },
+  {
+    "playerId": "261299",
+    "playerName": "A. Scott",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 34,
+    "totalMinutesPlayed": 1000.8933333333327,
+    "overall": 74
+  },
+  {
+    "playerId": "241236",
+    "playerName": "A. Semenyo",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 35,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2799.239999998597,
+    "overall": 80
+  },
+  {
+    "playerId": "190885",
+    "playerName": "A. Smith",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "256769",
+    "playerName": "A. Truffert",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3729.846666664506,
+    "overall": 77
+  },
+  {
+    "playerId": "278928",
+    "playerName": "Álex Jiménez",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 105.15333333330267,
+    "overall": 71
+  },
+  {
+    "playerId": "246565",
+    "playerName": "B. Diakité",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3834.9999999977435,
+    "overall": 79
+  },
+  {
+    "playerId": "266815",
+    "playerName": "B. Gannon-Doak",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "72026",
+    "playerName": "C. McKenna",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 57
+  },
+  {
+    "playerId": "220196",
+    "playerName": "D. Brooks",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 25,
+    "totalMinutesPlayed": 761.9566666665722,
+    "overall": 75
+  },
+  {
+    "playerId": "269626",
+    "playerName": "Đ. Petrović",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3834.9999999977435,
+    "overall": 80
+  },
+  {
+    "playerId": "277909",
+    "playerName": "E. Kroupi",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 11,
+    "totalMinutesPlayed": 345.83333333330626,
+    "overall": 74
+  },
+  {
+    "playerId": "223197",
+    "playerName": "E. Ünal",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 22,
+    "benchStarts": 13,
+    "totalMinutesPlayed": 2374.866666665467,
+    "overall": 77
+  },
+  {
+    "playerId": "256612",
+    "playerName": "Evanilson",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3344.046666664845,
+    "overall": 80
+  },
+  {
+    "playerId": "247678",
+    "playerName": "J. Araujo",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 3,
+    "benchStarts": 16,
+    "totalMinutesPlayed": 608.0966666664577,
+    "overall": 74
+  },
+  {
+    "playerId": "248492",
+    "playerName": "J. Hill",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "236920",
+    "playerName": "J. Kluivert",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 25,
+    "benchStarts": 13,
+    "totalMinutesPlayed": 1929.7899999992628,
+    "overall": 79
+  },
+  {
+    "playerId": "269796",
+    "playerName": "J. Soler",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "224294",
+    "playerName": "L. Cook",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3500.243333331382,
+    "overall": 79
+  },
+  {
+    "playerId": "271756",
+    "playerName": "M. Akinmboni",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 55
+  },
+  {
+    "playerId": "236506",
+    "playerName": "M. Senesi",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3834.9999999977435,
+    "overall": 78
+  },
+  {
+    "playerId": "237477",
+    "playerName": "M. Tavernier",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 20,
+    "benchStarts": 17,
+    "totalMinutesPlayed": 2453.979999998893,
+    "overall": 76
+  },
+  {
+    "playerId": "271235",
+    "playerName": "O. Bevan",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 62
+  },
+  {
+    "playerId": "213884",
+    "playerName": "R. Christie",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 26,
+    "benchStarts": 12,
+    "totalMinutesPlayed": 2691.6533333320135,
+    "overall": 79
+  },
+  {
+    "playerId": "232999",
+    "playerName": "T. Adams",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 32,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 2651.909999998802,
+    "overall": 79
+  },
+  {
+    "playerId": "81319",
+    "playerName": "V. Milosavljević",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "243048",
+    "playerName": "W. Dennis",
+    "teamId": "BOURNEMOUTH",
+    "teamName": "Bournemouth",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 67
+  },
+  {
+    "playerId": "248808",
+    "playerName": "A. Hickey",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 3,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 259.80666666654184,
+    "overall": 74
+  },
+  {
+    "playerId": "263640",
+    "playerName": "A. Milambo",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 0.2033333333333331,
+    "overall": 73
+  },
+  {
+    "playerId": "278146",
+    "playerName": "B. Arthur",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 62
+  },
+  {
+    "playerId": "240913",
+    "playerName": "C. Kelleher",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3842.9999999977363,
+    "overall": 79
+  },
+  {
+    "playerId": "265552",
+    "playerName": "D. Ouattara",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 33,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 3366.4233333314037,
+    "overall": 77
+  },
+  {
+    "playerId": "236663",
+    "playerName": "E. Balcombe",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 63
+  },
+  {
+    "playerId": "238717",
+    "playerName": "E. Pinnock",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 29,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 3094.0433333315573,
+    "overall": 77
+  },
+  {
+    "playerId": "239529",
+    "playerName": "F. Onyeka",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 14,
+    "totalMinutesPlayed": 428.19999999992075,
+    "overall": 74
+  },
+  {
+    "playerId": "256725",
+    "playerName": "Fábio Carvalho",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 18,
+    "totalMinutesPlayed": 549.7933333332478,
+    "overall": 74
+  },
+  {
+    "playerId": "74759",
+    "playerName": "Gustavo Nunes",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 65
+  },
+  {
+    "playerId": "264133",
+    "playerName": "H. Valdimarsson",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "275771",
+    "playerName": "Igor Thiago",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 37,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 3744.0366666644927,
+    "overall": 75
+  },
+  {
+    "playerId": "73253",
+    "playerName": "J. Eyestone",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 58
+  },
+  {
+    "playerId": "183711",
+    "playerName": "J. Henderson",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 34,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2889.5999999984756,
+    "overall": 79
+  },
+  {
+    "playerId": "224258",
+    "playerName": "K. Ajer",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 15,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 1612.0299999991094,
+    "overall": 75
+  },
+  {
+    "playerId": "243606",
+    "playerName": "K. Lewis-Potter",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 28,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 2802.5799999984247,
+    "overall": 76
+  },
+  {
+    "playerId": "260926",
+    "playerName": "K. Schade",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 6,
+    "benchStarts": 10,
+    "totalMinutesPlayed": 687.4199999997493,
+    "overall": 78
+  },
+  {
+    "playerId": "256488",
+    "playerName": "M. Cox",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 65
+  },
+  {
+    "playerId": "241508",
+    "playerName": "M. Damsgaard",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3179.843333331675,
+    "overall": 80
+  },
+  {
+    "playerId": "229723",
+    "playerName": "M. Jensen",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 36,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 3605.3499999979526,
+    "overall": 77
+  },
+  {
+    "playerId": "277869",
+    "playerName": "M. Kayode",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 11.8966666666669,
+    "overall": 73
+  },
+  {
+    "playerId": "263582",
+    "playerName": "M. Peart-Harris",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 67
+  },
+  {
+    "playerId": "248484",
+    "playerName": "N. Collins",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3842.9999999977363,
+    "overall": 79
+  },
+  {
+    "playerId": "243849",
+    "playerName": "P. Maghoma",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 66
+  },
+  {
+    "playerId": "278919",
+    "playerName": "R. Donovan",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 61
+  },
+  {
+    "playerId": "224494",
+    "playerName": "R. Henry",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 10,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 983.7766666661519,
+    "overall": 76
+  },
+  {
+    "playerId": "231448",
+    "playerName": "R. Nelson",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 6,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 784.7299999996499,
+    "overall": 75
+  },
+  {
+    "playerId": "242453",
+    "playerName": "S. van den Berg",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 29,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2701.8566666651504,
+    "overall": 77
+  },
+  {
+    "playerId": "235167",
+    "playerName": "V. Janelt",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3842.9999999977363,
+    "overall": 76
+  },
+  {
+    "playerId": "277705",
+    "playerName": "Y. Konak",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 62
+  },
+  {
+    "playerId": "270608",
+    "playerName": "Y. Yarmoliuk",
+    "teamId": "BRENTFORD",
+    "teamName": "Brentford",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "207616",
+    "playerName": "A. Webster",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 9.839999999999911,
+    "overall": 75
+  },
+  {
+    "playerId": "272612",
+    "playerName": "B. Gruda",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 4,
+    "benchStarts": 30,
+    "totalMinutesPlayed": 1338.149999999718,
+    "overall": 74
+  },
+  {
+    "playerId": "258498",
+    "playerName": "B. Verbruggen",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3859.9999999977204,
+    "overall": 78
+  },
+  {
+    "playerId": "272500",
+    "playerName": "C. Baleba",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3404.0666666648026,
+    "overall": 81
+  },
+  {
+    "playerId": "73885",
+    "playerName": "C. Kostoulas",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 2,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 205.99999999987762,
+    "overall": 72
+  },
+  {
+    "playerId": "269181",
+    "playerName": "D. Coppola",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 74
+  },
+  {
+    "playerId": "269278",
+    "playerName": "D. Gómez",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 151.36666666665826,
+    "overall": 73
+  },
+  {
+    "playerId": "186146",
+    "playerName": "D. Welbeck",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3859.9999999977204,
+    "overall": 78
+  },
+  {
+    "playerId": "235152",
+    "playerName": "F. Kadıoğlu",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 28,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 2925.4499999984405,
+    "overall": 79
+  },
+  {
+    "playerId": "245637",
+    "playerName": "G. Rutter",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 32,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 2460.519999998896,
+    "overall": 77
+  },
+  {
+    "playerId": "277283",
+    "playerName": "J. Hinshelwood",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 31,
+    "totalMinutesPlayed": 970.016666666522,
+    "overall": 75
+  },
+  {
+    "playerId": "138412",
+    "playerName": "J. Milner",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "188836",
+    "playerName": "J. Steele",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "258908",
+    "playerName": "J. van Hecke",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3705.9966666645278,
+    "overall": 80
+  },
+  {
+    "playerId": "208004",
+    "playerName": "J. Veltman",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 14,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 1593.8699999991723,
+    "overall": 78
+  },
+  {
+    "playerId": "255565",
+    "playerName": "K. Mitoma",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3509.31999999804,
+    "overall": 82
+  },
+  {
+    "playerId": "199915",
+    "playerName": "L. Dunk",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 1,
+    "benchStarts": 10,
+    "totalMinutesPlayed": 340.98333333325263,
+    "overall": 77
+  },
+  {
+    "playerId": "251479",
+    "playerName": "M. De Cuyper",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3255.506666664938,
+    "overall": 80
+  },
+  {
+    "playerId": "248793",
+    "playerName": "M. Wieffer",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 32,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 2953.389999998427,
+    "overall": 78
+  },
+  {
+    "playerId": "225863",
+    "playerName": "O. Boscagli",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 37,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3663.1799999978675,
+    "overall": 79
+  },
+  {
+    "playerId": "206594",
+    "playerName": "S. March",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 6,
+    "benchStarts": 23,
+    "totalMinutesPlayed": 1250.0999999997127,
+    "overall": 75
+  },
+  {
+    "playerId": "274699",
+    "playerName": "S. Tzimas",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "243588",
+    "playerName": "T. McGill",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 62
+  },
+  {
+    "playerId": "275246",
+    "playerName": "T. Watson",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "257400",
+    "playerName": "Y. Ayari",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 6,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 669.6766666663323,
+    "overall": 75
+  },
+  {
+    "playerId": "271800",
+    "playerName": "Y. Minteh",
+    "teamId": "BRIGHTON",
+    "teamName": "Brighton",
+    "starts": 28,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 2332.5666666656766,
+    "overall": 77
+  },
+  {
+    "playerId": "186905",
+    "playerName": "A. Barnes",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "256268",
+    "playerName": "A. Broja",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "231485",
+    "playerName": "A. Tuanzebe",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "272777",
+    "playerName": "B. Humphreys",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 141.00666666663673,
+    "overall": 73
+  },
+  {
+    "playerId": "225147",
+    "playerName": "C. Roberts",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 4,
+    "benchStarts": 13,
+    "totalMinutesPlayed": 735.8866666664105,
+    "overall": 75
+  },
+  {
+    "playerId": "273927",
+    "playerName": "E. Agyei",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 63
+  },
+  {
+    "playerId": "234569",
+    "playerName": "Florentino",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3798.65333333111,
+    "overall": 80
+  },
+  {
+    "playerId": "237440",
+    "playerName": "H. Delcroix",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "252316",
+    "playerName": "H. Ekdal",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "258171",
+    "playerName": "Hannibal",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 18,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 1990.5666666655422,
+    "overall": 74
+  },
+  {
+    "playerId": "243669",
+    "playerName": "J. Anthony",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 18,
+    "benchStarts": 17,
+    "totalMinutesPlayed": 2284.776666665662,
+    "overall": 74
+  },
+  {
+    "playerId": "272983",
+    "playerName": "J. Banel",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "242660",
+    "playerName": "J. Beyer",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 26,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2475.3866666652593,
+    "overall": 74
+  },
+  {
+    "playerId": "228151",
+    "playerName": "J. Cullen",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 34,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3257.8099999981396,
+    "overall": 76
+  },
+  {
+    "playerId": "227503",
+    "playerName": "J. Larsen",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 18,
+    "benchStarts": 15,
+    "totalMinutesPlayed": 2060.35999999902,
+    "overall": 74
+  },
+  {
+    "playerId": "217826",
+    "playerName": "J. Laurent",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 2,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 254.39666666655037,
+    "overall": 73
+  },
+  {
+    "playerId": "230708",
+    "playerName": "J. Worrall",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "188377",
+    "playerName": "K. Walker",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3400.7433333314725,
+    "overall": 79
+  },
+  {
+    "playerId": "241173",
+    "playerName": "L. Foster",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 1,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 101.99999999993972,
+    "overall": 72
+  },
+  {
+    "playerId": "264880",
+    "playerName": "L. Tchaouna",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 69
+  },
+  {
+    "playerId": "257084",
+    "playerName": "L. Ugochukwu",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2.210000000000024,
+    "overall": 73
+  },
+  {
+    "playerId": "277068",
+    "playerName": "Lucas Pires",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 163.40999999996862,
+    "overall": 74
+  },
+  {
+    "playerId": "220407",
+    "playerName": "M. Dúbravka",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3830.999999997747,
+    "overall": 77
+  },
+  {
+    "playerId": "235619",
+    "playerName": "M. Edwards",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 32,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 2842.363333331884,
+    "overall": 76
+  },
+  {
+    "playerId": "262042",
+    "playerName": "M. Estève",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3830.999999997747,
+    "overall": 76
+  },
+  {
+    "playerId": "253150",
+    "playerName": "M. Trésor",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 13,
+    "totalMinutesPlayed": 199.84333333332287,
+    "overall": 73
+  },
+  {
+    "playerId": "269096",
+    "playerName": "M. Weiß",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "262794",
+    "playerName": "O. Sonne",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "271121",
+    "playerName": "Q. Hartman",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3666.61333333123,
+    "overall": 77
+  },
+  {
+    "playerId": "202617",
+    "playerName": "V. Hladký",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 69
+  },
+  {
+    "playerId": "262642",
+    "playerName": "Z. Amdouni",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3575.3733333313135,
+    "overall": 75
+  },
+  {
+    "playerId": "239373",
+    "playerName": "Z. Flemming",
+    "teamId": "BURNLEY",
+    "teamName": "Burnley",
+    "starts": 37,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3527.5999999979913,
+    "overall": 73
+  },
+  {
+    "playerId": "229942",
+    "playerName": "A. Disasi",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 77
+  },
+  {
+    "playerId": "268438",
+    "playerName": "A. Garnacho",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 77
+  },
+  {
+    "playerId": "273018",
+    "playerName": "Andrey Santos",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 36,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 2759.069999998692,
+    "overall": 80
+  },
+  {
+    "playerId": "242578",
+    "playerName": "B. Badiashile",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 76
+  },
+  {
+    "playerId": "257534",
+    "playerName": "C. Palmer",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3254.6999999982727,
+    "overall": 87
+  },
+  {
+    "playerId": "261530",
+    "playerName": "Dário Essugo",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "247090",
+    "playerName": "E. Fernández",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3375.28666666483,
+    "overall": 84
+  },
+  {
+    "playerId": "76687",
+    "playerName": "Estêvão",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 14,
+    "totalMinutesPlayed": 486.6833333332027,
+    "overall": 78
+  },
+  {
+    "playerId": "269495",
+    "playerName": "F. Buonanotte",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "258485",
+    "playerName": "F. Jörgensen",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 77
+  },
+  {
+    "playerId": "248158",
+    "playerName": "G. Slonina",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "71651",
+    "playerName": "J. Acheampong",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "266032",
+    "playerName": "J. Gittens",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 7.033333333333064,
+    "overall": 78
+  },
+  {
+    "playerId": "272978",
+    "playerName": "J. Hato",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 23,
+    "totalMinutesPlayed": 499.48999999998176,
+    "overall": 78
+  },
+  {
+    "playerId": "252042",
+    "playerName": "João Pedro",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 30,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 3056.9199999982898,
+    "overall": 79
+  },
+  {
+    "playerId": "262859",
+    "playerName": "L. Colwill",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 34,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3355.6966666647168,
+    "overall": 80
+  },
+  {
+    "playerId": "259031",
+    "playerName": "L. Delap",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 23,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 2332.0799999987426,
+    "overall": 78
+  },
+  {
+    "playerId": "256079",
+    "playerName": "M. Caicedo",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3780.169999997793,
+    "overall": 87
+  },
+  {
+    "playerId": "259307",
+    "playerName": "M. Gusto",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 6,
+    "benchStarts": 26,
+    "totalMinutesPlayed": 1186.3199999996195,
+    "overall": 79
+  },
+  {
+    "playerId": "239231",
+    "playerName": "Marc Cucurella",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3328.5099999982053,
+    "overall": 84
+  },
+  {
+    "playerId": "278813",
+    "playerName": "Marc Guiu",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "238616",
+    "playerName": "Pedro Neto",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 23,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 2353.616666665332,
+    "overall": 80
+  },
+  {
+    "playerId": "238074",
+    "playerName": "R. James",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 32,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2641.6799999986697,
+    "overall": 81
+  },
+  {
+    "playerId": "263620",
+    "playerName": "R. Lavia",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 37,
+    "totalMinutesPlayed": 1126.9899999999616,
+    "overall": 78
+  },
+  {
+    "playerId": "202652",
+    "playerName": "R. Sterling",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 2,
+    "benchStarts": 14,
+    "totalMinutesPlayed": 435.4499999998978,
+    "overall": 78
+  },
+  {
+    "playerId": "228789",
+    "playerName": "Robert Sánchez",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3827.99999999775,
+    "overall": 78
+  },
+  {
+    "playerId": "222104",
+    "playerName": "T. Adarabioyo",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 2,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 237.48666666654813,
+    "overall": 78
+  },
+  {
+    "playerId": "230918",
+    "playerName": "T. Chalobah",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 26,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2509.4266666652525,
+    "overall": 79
+  },
+  {
+    "playerId": "71998",
+    "playerName": "T. George",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "248695",
+    "playerName": "W. Fofana",
+    "teamId": "CHELSEA",
+    "teamName": "Chelsea",
+    "starts": 14,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 1553.3899999991124,
+    "overall": 79
+  },
+  {
+    "playerId": "259240",
+    "playerName": "A. Wharton",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 37,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 3102.2799999983827,
+    "overall": 79
+  },
+  {
+    "playerId": "243388",
+    "playerName": "B. Sosa",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 228.07666666662547,
+    "overall": 73
+  },
+  {
+    "playerId": "242619",
+    "playerName": "C. Doucouré",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 3,
+    "benchStarts": 19,
+    "totalMinutesPlayed": 830.0133333330785,
+    "overall": 77
+  },
+  {
+    "playerId": "73896",
+    "playerName": "C. Kporha",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 62
+  },
+  {
+    "playerId": "258490",
+    "playerName": "C. Riad",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 34.000000000001556,
+    "overall": 72
+  },
+  {
+    "playerId": "250954",
+    "playerName": "C. Richards",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 336.846666666607,
+    "overall": 77
+  },
+  {
+    "playerId": "73374",
+    "playerName": "C. Uche",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 24,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 2542.693333331988,
+    "overall": 76
+  },
+  {
+    "playerId": "233306",
+    "playerName": "D. Henderson",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3854.9999999977254,
+    "overall": 81
+  },
+  {
+    "playerId": "232730",
+    "playerName": "D. Kamada",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 25,
+    "benchStarts": 10,
+    "totalMinutesPlayed": 2160.156666665703,
+    "overall": 77
+  },
+  {
+    "playerId": "237646",
+    "playerName": "D. Muñoz",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3854.9999999977254,
+    "overall": 81
+  },
+  {
+    "playerId": "236988",
+    "playerName": "E. Nketiah",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 16,
+    "totalMinutesPlayed": 492.8333333332567,
+    "overall": 74
+  },
+  {
+    "playerId": "235353",
+    "playerName": "I. Sarr",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2870.926666665289,
+    "overall": 79
+  },
+  {
+    "playerId": "74133",
+    "playerName": "J. Canvot",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "73895",
+    "playerName": "J. Devenny",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 34,
+    "totalMinutesPlayed": 1127.2499999998447,
+    "overall": 71
+  },
+  {
+    "playerId": "213991",
+    "playerName": "J. Lerma",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 19,
+    "benchStarts": 8,
+    "totalMinutesPlayed": 1882.1099999990274,
+    "overall": 77
+  },
+  {
+    "playerId": "236461",
+    "playerName": "J. Mateta",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3348.8433333315197,
+    "overall": 82
+  },
+  {
+    "playerId": "241159",
+    "playerName": "M. Guéhi",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3590.6699999979664,
+    "overall": 82
+  },
+  {
+    "playerId": "244067",
+    "playerName": "M. Lacroix",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3748.483333331156,
+    "overall": 79
+  },
+  {
+    "playerId": "259205",
+    "playerName": "N. Ahamada",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "190456",
+    "playerName": "N. Clyne",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "273616",
+    "playerName": "R. Esse",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "203824",
+    "playerName": "R. Matthews",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 63
+  },
+  {
+    "playerId": "240947",
+    "playerName": "T. Mitchell",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3626.923333331267,
+    "overall": 78
+  },
+  {
+    "playerId": "215223",
+    "playerName": "W. Benítez",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 79
+  },
+  {
+    "playerId": "206516",
+    "playerName": "W. Hughes",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 20,
+    "benchStarts": 17,
+    "totalMinutesPlayed": 2582.2899999987267,
+    "overall": 77
+  },
+  {
+    "playerId": "259377",
+    "playerName": "Yeremy Pino",
+    "teamId": "CRYSTAL_PALACE",
+    "teamName": "Crystal Palace",
+    "starts": 24,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 2146.653333332257,
+    "overall": 80
+  },
+  {
+    "playerId": "70448",
+    "playerName": "A. Aznou",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 66
+  },
+  {
+    "playerId": "251892",
+    "playerName": "Beto",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 23,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 2297.543333332063,
+    "overall": 76
+  },
+  {
+    "playerId": "256402",
+    "playerName": "C. Alcaraz",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 10,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 1203.7933333327808,
+    "overall": 75
+  },
+  {
+    "playerId": "243282",
+    "playerName": "D. McNeil",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 24,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 2222.1199999989085,
+    "overall": 78
+  },
+  {
+    "playerId": "268631",
+    "playerName": "H. Tyrer",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "193474",
+    "playerName": "I. Gueye",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3588.9599999979678,
+    "overall": 79
+  },
+  {
+    "playerId": "261188",
+    "playerName": "I. Ndiaye",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 24,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 2337.756666665442,
+    "overall": 79
+  },
+  {
+    "playerId": "247649",
+    "playerName": "J. Branthwaite",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3771.243333331135,
+    "overall": 79
+  },
+  {
+    "playerId": "243657",
+    "playerName": "J. Garner",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 14,
+    "benchStarts": 8,
+    "totalMinutesPlayed": 1355.4033333327518,
+    "overall": 76
+  },
+  {
+    "playerId": "206517",
+    "playerName": "J. Grealish",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 29,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 2589.9533333320137,
+    "overall": 80
+  },
+  {
+    "playerId": "253510",
+    "playerName": "J. O'Brien",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3631.0699999979292,
+    "overall": 76
+  },
+  {
+    "playerId": "204935",
+    "playerName": "J. Pickford",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3832.9999999977454,
+    "overall": 84
+  },
+  {
+    "playerId": "202695",
+    "playerName": "J. Tarkowski",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3775.763333331131,
+    "overall": 80
+  },
+  {
+    "playerId": "237386",
+    "playerName": "K. Dewsbury-Hall",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 24,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 2340.7166666653825,
+    "overall": 77
+  },
+  {
+    "playerId": "207599",
+    "playerName": "M. Keane",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 118.99333333334258,
+    "overall": 73
+  },
+  {
+    "playerId": "259714",
+    "playerName": "M. Röhl",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 10,
+    "totalMinutesPlayed": 134.16333333333952,
+    "overall": 74
+  },
+  {
+    "playerId": "232284",
+    "playerName": "M. Travers",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "257896",
+    "playerName": "N. Patterson",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 11,
+    "totalMinutesPlayed": 289.0733333333221,
+    "overall": 71
+  },
+  {
+    "playerId": "180216",
+    "playerName": "S. Coleman",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "276295",
+    "playerName": "T. Barry",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 30,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 2860.19666666508,
+    "overall": 77
+  },
+  {
+    "playerId": "279497",
+    "playerName": "T. Dibling",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 21,
+    "benchStarts": 10,
+    "totalMinutesPlayed": 2274.813333332102,
+    "overall": 74
+  },
+  {
+    "playerId": "266609",
+    "playerName": "T. Iroegbunam",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 424.7633333332277,
+    "overall": 74
+  },
+  {
+    "playerId": "225650",
+    "playerName": "T. King",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "244380",
+    "playerName": "V. Mykolenko",
+    "teamId": "EVERTON",
+    "teamName": "Everton",
+    "starts": 29,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 3065.319999998254,
+    "overall": 78
+  },
+  {
+    "playerId": "213655",
+    "playerName": "A. Iwobi",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3269.556666664926,
+    "overall": 80
+  },
+  {
+    "playerId": "229348",
+    "playerName": "A. Robinson",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3675.5399999978886,
+    "overall": 82
+  },
+  {
+    "playerId": "213956",
+    "playerName": "Adama Traoré",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 81.28333333333515,
+    "overall": 76
+  },
+  {
+    "playerId": "200726",
+    "playerName": "B. Lecomte",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 74
+  },
+  {
+    "playerId": "192563",
+    "playerName": "B. Leno",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3833.9999999977445,
+    "overall": 80
+  },
+  {
+    "playerId": "241436",
+    "playerName": "C. Bassey",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3772.506666664467,
+    "overall": 78
+  },
+  {
+    "playerId": "240273",
+    "playerName": "E. Smith Rowe",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 24,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 2289.593333332079,
+    "overall": 77
+  },
+  {
+    "playerId": "205990",
+    "playerName": "H. Reed",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "220710",
+    "playerName": "H. Wilson",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 31,
+    "totalMinutesPlayed": 943.3566666666192,
+    "overall": 76
+  },
+  {
+    "playerId": "231633",
+    "playerName": "I. Diop",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 182.12666666662042,
+    "overall": 76
+  },
+  {
+    "playerId": "224221",
+    "playerName": "J. Andersen",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3729.943333331172,
+    "overall": 78
+  },
+  {
+    "playerId": "70786",
+    "playerName": "J. King",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "278578",
+    "playerName": "J. Kusi-Asare",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 60
+  },
+  {
+    "playerId": "237522",
+    "playerName": "Jorge Cuenca",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 74
+  },
+  {
+    "playerId": "216266",
+    "playerName": "K. Tete",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 29,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2842.2299999983557,
+    "overall": 77
+  },
+  {
+    "playerId": "70571",
+    "playerName": "Kevin",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 15,
+    "totalMinutesPlayed": 551.3299999999138,
+    "overall": 76
+  },
+  {
+    "playerId": "204838",
+    "playerName": "R. Jiménez",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3713.9866666645203,
+    "overall": 77
+  },
+  {
+    "playerId": "235883",
+    "playerName": "R. Sessegnon",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 158.4599999999858,
+    "overall": 75
+  },
+  {
+    "playerId": "264337",
+    "playerName": "Rodrigo Muniz",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 14,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 1553.0133333324666,
+    "overall": 75
+  },
+  {
+    "playerId": "228092",
+    "playerName": "S. Berge",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3568.63333333132,
+    "overall": 79
+  },
+  {
+    "playerId": "246172",
+    "playerName": "S. Chukwueze",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2805.7399999986815,
+    "overall": 80
+  },
+  {
+    "playerId": "236699",
+    "playerName": "S. Lukić",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3336.969999998197,
+    "overall": 78
+  },
+  {
+    "playerId": "195202",
+    "playerName": "T. Cairney",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 0,
+    "benchStarts": 22,
+    "totalMinutesPlayed": 873.959999999801,
+    "overall": 74
+  },
+  {
+    "playerId": "222501",
+    "playerName": "T. Castagne",
+    "teamId": "FULHAM",
+    "teamName": "Fulham",
+    "starts": 9,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 991.7699999994378,
+    "overall": 76
+  },
+  {
+    "playerId": "203215",
+    "playerName": "A. Cairns",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 63
+  },
+  {
+    "playerId": "257191",
+    "playerName": "A. Stach",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 37,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 3095.446666665052,
+    "overall": 79
+  },
+  {
+    "playerId": "236764",
+    "playerName": "A. Tanaka",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 23,
+    "benchStarts": 12,
+    "totalMinutesPlayed": 2412.826666665467,
+    "overall": 76
+  },
+  {
+    "playerId": "247361",
+    "playerName": "B. Aaronson",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 22,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2048.9199999988514,
+    "overall": 74
+  },
+  {
+    "playerId": "221479",
+    "playerName": "D. Calvert-Lewin",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 2,
+    "benchStarts": 10,
+    "totalMinutesPlayed": 474.37333333318475,
+    "overall": 74
+  },
+  {
+    "playerId": "232104",
+    "playerName": "D. James",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 16,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 1326.723333332701,
+    "overall": 76
+  },
+  {
+    "playerId": "235735",
+    "playerName": "E. Ampadu",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 33,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 3332.093333331405,
+    "overall": 76
+  },
+  {
+    "playerId": "236822",
+    "playerName": "G. Gudmundsson",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3858.9999999977217,
+    "overall": 77
+  },
+  {
+    "playerId": "248384",
+    "playerName": "I. Gruev",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 20,
+    "totalMinutesPlayed": 584.5233333332554,
+    "overall": 74
+  },
+  {
+    "playerId": "242656",
+    "playerName": "I. Meslier",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "244238",
+    "playerName": "J. Bijol",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3776.296666664464,
+    "overall": 77
+  },
+  {
+    "playerId": "244591",
+    "playerName": "J. Bogle",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 37,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3702.0299999978324,
+    "overall": 75
+  },
+  {
+    "playerId": "232080",
+    "playerName": "J. Harrison",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 10,
+    "totalMinutesPlayed": 378.48333333324086,
+    "overall": 74
+  },
+  {
+    "playerId": "231554",
+    "playerName": "J. Justin",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 2,
+    "benchStarts": 16,
+    "totalMinutesPlayed": 674.2866666665324,
+    "overall": 74
+  },
+  {
+    "playerId": "247249",
+    "playerName": "J. Piroe",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 32,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 3200.439999998249,
+    "overall": 75
+  },
+  {
+    "playerId": "229266",
+    "playerName": "J. Rodon",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 12.656666666667018,
+    "overall": 76
+  },
+  {
+    "playerId": "193331",
+    "playerName": "K. Darlow",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "230084",
+    "playerName": "L. Nmecha",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 32,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 3163.3133333315627,
+    "overall": 76
+  },
+  {
+    "playerId": "230670",
+    "playerName": "Lucas Perri",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3858.9999999977217,
+    "overall": 81
+  },
+  {
+    "playerId": "242530",
+    "playerName": "N. Okafor",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 25,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 2048.003333332387,
+    "overall": 76
+  },
+  {
+    "playerId": "239360",
+    "playerName": "P. Struijk",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 5,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 596.9533333330178,
+    "overall": 76
+  },
+  {
+    "playerId": "242663",
+    "playerName": "S. Bornauw",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 74
+  },
+  {
+    "playerId": "208892",
+    "playerName": "S. Byram",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "74145",
+    "playerName": "S. Chambers",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 61
+  },
+  {
+    "playerId": "237161",
+    "playerName": "S. Longstaff",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3799.503333331109,
+    "overall": 75
+  },
+  {
+    "playerId": "258906",
+    "playerName": "W. Gnonto",
+    "teamId": "LEEDS_UNITED",
+    "teamName": "Leeds United",
+    "starts": 0,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 75.23000000000602,
+    "overall": 74
+  },
+  {
+    "playerId": "233731",
+    "playerName": "A. Isak",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3780.333333331127,
+    "overall": 88
+  },
+  {
+    "playerId": "239837",
+    "playerName": "A. Mac Allister",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3767.4566666644714,
+    "overall": 87
+  },
+  {
+    "playerId": "79922",
+    "playerName": "Á. Pécsi",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "216267",
+    "playerName": "A. Robertson",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 19,
+    "benchStarts": 18,
+    "totalMinutesPlayed": 2528.1333333321713,
+    "overall": 82
+  },
+  {
+    "playerId": "212831",
+    "playerName": "Alisson",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3860.99999999772,
+    "overall": 89
+  },
+  {
+    "playerId": "264298",
+    "playerName": "C. Bradley",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 32,
+    "totalMinutesPlayed": 813.2999999999943,
+    "overall": 78
+  },
+  {
+    "playerId": "242516",
+    "playerName": "C. Gakpo",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 36,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2458.9999999989327,
+    "overall": 84
+  },
+  {
+    "playerId": "242434",
+    "playerName": "C. Jones",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 49.113333333335504,
+    "overall": 80
+  },
+  {
+    "playerId": "252897",
+    "playerName": "C. Ramsay",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 65
+  },
+  {
+    "playerId": "236772",
+    "playerName": "D. Szoboszlai",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 2,
+    "benchStarts": 23,
+    "totalMinutesPlayed": 710.1566666666001,
+    "overall": 83
+  },
+  {
+    "playerId": "235805",
+    "playerName": "F. Chiesa",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 25,
+    "totalMinutesPlayed": 917.5699999998424,
+    "overall": 81
+  },
+  {
+    "playerId": "256630",
+    "playerName": "F. Wirtz",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2784.366666665369,
+    "overall": 89
+  },
+  {
+    "playerId": "222514",
+    "playerName": "F. Woodman",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "70824",
+    "playerName": "G. Leoni",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 69
+  },
+  {
+    "playerId": "262621",
+    "playerName": "G. Mamardashvili",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 84
+  },
+  {
+    "playerId": "257289",
+    "playerName": "H. Ekitiké",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 27,
+    "benchStarts": 8,
+    "totalMinutesPlayed": 2976.8533333316927,
+    "overall": 83
+  },
+  {
+    "playerId": "237678",
+    "playerName": "I. Konaté",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3535.28333333135,
+    "overall": 86
+  },
+  {
+    "playerId": "253149",
+    "playerName": "J. Frimpong",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3047.699999998461,
+    "overall": 83
+  },
+  {
+    "playerId": "225100",
+    "playerName": "J. Gomez",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 17,
+    "totalMinutesPlayed": 452.0599999999867,
+    "overall": 79
+  },
+  {
+    "playerId": "260908",
+    "playerName": "M. Kerkez",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 20,
+    "benchStarts": 17,
+    "totalMinutesPlayed": 2599.2733333320994,
+    "overall": 82
+  },
+  {
+    "playerId": "209331",
+    "playerName": "M. Salah",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 37,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2873.6866666652536,
+    "overall": 91
+  },
+  {
+    "playerId": "246104",
+    "playerName": "R. Gravenberch",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 11,
+    "benchStarts": 26,
+    "totalMinutesPlayed": 1507.5433333329756,
+    "overall": 85
+  },
+  {
+    "playerId": "80376",
+    "playerName": "R. Ngumoha",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "247601",
+    "playerName": "R. Williams",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 61
+  },
+  {
+    "playerId": "271975",
+    "playerName": "Stefan Bajcetic",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "279128",
+    "playerName": "T. Nyoni",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "203376",
+    "playerName": "V. van Dijk",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3781.836666664459,
+    "overall": 90
+  },
+  {
+    "playerId": "232487",
+    "playerName": "W. Endo",
+    "teamId": "LIVERPOOL",
+    "teamName": "Liverpool",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 26.333333333335823,
+    "overall": 79
+  },
+  {
+    "playerId": "277031",
+    "playerName": "A. Khusanov",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 77
+  },
+  {
+    "playerId": "218667",
+    "playerName": "Bernardo Silva",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 27,
+    "benchStarts": 10,
+    "totalMinutesPlayed": 2907.613333331816,
+    "overall": 84
+  },
+  {
+    "playerId": "239085",
+    "playerName": "E. Haaland",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3719.7299999978486,
+    "overall": 90
+  },
+  {
+    "playerId": "230621",
+    "playerName": "G. Donnarumma",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3852.999999997727,
+    "overall": 89
+  },
+  {
+    "playerId": "246420",
+    "playerName": "J. Doku",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 21,
+    "totalMinutesPlayed": 701.9699999998877,
+    "overall": 80
+  },
+  {
+    "playerId": "251517",
+    "playerName": "J. Gvardiol",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 37,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 3394.546666664785,
+    "overall": 84
+  },
+  {
+    "playerId": "203574",
+    "playerName": "J. Stones",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 25,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 2649.749999998497,
+    "overall": 82
+  },
+  {
+    "playerId": "263063",
+    "playerName": "J. Trafford",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 76
+  },
+  {
+    "playerId": "224081",
+    "playerName": "K. Phillips",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 74
+  },
+  {
+    "playerId": "204246",
+    "playerName": "M. Bettinelli",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "207410",
+    "playerName": "M. Kovačić",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 13,
+    "benchStarts": 24,
+    "totalMinutesPlayed": 2081.8533333325363,
+    "overall": 83
+  },
+  {
+    "playerId": "253124",
+    "playerName": "Matheus Nunes",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 19,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 2068.2799999988906,
+    "overall": 79
+  },
+  {
+    "playerId": "208920",
+    "playerName": "N. Aké",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 32,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3056.429999998258,
+    "overall": 83
+  },
+  {
+    "playerId": "277427",
+    "playerName": "N. O'Reilly",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "255069",
+    "playerName": "Nico González",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 14,
+    "totalMinutesPlayed": 186.82666666667922,
+    "overall": 79
+  },
+  {
+    "playerId": "277295",
+    "playerName": "O. Bobb",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "256675",
+    "playerName": "O. Marmoush",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 34,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2909.653333331823,
+    "overall": 84
+  },
+  {
+    "playerId": "237692",
+    "playerName": "P. Foden",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3334.7933333315323,
+    "overall": 85
+  },
+  {
+    "playerId": "242641",
+    "playerName": "R. Aït-Nouri",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 1,
+    "benchStarts": 20,
+    "totalMinutesPlayed": 449.72999999994886,
+    "overall": 81
+  },
+  {
+    "playerId": "251570",
+    "playerName": "R. Cherki",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 83.67999999999985,
+    "overall": 81
+  },
+  {
+    "playerId": "271574",
+    "playerName": "R. Lewis",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 60.98999999997701,
+    "overall": 77
+  },
+  {
+    "playerId": "231866",
+    "playerName": "Rodri",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3726.239999997844,
+    "overall": 90
+  },
+  {
+    "playerId": "239818",
+    "playerName": "Rúben Dias",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3731.909999997836,
+    "overall": 86
+  },
+  {
+    "playerId": "200159",
+    "playerName": "S. Ortega",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 79
+  },
+  {
+    "playerId": "270409",
+    "playerName": "Savinho",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 4,
+    "benchStarts": 17,
+    "totalMinutesPlayed": 793.3999999997266,
+    "overall": 82
+  },
+  {
+    "playerId": "240638",
+    "playerName": "T. Reijnders",
+    "teamId": "MANCHESTER_CITY",
+    "teamName": "Manchester City",
+    "starts": 36,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2554.9733333321824,
+    "overall": 86
+  },
+  {
+    "playerId": "243647",
+    "playerName": "A. Bayındır",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "75087",
+    "playerName": "A. Heaven",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 69
+  },
+  {
+    "playerId": "254088",
+    "playerName": "Amad",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 28,
+    "totalMinutesPlayed": 1092.5333333331039,
+    "overall": 79
+  },
+  {
+    "playerId": "243014",
+    "playerName": "B. Mbeumo",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3153.556666665031,
+    "overall": 85
+  },
+  {
+    "playerId": "260592",
+    "playerName": "B. Šeško",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3396.4566666648107,
+    "overall": 80
+  },
+  {
+    "playerId": "212198",
+    "playerName": "Bruno Fernandes",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3278.3599999982507,
+    "overall": 87
+  },
+  {
+    "playerId": "77354",
+    "playerName": "C. Obi",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 65
+  },
+  {
+    "playerId": "200145",
+    "playerName": "Casemiro",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3708.5633333311916,
+    "overall": 80
+  },
+  {
+    "playerId": "74142",
+    "playerName": "D. León",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "234574",
+    "playerName": "Diogo Dalot",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 27,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 2733.316666665094,
+    "overall": 79
+  },
+  {
+    "playerId": "203263",
+    "playerName": "H. Maguire",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 3,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 546.9933333330886,
+    "overall": 80
+  },
+  {
+    "playerId": "250961",
+    "playerName": "J. Zirkzee",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 17,
+    "totalMinutesPlayed": 640.7266666665594,
+    "overall": 77
+  },
+  {
+    "playerId": "269136",
+    "playerName": "K. Mainoo",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 272.83999999995694,
+    "overall": 77
+  },
+  {
+    "playerId": "239301",
+    "playerName": "L. Martínez",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3741.816666664495,
+    "overall": 81
+  },
+  {
+    "playerId": "205988",
+    "playerName": "L. Shaw",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 13,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 1327.846666665914,
+    "overall": 79
+  },
+  {
+    "playerId": "269087",
+    "playerName": "L. Yoro",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 78
+  },
+  {
+    "playerId": "235243",
+    "playerName": "M. de Ligt",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 35,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3401.1899999980415,
+    "overall": 82
+  },
+  {
+    "playerId": "233064",
+    "playerName": "M. Mount",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 171.63333333328868,
+    "overall": 77
+  },
+  {
+    "playerId": "253306",
+    "playerName": "M. Ugarte",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3702.5133333311974,
+    "overall": 79
+  },
+  {
+    "playerId": "240243",
+    "playerName": "Matheus Cunha",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3652.8166666645766,
+    "overall": 83
+  },
+  {
+    "playerId": "236401",
+    "playerName": "N. Mazraoui",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 36,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 3624.3966666645756,
+    "overall": 80
+  },
+  {
+    "playerId": "277432",
+    "playerName": "P. Dorgu",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 74
+  },
+  {
+    "playerId": "254803",
+    "playerName": "S. Lammens",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3844.9999999977344,
+    "overall": 78
+  },
+  {
+    "playerId": "269233",
+    "playerName": "T. Fredricson",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 65
+  },
+  {
+    "playerId": "163264",
+    "playerName": "T. Heaton",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 67
+  },
+  {
+    "playerId": "238041",
+    "playerName": "T. Malacia",
+    "teamId": "MANCHESTER_UNITED",
+    "teamName": "Manchester United",
+    "starts": 0,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 4.440000000000016,
+    "overall": 75
+  },
+  {
+    "playerId": "257470",
+    "playerName": "A. Elanga",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 16,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 1590.4399999992036,
+    "overall": 81
+  },
+  {
+    "playerId": "242964",
+    "playerName": "A. Gordon",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 37,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2975.3099999984956,
+    "overall": 83
+  },
+  {
+    "playerId": "270617",
+    "playerName": "A. Murphy",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "233934",
+    "playerName": "A. Ramsdale",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 77
+  },
+  {
+    "playerId": "247851",
+    "playerName": "Bruno Guimarães",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3495.9266666647195,
+    "overall": 86
+  },
+  {
+    "playerId": "198032",
+    "playerName": "D. Burn",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 156.05666666662412,
+    "overall": 79
+  },
+  {
+    "playerId": "207650",
+    "playerName": "E. Krafth",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "210047",
+    "playerName": "F. Schär",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3783.456666664457,
+    "overall": 82
+  },
+  {
+    "playerId": "258805",
+    "playerName": "H. Ashby",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "234742",
+    "playerName": "H. Barnes",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 1,
+    "benchStarts": 21,
+    "totalMinutesPlayed": 900.4633333330432,
+    "overall": 80
+  },
+  {
+    "playerId": "203487",
+    "playerName": "J. Lascelles",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "206085",
+    "playerName": "J. Murphy",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 22,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 2243.183333332163,
+    "overall": 81
+  },
+  {
+    "playerId": "246923",
+    "playerName": "J. Ramsey",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 41.70333333333497,
+    "overall": 78
+  },
+  {
+    "playerId": "163600",
+    "playerName": "J. Ruddy",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "237329",
+    "playerName": "J. Willock",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 38,
+    "totalMinutesPlayed": 1337.5866666665759,
+    "overall": 76
+  },
+  {
+    "playerId": "223334",
+    "playerName": "Joelinton",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2922.153333331909,
+    "overall": 82
+  },
+  {
+    "playerId": "186345",
+    "playerName": "K. Trippier",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 22,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2080.2666666655095,
+    "overall": 80
+  },
+  {
+    "playerId": "266127",
+    "playerName": "L. Hall",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 34,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 3445.8366666646675,
+    "overall": 80
+  },
+  {
+    "playerId": "274246",
+    "playerName": "L. Miley",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "198039",
+    "playerName": "M. Gillespie",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 62
+  },
+  {
+    "playerId": "256261",
+    "playerName": "M. Thiaw",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 78
+  },
+  {
+    "playerId": "203841",
+    "playerName": "N. Pope",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3866.9999999977144,
+    "overall": 81
+  },
+  {
+    "playerId": "254022",
+    "playerName": "N. Woltemade",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 2,
+    "benchStarts": 28,
+    "totalMinutesPlayed": 1065.703333333126,
+    "overall": 79
+  },
+  {
+    "playerId": "251809",
+    "playerName": "S. Botman",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3811.9999999977645,
+    "overall": 82
+  },
+  {
+    "playerId": "241096",
+    "playerName": "S. Tonali",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3678.4166666645533,
+    "overall": 86
+  },
+  {
+    "playerId": "262118",
+    "playerName": "T. Livramento",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 20,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 2190.799999998834,
+    "overall": 80
+  },
+  {
+    "playerId": "270519",
+    "playerName": "W. Osula",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 68
+  },
+  {
+    "playerId": "234824",
+    "playerName": "Y. Wissa",
+    "teamId": "NEWCASTLE_UNITED",
+    "teamName": "Newcastle United",
+    "starts": 36,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2950.6966666651706,
+    "overall": 82
+  },
+  {
+    "playerId": "216325",
+    "playerName": "A. Gunn",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "253444",
+    "playerName": "A. Kalimuendo",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 26,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 2651.2699999985407,
+    "overall": 78
+  },
+  {
+    "playerId": "240740",
+    "playerName": "C. Hudson-Odoi",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 110.33666666663827,
+    "overall": 78
+  },
+  {
+    "playerId": "192123",
+    "playerName": "C. Wood",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3726.7433333311756,
+    "overall": 82
+  },
+  {
+    "playerId": "250789",
+    "playerName": "D. Bakwa",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 15,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 1436.3766666658898,
+    "overall": 78
+  },
+  {
+    "playerId": "257980",
+    "playerName": "D. Ndoye",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 15,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 1528.9099999991956,
+    "overall": 79
+  },
+  {
+    "playerId": "236499",
+    "playerName": "Douglas Luiz",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 36,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2835.403333331924,
+    "overall": 80
+  },
+  {
+    "playerId": "254243",
+    "playerName": "E. Anderson",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3111.6433333317373,
+    "overall": 80
+  },
+  {
+    "playerId": "235173",
+    "playerName": "I. Sangaré",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 1,
+    "benchStarts": 32,
+    "totalMinutesPlayed": 1033.276666666479,
+    "overall": 77
+  },
+  {
+    "playerId": "79402",
+    "playerName": "Igor Jesus",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 3,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 588.0233333330827,
+    "overall": 77
+  },
+  {
+    "playerId": "264349",
+    "playerName": "J. McAtee",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "79629",
+    "playerName": "Jair Cunha",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 74
+  },
+  {
+    "playerId": "234724",
+    "playerName": "John Victor",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "236015",
+    "playerName": "M. Gibbs-White",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 32,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2533.006666665402,
+    "overall": 82
+  },
+  {
+    "playerId": "199641",
+    "playerName": "M. Sels",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3856.9999999977235,
+    "overall": 83
+  },
+  {
+    "playerId": "256008",
+    "playerName": "Morato",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 14,
+    "totalMinutesPlayed": 372.6866666666219,
+    "overall": 76
+  },
+  {
+    "playerId": "278016",
+    "playerName": "Murillo",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3633.163333331261,
+    "overall": 83
+  },
+  {
+    "playerId": "237819",
+    "playerName": "N. Domínguez",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 24,
+    "benchStarts": 14,
+    "totalMinutesPlayed": 2638.976666665364,
+    "overall": 79
+  },
+  {
+    "playerId": "238095",
+    "playerName": "N. Milenković",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3708.149999997859,
+    "overall": 83
+  },
+  {
+    "playerId": "74310",
+    "playerName": "N. Savona",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "243057",
+    "playerName": "N. Williams",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 37,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3721.3266666644813,
+    "overall": 78
+  },
+  {
+    "playerId": "224656",
+    "playerName": "O. Aina",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3856.9999999977235,
+    "overall": 80
+  },
+  {
+    "playerId": "260145",
+    "playerName": "O. Hutchinson",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 19,
+    "totalMinutesPlayed": 660.9033333331616,
+    "overall": 75
+  },
+  {
+    "playerId": "227813",
+    "playerName": "O. Zinchenko",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 1,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 135.6733333332772,
+    "overall": 77
+  },
+  {
+    "playerId": "235642",
+    "playerName": "R. Yates",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 19,
+    "totalMinutesPlayed": 287.129999999987,
+    "overall": 77
+  },
+  {
+    "playerId": "230978",
+    "playerName": "T. Awoniyi",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "202750",
+    "playerName": "W. Boly",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "74242",
+    "playerName": "Z. Abbott",
+    "teamId": "NOTTINGHAM_FOREST",
+    "teamName": "Nottingham Forest",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 60
+  },
+  {
+    "playerId": "274219",
+    "playerName": "A. Abdullahi",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 58
+  },
+  {
+    "playerId": "240867",
+    "playerName": "A. Alese",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 66
+  },
+  {
+    "playerId": "262149",
+    "playerName": "A. Ba",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 66
+  },
+  {
+    "playerId": "212491",
+    "playerName": "A. Masuaku",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 10,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 1118.8133333327594,
+    "overall": 75
+  },
+  {
+    "playerId": "246417",
+    "playerName": "A. Patterson",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 73
+  },
+  {
+    "playerId": "251810",
+    "playerName": "B. Brobbey",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 36,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3437.6299999980406,
+    "overall": 77
+  },
+  {
+    "playerId": "257138",
+    "playerName": "B. Nna Noukeu",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 57
+  },
+  {
+    "playerId": "207948",
+    "playerName": "B. Traoré",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 27,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 2464.7299999987404,
+    "overall": 75
+  },
+  {
+    "playerId": "273459",
+    "playerName": "C. Rigg",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "275048",
+    "playerName": "C. Talbi",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 128.50999999997876,
+    "overall": 73
+  },
+  {
+    "playerId": "243908",
+    "playerName": "D. Ballard",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 318.59333333325105,
+    "overall": 73
+  },
+  {
+    "playerId": "256831",
+    "playerName": "D. Cirkin",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "258483",
+    "playerName": "D. Neil",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 17,
+    "totalMinutesPlayed": 343.00999999999453,
+    "overall": 73
+  },
+  {
+    "playerId": "246350",
+    "playerName": "E. Le Fée",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 35,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 3577.503333331282,
+    "overall": 76
+  },
+  {
+    "playerId": "271248",
+    "playerName": "E. Mayenda",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "199503",
+    "playerName": "G. Xhaka",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3720.883333331181,
+    "overall": 85
+  },
+  {
+    "playerId": "264293",
+    "playerName": "H. Diarra",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 31,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 2892.7499999984075,
+    "overall": 77
+  },
+  {
+    "playerId": "71493",
+    "playerName": "H. Jones",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 59
+  },
+  {
+    "playerId": "243390",
+    "playerName": "I. Poveda",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 69
+  },
+  {
+    "playerId": "273898",
+    "playerName": "J. Anderson",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 63
+  },
+  {
+    "playerId": "256442",
+    "playerName": "J. Matete",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "241187",
+    "playerName": "L. Geertruida",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3642.9266666645854,
+    "overall": 78
+  },
+  {
+    "playerId": "253969",
+    "playerName": "L. Hjelde",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 66
+  },
+  {
+    "playerId": "215700",
+    "playerName": "L. O'Nien",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "226166",
+    "playerName": "N. Mukiele",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3606.7899999979513,
+    "overall": 79
+  },
+  {
+    "playerId": "269230",
+    "playerName": "N. Sadiki",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 23,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 2317.7266666654964,
+    "overall": 74
+  },
+  {
+    "playerId": "240359",
+    "playerName": "O. Alderete",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3676.4799999978877,
+    "overall": 78
+  },
+  {
+    "playerId": "268903",
+    "playerName": "R. Mundle",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "263798",
+    "playerName": "R. Roefs",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3818.999999997758,
+    "overall": 74
+  },
+  {
+    "playerId": "236045",
+    "playerName": "Reinildo",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3664.1266666645665,
+    "overall": 79
+  },
+  {
+    "playerId": "260779",
+    "playerName": "S. Adingra",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 16,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 1793.979999999076,
+    "overall": 76
+  },
+  {
+    "playerId": "194150",
+    "playerName": "S. Moore",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 66
+  },
+  {
+    "playerId": "266400",
+    "playerName": "T. Hume",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 5,
+    "totalMinutesPlayed": 212.20999999993728,
+    "overall": 74
+  },
+  {
+    "playerId": "257270",
+    "playerName": "T. Pembélé",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "247335",
+    "playerName": "W. Isidor",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 12,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 1208.9999999992904,
+    "overall": 72
+  },
+  {
+    "playerId": "266424",
+    "playerName": "Z. Johnson",
+    "teamId": "SUNDERLAND",
+    "teamName": "Sunderland",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 57
+  },
+  {
+    "playerId": "270208",
+    "playerName": "A. Gray",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "73580",
+    "playerName": "A. Kinský",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "236568",
+    "playerName": "B. Austin",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 67
+  },
+  {
+    "playerId": "205923",
+    "playerName": "B. Davies",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "251421",
+    "playerName": "B. Johnson",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 79
+  },
+  {
+    "playerId": "232488",
+    "playerName": "C. Romero",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3824.9999999977526,
+    "overall": 82
+  },
+  {
+    "playerId": "247394",
+    "playerName": "D. Kulusevski",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2641.963333332165,
+    "overall": 83
+  },
+  {
+    "playerId": "261025",
+    "playerName": "D. Scarlett",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 65
+  },
+  {
+    "playerId": "225539",
+    "playerName": "D. Solanke",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3773.8099999977994,
+    "overall": 80
+  },
+  {
+    "playerId": "243702",
+    "playerName": "D. Spence",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 26,
+    "totalMinutesPlayed": 830.9366666665813,
+    "overall": 78
+  },
+  {
+    "playerId": "259583",
+    "playerName": "D. Udogie",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 35,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 3649.536666664563,
+    "overall": 80
+  },
+  {
+    "playerId": "240091",
+    "playerName": "G. Vicario",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3907.999999997677,
+    "overall": 82
+  },
+  {
+    "playerId": "220697",
+    "playerName": "J. Maddison",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3729.7099999978395,
+    "overall": 84
+  },
+  {
+    "playerId": "237985",
+    "playerName": "K. Danso",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 4,
+    "benchStarts": 19,
+    "totalMinutesPlayed": 1008.5599999996908,
+    "overall": 79
+  },
+  {
+    "playerId": "264702",
+    "playerName": "K. Takai",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "272926",
+    "playerName": "L. Bergvall",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 23,
+    "totalMinutesPlayed": 614.8199999998901,
+    "overall": 77
+  },
+  {
+    "playerId": "245155",
+    "playerName": "M. Kudus",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 4,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 423.59333333313157,
+    "overall": 80
+  },
+  {
+    "playerId": "268421",
+    "playerName": "M. Tel",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 77
+  },
+  {
+    "playerId": "264453",
+    "playerName": "M. van de Ven",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 37,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 3161.843333331638,
+    "overall": 82
+  },
+  {
+    "playerId": "259868",
+    "playerName": "P. Sarr",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 37,
+    "totalMinutesPlayed": 1219.536666666594,
+    "overall": 79
+  },
+  {
+    "playerId": "229391",
+    "playerName": "Palhinha",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3907.999999997677,
+    "overall": 83
+  },
+  {
+    "playerId": "243576",
+    "playerName": "Pedro Porro",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3121.283333331727,
+    "overall": 82
+  },
+  {
+    "playerId": "227535",
+    "playerName": "R. Bentancur",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 119.87000000000492,
+    "overall": 80
+  },
+  {
+    "playerId": "260105",
+    "playerName": "R. Drăgușin",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "237679",
+    "playerName": "R. Kolo Muani",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 34,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 2968.6599999984037,
+    "overall": 81
+  },
+  {
+    "playerId": "231943",
+    "playerName": "Richarlison",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 21,
+    "totalMinutesPlayed": 582.1899999999564,
+    "overall": 78
+  },
+  {
+    "playerId": "270579",
+    "playerName": "W. Odobert",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "245367",
+    "playerName": "X. Simons",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3358.106666664845,
+    "overall": 84
+  },
+  {
+    "playerId": "236480",
+    "playerName": "Y. Bissouma",
+    "teamId": "TOTTENHAM",
+    "teamName": "Tottenham Hotspur",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 78
+  },
+  {
+    "playerId": "193105",
+    "playerName": "A. Areola",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3846.9999999977326,
+    "overall": 77
+  },
+  {
+    "playerId": "242271",
+    "playerName": "A. Irving",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "229880",
+    "playerName": "A. Wan-Bissaka",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3739.5266666644975,
+    "overall": 80
+  },
+  {
+    "playerId": "278101",
+    "playerName": "C. Marshall",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 66
+  },
+  {
+    "playerId": "251954",
+    "playerName": "C. Summerville",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 19,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 1778.2133333323816,
+    "overall": 76
+  },
+  {
+    "playerId": "196978",
+    "playerName": "C. Wilson",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 19,
+    "benchStarts": 9,
+    "totalMinutesPlayed": 2229.766666665472,
+    "overall": 78
+  },
+  {
+    "playerId": "274915",
+    "playerName": "E. Diouf",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 33,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3262.0199999981032,
+    "overall": 75
+  },
+  {
+    "playerId": "264579",
+    "playerName": "F. Potts",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "278097",
+    "playerName": "G. Earthy",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 67
+  },
+  {
+    "playerId": "225659",
+    "playerName": "G. Rodríguez",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 20,
+    "totalMinutesPlayed": 786.3533333331236,
+    "overall": 77
+  },
+  {
+    "playerId": "241585",
+    "playerName": "Igor Julio",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 6,
+    "benchStarts": 13,
+    "totalMinutesPlayed": 896.3833333329362,
+    "overall": 76
+  },
+  {
+    "playerId": "224371",
+    "playerName": "J. Bowen",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3355.426666664847,
+    "overall": 83
+  },
+  {
+    "playerId": "245388",
+    "playerName": "J. Todibo",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 35,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 3306.076666664805,
+    "overall": 78
+  },
+  {
+    "playerId": "205569",
+    "playerName": "J. Ward-Prowse",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3153.039999998365,
+    "overall": 77
+  },
+  {
+    "playerId": "242000",
+    "playerName": "K. Mavropanos",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 3,
+    "benchStarts": 18,
+    "totalMinutesPlayed": 813.479999999751,
+    "overall": 76
+  },
+  {
+    "playerId": "227927",
+    "playerName": "K. Walker-Peters",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 11,
+    "totalMinutesPlayed": 400.66333333324377,
+    "overall": 75
+  },
+  {
+    "playerId": "164835",
+    "playerName": "Ł. Fabiański",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "233927",
+    "playerName": "Lucas Paquetá",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3137.27999999838,
+    "overall": 80
+  },
+  {
+    "playerId": "72754",
+    "playerName": "Luis Guilherme",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "246158",
+    "playerName": "M. Hermansen",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 76
+  },
+  {
+    "playerId": "245336",
+    "playerName": "M. Kilman",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 37,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3415.3133333314267,
+    "overall": 77
+  },
+  {
+    "playerId": "270857",
+    "playerName": "Mateus Fernandes",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 19,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 1681.893333332433,
+    "overall": 76
+  },
+  {
+    "playerId": "205431",
+    "playerName": "N. Füllkrug",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3846.9999999977326,
+    "overall": 79
+  },
+  {
+    "playerId": "274102",
+    "playerName": "O. Scarles",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 70
+  },
+  {
+    "playerId": "275102",
+    "playerName": "S. Magassa",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 0,
+    "benchStarts": 4,
+    "totalMinutesPlayed": 142.81333333329889,
+    "overall": 73
+  },
+  {
+    "playerId": "236792",
+    "playerName": "T. Souček",
+    "teamId": "WEST_HAM",
+    "teamName": "West Ham United",
+    "starts": 19,
+    "benchStarts": 18,
+    "totalMinutesPlayed": 2524.7499999987895,
+    "overall": 78
+  },
+  {
+    "playerId": "74866",
+    "playerName": "André",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3722.863333331179,
+    "overall": 78
+  },
+  {
+    "playerId": "198350",
+    "playerName": "D. Bentley",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 71
+  },
+  {
+    "playerId": "262135",
+    "playerName": "D. Wolfe",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 5,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 728.42666666633,
+    "overall": 73
+  },
+  {
+    "playerId": "258575",
+    "playerName": "E. Agbadou",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3724.9999999978436,
+    "overall": 79
+  },
+  {
+    "playerId": "274377",
+    "playerName": "E. González",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 63
+  },
+  {
+    "playerId": "75628",
+    "playerName": "Fer López",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 7,
+    "totalMinutesPlayed": 264.1299999999472,
+    "overall": 73
+  },
+  {
+    "playerId": "261224",
+    "playerName": "Hugo Bueno",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 33,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 3119.5733333315975,
+    "overall": 74
+  },
+  {
+    "playerId": "226380",
+    "playerName": "Hwang Hee Chan",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 11,
+    "benchStarts": 13,
+    "totalMinutesPlayed": 1413.389999999367,
+    "overall": 75
+  },
+  {
+    "playerId": "241602",
+    "playerName": "J. Arias",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 30,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 2490.169999998807,
+    "overall": 78
+  },
+  {
+    "playerId": "235456",
+    "playerName": "J. Bellegarde",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 19,
+    "benchStarts": 16,
+    "totalMinutesPlayed": 2055.4833333324427,
+    "overall": 75
+  },
+  {
+    "playerId": "238756",
+    "playerName": "J. Larsen",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 34,
+    "benchStarts": 2,
+    "totalMinutesPlayed": 3222.1233333315427,
+    "overall": 78
+  },
+  {
+    "playerId": "262937",
+    "playerName": "J. Tchatchoua",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 34,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3433.683333331313,
+    "overall": 74
+  },
+  {
+    "playerId": "273463",
+    "playerName": "João Gomes",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3796.6766666644453,
+    "overall": 78
+  },
+  {
+    "playerId": "212442",
+    "playerName": "José Sá",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3847.9999999977317,
+    "overall": 77
+  },
+  {
+    "playerId": "246763",
+    "playerName": "K. Hoever",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 4,
+    "benchStarts": 1,
+    "totalMinutesPlayed": 414.31666666644196,
+    "overall": 74
+  },
+  {
+    "playerId": "252064",
+    "playerName": "L. Krejčí",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 38,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 3731.3066666645045,
+    "overall": 78
+  },
+  {
+    "playerId": "201417",
+    "playerName": "M. Doherty",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 74
+  },
+  {
+    "playerId": "235432",
+    "playerName": "M. Munetsi",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 27,
+    "benchStarts": 6,
+    "totalMinutesPlayed": 2836.5299999984013,
+    "overall": 76
+  },
+  {
+    "playerId": "77593",
+    "playerName": "Mateus Mané",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 60
+  },
+  {
+    "playerId": "259170",
+    "playerName": "Rodrigo Gomes",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  },
+  {
+    "playerId": "237658",
+    "playerName": "S. Bueno",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 8,
+    "totalMinutesPlayed": 326.3466666666147,
+    "overall": 76
+  },
+  {
+    "playerId": "206075",
+    "playerName": "S. Johnstone",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 76
+  },
+  {
+    "playerId": "258911",
+    "playerName": "T. Arokodare",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 31,
+    "benchStarts": 3,
+    "totalMinutesPlayed": 3199.9799999981738,
+    "overall": 79
+  },
+  {
+    "playerId": "279519",
+    "playerName": "T. Chirewa",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 64
+  },
+  {
+    "playerId": "258607",
+    "playerName": "Toti",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 75
+  },
+  {
+    "playerId": "256666",
+    "playerName": "Y. Mosquera",
+    "teamId": "WOLVES",
+    "teamName": "Wolves",
+    "starts": 0,
+    "benchStarts": 0,
+    "totalMinutesPlayed": 0,
+    "overall": 72
+  }
+]

@@ -107,6 +107,7 @@ this.awayPanel.key(["down", "j"], () => {
     this.homePanel.setContent(
       this.renderTeamPlayers(
         match.homeTeam.players,
+        match.homeTeam.formation.slots,
         match.homeTeamState.playerStates,
         players,
         ratings,
@@ -117,6 +118,7 @@ this.awayPanel.key(["down", "j"], () => {
     this.awayPanel.setContent(
       this.renderTeamPlayers(
         match.awayTeam.players,
+        match.awayTeam.formation.slots,
         match.awayTeamState.playerStates,
         players,
         ratings,
@@ -131,6 +133,7 @@ this.awayPanel.key(["down", "j"], () => {
 
   private renderTeamPlayers(
     teamPlayers: Match["homeTeam"]["players"],
+    formationSlots: Match["homeTeam"]["formation"]["slots"],
     playerStates: Match["homeTeamState"]["playerStates"],
     statistics: Match["statistics"]["players"],
     ratings: ReadonlyMap<string, number>,
@@ -193,7 +196,22 @@ this.awayPanel.key(["down", "j"], () => {
       ].join(" ");
     };
 
-    const rows = teamPlayers.map((player) => {
+    const playersByPosition = new Map<string, (typeof teamPlayers)[number][]>();
+    for (const player of teamPlayers) {
+      const players = playersByPosition.get(player.position) ?? [];
+      players.push(player);
+      playersByPosition.set(player.position, players);
+    }
+
+    const orderedPlayers = formationSlots.flatMap((slot) => {
+      const player = playersByPosition.get(slot.position)?.shift();
+      return player ? [player] : [];
+    });
+    const orderedIds = new Set(orderedPlayers.map((player) => player.id));
+    const rows = [
+      ...orderedPlayers,
+      ...teamPlayers.filter((player) => !orderedIds.has(player.id)),
+    ].map((player) => {
       const playerState = playerStates[player.id];
       if (!playerState) {
         throw new Error(`Missing match state for player: ${player.id}`);

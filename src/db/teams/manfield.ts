@@ -33,6 +33,7 @@ const debuff = (attributes: PlayerAttributes, multiplier: number): PlayerAttribu
   const result = { ...attributes };
 
   for (const stat of Object.keys(result) as (keyof PlayerAttributes)[]) {
+    if (stat === "fatigue") continue;
     result[stat] -= 10;
   }
 

@@ -3,6 +3,7 @@ import type { TeamMatchState } from "./team-state.types.js";
 import type { Vector2D } from "./pitch.types.js";
 import type { MatchStatistics } from "./statistics.types.js";
 import type { PlayerMatchRating } from "./player-rating.types.js";
+import type { Player } from "./player.types.js";
 
 export type MatchStatus =
   | "NOT_STARTED"
@@ -146,6 +147,7 @@ export interface MatchState {
 
   homeTeam: Team;
   awayTeam: Team;
+  playerRoster: Player[];
 
   homeTeamState: TeamMatchState;
   awayTeamState: TeamMatchState;

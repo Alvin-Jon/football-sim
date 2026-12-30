@@ -1,66 +1,11 @@
 import type { Team, TeamTactics } from "../../modules/football-simulation/types/team.types.js";
-import type { PlayerPosition } from "../../modules/football-simulation/types/player.types.js";
 import type { FormationDefinition } from "../../modules/football-simulation/types/formation.types.js";
 import {
   FORMATION_343, FORMATION_4231_CM, FORMATION_4231_DM,
   FORMATION_4123, FORMATION_442,
 } from "../../modules/football-simulation/formations/index.js";
 import { getSquad } from "../real_players/load-players.js";
-import type { ImportedPlayer } from "../real_players/import-players.js";
-
-const COVER: Record<PlayerPosition, Partial<Record<PlayerPosition, number>>> = {
-  GK: {},
-  CB: { DM: 8, RB: 8, LB: 8 },
-  LB: { RB: 6, LAM: 8, CB: 10 },
-  RB: { LB: 6, RAM: 8, CB: 10 },
-  DM: { CM: 4, CB: 8 },
-  CM: { DM: 4, AM: 4, LAM: 10, RAM: 10 },
-  AM: { CM: 4, LAM: 6, RAM: 6, LW: 8, RW: 8, ST: 10 },
-  LAM: { LW: 2, RAM: 5, AM: 6, RW: 7, CM: 10, LB: 10 },
-  RAM: { RW: 2, LAM: 5, AM: 6, LW: 7, CM: 10, RB: 10 },
-  LW: { LAM: 2, RW: 4, RAM: 7, AM: 8, ST: 8 },
-  RW: { RAM: 2, LW: 4, LAM: 7, AM: 8, ST: 8 },
-  ST: { AM: 8, LW: 8, RW: 8 },
-};
-
-/** Rating of a player in a slot, or null if he can't play there */
-function score(player: ImportedPlayer, slot: PlayerPosition): number | null {
-  if (player.position === slot) return player.overall;
-  if (player.secondaryPositions.includes(slot)) return player.overall - 2;
-  const penalty = COVER[slot][player.position];
-  return penalty === undefined ? null : player.overall - penalty;
-}
-
-
-function pickXI(squad: ImportedPlayer[], formation: FormationDefinition): ImportedPlayer[] {
-  // key = bitmask of filled slots
-  let best = new Map<number, { total: number; picks: ImportedPlayer[] }>([
-    [0, { total: 0, picks: [] }],
-  ]);
-
-  for (const player of squad) {
-    const next = new Map(best);
-    for (const [mask, lineup] of best) {
-      formation.slots.forEach((slot, i) => {
-        if (mask & (1 << i)) return;
-        const value = score(player, slot.position);
-        if (value === null) return;
-        const filled = mask | (1 << i);
-        const total = lineup.total + value;
-        if (total > (next.get(filled)?.total ?? -1)) {
-          const picks = [...lineup.picks];
-          picks[i] = player;
-          next.set(filled, { total, picks });
-        }
-      });
-    }
-    best = next;
-  }
-
-  const full = best.get((1 << formation.slots.length) - 1);
-  if (!full) throw new Error(`Can't fill every slot of ${formation.name}`);
-  return full.picks;
-}
+import { pickStartingXI } from "../real_players/player-selection.js";
 
 interface ClubConfig {
   id: string;
@@ -85,7 +30,7 @@ interface ClubConfig {
 }
 
 function createTeam({ id, club, name, color, formation, tactics }: ClubConfig): Team {
-  const players = pickXI(getSquad(club), formation).map((player, i) => {
+  const players = pickStartingXI(getSquad(club), formation).map((player, i) => {
     const slot = formation.slots[i]!;
     return { ...player, id: `${slot.id}_${player.id}`, position: slot.position };
   });
@@ -97,6 +42,7 @@ function createTeam({ id, club, name, color, formation, tactics }: ClubConfig): 
   return {
     id,
     name,
+    squadName: club,
     color,
     formation,
     tactics: { ...tactics, setPieceTakerId: setPieceTaker.id },

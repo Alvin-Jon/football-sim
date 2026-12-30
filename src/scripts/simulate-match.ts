@@ -20,7 +20,7 @@ const SIM_BUDGET_MS = FRAME_MS * 0.8;
 const engine = new MatchEngineService(TICK_RATE);
 const referee: RefereeInstance = {
   id: "referee-match-001",
-  personality: "STRICT",
+  personality: "BALANCED",
 };
 
 const sleep = (ms: number) =>

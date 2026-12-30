@@ -3,6 +3,8 @@ import { Worker } from "node:worker_threads";
 import type { MatchRatingService } from "../../modules/football-simulation/services/match-rating.service.js";
 import type { MatchState } from "../../modules/football-simulation/types/match.types.js";
 import type { Team } from "../../modules/football-simulation/types/team.types.js";
+import type { PlayerConditioningUpdate } from "../../modules/football-simulation/services/player-conditioning.service.js";
+import type { ImportedPlayer } from "../../db/real_players/import-players.js";
 
 export interface MatchJob {
   matchId: string;
@@ -10,6 +12,9 @@ export interface MatchJob {
   home: Team;
   away: Team;
   neutralVenue?: boolean;
+  managerBrain?: boolean;
+  homeSquad?: ImportedPlayer[];
+  awaySquad?: ImportedPlayer[];
 }
 
 // Only plain data crosses the thread boundary.
@@ -19,7 +24,10 @@ export interface MatchResult {
   events: MatchState["events"];
   referee: MatchState["referee"];
   sentOffPlayerIds: string[];
+  startingPlayerIds: string[];
+  benchPlayerIds: string[];
   ratings: ReturnType<typeof MatchRatingService.rateAll>;
+  conditioningByPlayer: Record<string, PlayerConditioningUpdate>;
 }
 
 interface RunOptions {

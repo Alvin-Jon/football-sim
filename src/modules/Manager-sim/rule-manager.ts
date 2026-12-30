@@ -1,21 +1,35 @@
-import type { Player } from "../football-simulation/types/player.types.js";
+import type { Player, PlayerPosition } from "../football-simulation/types/player.types.js";
 import type { FormationDefinition } from "../football-simulation/types/formation.types.js";
+import { debugLog } from "../football-simulation/utils/debug-log.js";
+import { bestLineup, type Lineup } from "./lineUp.js";
 import {
   ATTACKING,
   DEFENSIVE,
+  type BenchView,
   type ManagerAction,
   type ManagerBrain,
   type ManagerView,
   type Rate,
-  type SquadPlayer,
   type SquadView,
   type TacticsChange,
 } from "./manager.service.js";
 
 type Shape = "ATTACK" | "DEFEND" | "BASE";
+type Candidate = SquadView | BenchView;
+type Sub = { offId: string; onId: string };
+type SubReason = "FORCED" | "FATIGUE" | "POOR_FORM" | "SHAPE";
 
-// Swapping flanks doesn't change a player's job, so it can't fix poor form.
-const MIRRORS = ["LB|RB", "RB|LB", "LW|RW", "RW|LW", "LAM|RAM", "RAM|LAM"];
+const TIRED = 65; // below this he is a candidate to come off
+const EXHAUSTED = 45; // below this even an in-form player is
+const IN_FORM = 7.5;
+const POOR_FORM = 5.5;
+const MOVE_COST = 4; // stops pointless reshuffling
+const MIN_NEEDED_GAIN = 0; // urgent substitutions must not weaken the XI
+const MAX_SUBS_PER_STOPPAGE = 2;
+// Swapping flanks doesn't change a player's job.
+const MIRROR: Partial<Record<PlayerPosition, PlayerPosition>> = {
+  LB: "RB", RB: "LB", LW: "RW", RW: "LW", LAM: "RAM", RAM: "LAM",
+};
 
 // Try every formation and keep the one whose best XI rates highest.
 export function pickFormation<P extends Player>(
@@ -51,36 +65,37 @@ export function openingTactics(ownRating: number, theirRating: number): TacticsC
   return {};
 }
 
-export class RuleManager<P extends SquadPlayer> implements ManagerBrain {
+export class RuleManager implements ManagerBrain {
   private reds = 0;
   private situationalSubs = 0;
   private readonly adjusted = new Set<string>(); // poor performers already dealt with
 
   constructor(
-    private readonly squad: P[], // starters and bench
-    private readonly rate: Rate<P>,
     private readonly gamePlan: TacticsChange, // all four settings
     private readonly baseFormation: string,
+    private readonly teamName = "Manager",
   ) {}
 
   async decide(view: ManagerView): Promise<ManagerAction[]> {
-    const shape = this.shape(view);
-    const before = this.situationalSubs;
-    const subs = this.substitutions(view, shape);
-    const reshape = this.formation(view, shape, this.situationalSubs > before);
-    // Never reorganise and fix a poor performer in the same stoppage.
-    const fixes = reshape.length === 0 ? this.poorForm(view, subs) : [];
-    return [...this.tactics(view), ...subs, ...reshape, ...fixes];
+    const actions = [...this.tactics(view), ...this.changes(view)];
+    if (actions.length === 0) {
+      debugLog(
+        `[manager ${this.teamName}] minute=${view.minute} decision=NO_ACTION formation=${view.formation} reason=no tactical or lineup changes selected`,
+      );
+    }
+    return actions;
   }
 
   private tactics(view: ManagerView): ManagerAction[] {
     const margin = view.goalsFor - view.goalsAgainst;
     const { minute, opponent } = view;
     const wanted: TacticsChange = { ...this.gamePlan };
+    const reasons: string[] = [];
 
     // Read the opponent.
     if (opponent.defensiveLine === "HIGH" || opponent.defensiveLine === "VERY_HIGH") {
       wanted.style = "DIRECT";
+      reasons.push("opponent is using a high defensive line");
     }
     const sittingDeep =
       opponent.defensiveLine === "DEEP" || opponent.defensiveLine === "VERY_DEEP" ||
@@ -88,19 +103,24 @@ export class RuleManager<P extends SquadPlayer> implements ManagerBrain {
     if (margin < 0 && sittingDeep) {
       wanted.pressing = "ALL_OVER_PITCH";
       wanted.defensiveLine = "HIGH";
+      reasons.push("trailing against a deep opponent");
     }
     // Level but being outplayed: tighten up.
     if (margin === 0 && minute >= 30 && opponent.xg - view.xg >= 0.8) {
       wanted.mentality = "DEFENSIVE";
+      reasons.push("level score while opponent has a clear xG advantage");
     }
 
     // Score and time.
     if (margin < 0 && minute >= 80) {
       Object.assign(wanted, { mentality: "VERY_ATTACKING", pressing: "ALL_OVER_PITCH", defensiveLine: "HIGH" });
+      reasons.push("chasing the score late");
     } else if (margin < 0 && minute >= 65) {
       wanted.mentality = "ATTACKING";
+      reasons.push("chasing the score");
     } else if (margin > 0 && minute >= 75) {
       Object.assign(wanted, { mentality: "DEFENSIVE", defensiveLine: "DEEP" });
+      reasons.push("protecting a late lead");
     }
 
     // Red cards override the rest.
@@ -110,17 +130,24 @@ export class RuleManager<P extends SquadPlayer> implements ManagerBrain {
         pressing: "OWN_HALF",
         defensiveLine: "DEEP",
       });
+      reasons.push("playing with fewer players");
     } else if (view.men > opponent.men) {
       Object.assign(wanted, {
         mentality: margin <= 0 ? "ATTACKING" : "BALANCED",
         pressing: "ALL_OVER_PITCH",
         defensiveLine: "HIGH",
       });
+      reasons.push("playing with more players");
     }
 
     const changed = Object.entries(wanted).some(
       ([key, value]) => view.tactics[key as keyof typeof view.tactics] !== value);
-    return changed ? [{ type: "SET_TACTICS", tactics: wanted }] : [];
+    if (!changed) return [];
+
+    debugLog(
+      `[manager ${this.teamName}] minute=${minute} decision=SET_TACTICS tactics=${JSON.stringify(wanted)} reason=${reasons.join("; ") || "opening game plan"}`,
+    );
+    return [{ type: "SET_TACTICS", tactics: wanted }];
   }
 
   private shape(view: ManagerView): Shape {
@@ -132,137 +159,150 @@ export class RuleManager<P extends SquadPlayer> implements ManagerBrain {
     return "BASE";
   }
 
-  private formation(view: ManagerView, shape: Shape, subbed: boolean): ManagerAction[] {
-    if (!view.canSubstitute) return []; // wait for a stoppage
+  private changes(view: ManagerView): ManagerAction[] {
+    if (!view.canSubstitute) return [];
 
-    const base = (name: string) => Number(name === this.baseFormation);
-    const key = shape === "ATTACK" ? "attackers" : "defenders";
-    const wanted =
-      shape === "BASE"
-        ? this.baseFormation
-        : [...view.formations].sort(
-            (a, b) => b[key] - a[key] || base(b.name) - base(a.name))[0]!.name;
-
-    const reds = view.onPitch.filter((p) => p.sentOff).length;
+    const shape = this.shape(view);
+    const active: Candidate[] = view.onPitch.filter((p) => !p.sentOff);
+    const reds = view.onPitch.length - active.length;
     const newRed = reds !== this.reds;
     this.reds = reds;
 
-    return wanted !== view.formation || newRed || subbed
-      ? [{ type: "CHANGE_FORMATION", formation: wanted }]
-      : [];
-  }
+    const bench = view.bench.filter((b) => b.available);
+    const noKeeper = !active.some((p) => p.naturalPosition === "GK");
+    const emergencyGoal =
+      noKeeper && (view.subsLeft === 0 || !bench.some((b) => b.naturalPosition === "GK"));
 
-  private substitutions(view: ManagerView, shape: Shape): ManagerAction[] {
-    if (!view.canSubstitute || view.subsLeft === 0) return [];
-
-    const used = new Set<string>();
-    const gone = new Set<string>();
-    const actions: ManagerAction[] = [];
-    const active = view.onPitch.filter((p) => !p.sentOff && p.position !== "GK");
-    const swap = (out: SquadView, onId: string) => {
-      used.add(onId);
-      gone.add(out.id);
-      actions.push({ type: "SUBSTITUTE", offId: out.id, onId });
-    };
-
-    // Match the situation: at most two such changes in a match.
-    if (shape !== "BASE" && view.minute >= 60 && this.situationalSubs < 2) {
-      const [from, to] = shape === "ATTACK" ? [DEFENSIVE, ATTACKING] : [ATTACKING, DEFENSIVE];
-      const candidates = active
-        .filter((p) => from.includes(p.position))
-        .sort((a, b) => a.stamina - b.stamina);
-      const enough = shape === "ATTACK" ? candidates.length > 3 : candidates.length > 1;
-      const incoming = view.bench
-        .filter((b) => b.available && to.includes(b.position))
-        .map((b) => ({ id: b.id, rating: this.ratingOf(b.id, b.position) ?? 0 }))
-        .sort((a, b) => b.rating - a.rating)[0];
-
-      if (enough && incoming) {
-        swap(candidates[0]!, incoming.id);
-        this.situationalSubs++;
-      }
-    }
-
-    // Tiredness: your existing rule.
-    if (view.minute >= 55) {
-      const tired = active
-        .map((p) => ({ ...p, need: p.stamina - (p.yellowCards > 0 ? 10 : 0) }))
-        .filter((p) => p.need < 65)
-        .sort((a, b) => a.need - b.need);
-
-      for (const out of tired) {
-        if (actions.length >= Math.min(2, view.subsLeft)) break;
-        if (gone.has(out.id)) continue;
-
-        const floor = (this.ratingOf(out.id, out.position) ?? 0) - 10;
-        const best = view.bench
-          .filter((b) => b.available && !used.has(b.id))
-          .map((b) => ({ id: b.id, rating: this.ratingOf(b.id, out.position) }))
-          .filter((b): b is { id: string; rating: number } =>
-            b.rating !== null && b.rating >= floor)
-          .sort((a, b) => b.rating - a.rating)[0];
-
-        if (best) swap(out, best.id);
-      }
-    }
-    return actions;
-  }
-
-  // 1. swap him with a teammate, 2. move him and bring someone on, 3. take him off.
-  private poorForm(view: ManagerView, done: ManagerAction[]): ManagerAction[] {
-    if (!view.canSubstitute || view.minute < 35) return [];
-
-    const subbed = done.flatMap((a) => (a.type === "SUBSTITUTE" ? [a] : []));
-    const gone = new Set(subbed.map((a) => a.offId));
-    const used = new Set(subbed.map((a) => a.onId));
-    const active = view.onPitch.filter(
-      (p) => !p.sentOff && p.position !== "GK" && !gone.has(p.id));
-
-    const worst = active
-      .filter((p) => p.form !== null && p.form < 5.5 && !this.adjusted.has(p.id))
+    // A poor performer should be moved to a different job if it is cheap.
+    const poor = view.minute < 35 ? undefined : view.onPitch
+      .filter((p) => !p.sentOff && p.position !== "GK" && p.form !== null &&
+        p.form < POOR_FORM && !this.adjusted.has(p.id))
       .sort((a, b) => a.form! - b.form!)[0];
-    if (!worst) return [];
 
-    const own = this.ratingOf(worst.id, worst.position) ?? 0;
-    const fits = (id: string, slot: SquadView["position"], level: number) => {
-      const rating = this.ratingOf(id, slot);
-      return rating !== null && rating >= level - 6;
+    const value = (p: Candidate, slot: PlayerPosition): number | null => {
+      const rating = slot === "GK" && emergencyGoal ? p.ratings.GK ?? 10 : p.ratings[slot];
+      if (rating === undefined) return null;
+      let total = rating;
+      if ("stamina" in p) {
+        total -= Math.max(0, TIRED + 5 - p.stamina) * 0.4;
+        if (p.form !== null) total += (p.form - 6) * 3;
+        if (p.position !== slot) total -= MOVE_COST;
+        if (p.id === poor?.id && (slot === p.position || slot === MIRROR[p.position])) total -= 8;
+      }
+      return total;
     };
-    // Teammates whose position he can also play, weakest form first.
-    const mates = active
-      .filter((m) => m.id !== worst.id && m.position !== worst.position &&
-        !MIRRORS.includes(`${worst.position}|${m.position}`) &&
-        (m.form ?? 6) < 7 && fits(worst.id, m.position, own))
-      .sort((a, b) => (a.form ?? 6) - (b.form ?? 6));
 
-    const swapWith = mates.find((m) =>
-      fits(m.id, worst.position, this.ratingOf(m.id, m.position) ?? 0));
-    if (swapWith) {
-      this.adjusted.add(worst.id);
-      return [{ type: "SWAP_POSITIONS", aId: worst.id, bId: swapWith.id }];
+    // Formation and personnel are judged together.
+    const group = shape === "ATTACK" ? ATTACKING : DEFENSIVE;
+    const pick = (players: Candidate[]) => {
+      let best: (Lineup & { formation: string }) | null = null;
+      for (const { name, slots } of view.formations) {
+        const lineup = bestLineup(players, slots, value);
+        if (!lineup) continue;
+        const fit = shape === "BASE"
+          ? (name === this.baseFormation ? 12 : 0)
+          : 8 * slots.filter((s) => group.includes(s)).length;
+        const total = lineup.value + fit + (name === view.formation ? 3 : 0);
+        if (!best || total > best.value) {
+          best = { value: total, positions: lineup.positions, formation: name };
+        }
+      }
+      return best;
+    };
+
+    let players = active;
+    let lineup = pick(players);
+    const subs: Sub[] = [];
+
+    // Why would this player come off? null means he stays.
+    const reason = (p: Candidate): SubReason | null => {
+      if (!("stamina" in p)) return null; // only just picked to come on
+      if (noKeeper && !emergencyGoal) return "FORCED";
+      const stamina = p.stamina - (p.yellowCards > 0 ? 10 : 0);
+      const limit = p.form !== null && p.form >= IN_FORM ? EXHAUSTED : TIRED;
+      if (view.minute >= 55 && stamina < limit) return "FATIGUE";
+      if (p.id === poor?.id) return "POOR_FORM";
+      const from = shape === "ATTACK" ? DEFENSIVE : ATTACKING;
+      return shape !== "BASE" && view.minute >= 60 && this.situationalSubs < 2 &&
+        from.includes(p.position) && (p.form ?? 6) < IN_FORM ? "SHAPE" : null;
+    };
+
+    while (subs.length < Math.min(MAX_SUBS_PER_STOPPAGE, view.subsLeft)) {
+      let best: {
+        gain: number;
+        out: SquadView;
+        on: BenchView;
+        lineup: NonNullable<ReturnType<typeof pick>>;
+        reason: SubReason;
+        priority: number;
+      } | undefined;
+      for (const out of players) {
+        if (!("stamina" in out)) continue;
+        const why = reason(out);
+        if (!why) continue;
+        for (const on of bench) {
+          if (subs.some((s) => s.onId === on.id)) continue;
+          const to = shape === "ATTACK" ? ATTACKING : DEFENSIVE;
+          if (why === "SHAPE" && !to.includes(on.naturalPosition)) continue;
+          if (why === "FORCED" && on.naturalPosition !== "GK") continue;
+          const next = players.map((p) => (p.id === out.id ? on : p));
+          // The whole XI is re-picked, so others can move to make room for him.
+          const result = pick(next);
+          if (!result) continue;
+          const gain = result.value - (lineup?.value ?? -Infinity);
+          const needed =
+            why === "FORCED" ? -Infinity
+            : why === "SHAPE" ? -3
+            : MIN_NEEDED_GAIN;
+          const priority = why === "FORCED" ? 2 : why === "SHAPE" ? 0 : 1;
+          if (
+            gain >= needed &&
+            (priority > (best?.priority ?? -1) ||
+              (priority === best?.priority && gain > (best?.gain ?? -Infinity)))
+          ) {
+            best = { gain, out, on, lineup: result, reason: why, priority };
+          }
+        }
+      }
+      if (!best) break; // nobody suitable: the tired player stays on
+
+      const { out, on, reason: subReason } = best;
+      players = players.map((p) => (p.id === out.id ? on : p));
+      lineup = best.lineup;
+      subs.push({ offId: out.id, onId: on.id });
+      if (subReason === "SHAPE") this.situationalSubs++;
+
+      const reasonDetails =
+        subReason === "FORCED" ? "no goalkeeper is available in the active XI"
+        : subReason === "FATIGUE"
+          ? `stamina=${out.stamina}, adjusted=${out.stamina - (out.yellowCards > 0 ? 10 : 0)}, threshold=${out.form !== null && out.form >= IN_FORM ? EXHAUSTED : TIRED}`
+        : subReason === "POOR_FORM" ? `form=${out.form}, threshold=${POOR_FORM}`
+        : `shape=${shape}, position=${out.position}, form=${out.form ?? "n/a"}`;
+      debugLog(
+        `[manager ${this.teamName}] minute=${view.minute} decision=SUBSTITUTE off=${out.name}(${out.id}) on=${on.name}(${on.id}) reason=${subReason}: ${reasonDetails}; gain=${best.gain.toFixed(1)}; formation=${view.formation}->${best.lineup.formation}`,
+      );
     }
 
-    if (view.subsLeft <= subbed.length) return [];
-    const incoming = view.bench
-      .filter((b) => b.available && !used.has(b.id) && fits(b.id, worst.position, own))
-      .sort((a, b) =>
-        this.ratingOf(b.id, worst.position)! - this.ratingOf(a.id, worst.position)!)[0];
-    if (!incoming) return [];
-
-    this.adjusted.add(worst.id);
-    const mate = mates[0];
-    if (mate) {
-      // The newcomer takes the teammate's slot, then the two trade places.
-      return [
-        { type: "SUBSTITUTE", offId: mate.id, onId: incoming.id },
-        { type: "SWAP_POSITIONS", aId: incoming.id, bId: worst.id },
-      ];
+    if (!lineup) return [];
+    const { positions, formation } = lineup;
+    if (poor && (subs.some((s) => s.offId === poor.id) || positions[poor.id] !== poor.position)) {
+      this.adjusted.add(poor.id);
     }
-    return [{ type: "SUBSTITUTE", offId: worst.id, onId: incoming.id }];
-  }
+    const moved = view.onPitch.some(
+      (p) => positions[p.id] !== undefined && positions[p.id] !== p.position);
 
-  private ratingOf(id: string, slot: SquadView["position"]): number | null {
-    const player = this.squad.find((p) => p.id === id);
-    return player ? this.rate(player, slot) : null;
+    const changed = subs.length > 0 || moved || newRed || formation !== view.formation;
+    if (!changed) return [];
+
+    const reasons = [
+      subs.length > 0 ? `${subs.length} substitution(s) selected` : "",
+      moved ? "best-fit player positions" : "",
+      formation !== view.formation ? "best-fit formation" : "",
+      newRed ? "red-card reorganization" : "",
+    ].filter(Boolean);
+    debugLog(
+      `[manager ${this.teamName}] minute=${view.minute} decision=MAKE_CHANGES formation=${view.formation}->${formation} reason=${reasons.join("; ")}`,
+    );
+    return [{ type: "MAKE_CHANGES", subs, formation, positions }];
   }
 }
