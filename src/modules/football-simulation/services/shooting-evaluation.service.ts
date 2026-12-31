@@ -10,6 +10,7 @@ type Point = { x: number; y: number };
 export class ShootingEvaluationService {
   private static readonly MIN_SHOT_QUALITY = 13;
   private static readonly REJECTED_SHOT_SCORE = -60;
+  private static readonly REJECTED_LONG_SHOT_SCORE = -25;
   private static readonly LONG_SHOOTER_BONUS = 10;
 
   evaluate(context: DecisionContext, candidate: DecisionCandidate): number {
@@ -30,7 +31,9 @@ export class ShootingEvaluationService {
       this.evaluateLane(from, goal, context);
 
     if (quality < ShootingEvaluationService.MIN_SHOT_QUALITY) {
-      return ShootingEvaluationService.REJECTED_SHOT_SCORE;
+      return this.isLongShot(distance, longShooter)
+        ? ShootingEvaluationService.REJECTED_LONG_SHOT_SCORE
+        : ShootingEvaluationService.REJECTED_SHOT_SCORE;
     }
 
     return quality;
@@ -48,11 +51,15 @@ export class ShootingEvaluationService {
     else score = -35;
 
     // A player who likes a shot from range sees more of the pitch as shootable.
-    if (longShooter && distance > 12 && distance <= 28) {
+    if (this.isLongShot(distance, longShooter)) {
       score += ShootingEvaluationService.LONG_SHOOTER_BONUS;
     }
 
     return score;
+  }
+
+  private isLongShot(distance: number, longShooter: boolean): boolean {
+    return longShooter && distance > 12 && distance <= 28;
   }
 
   // Wide of the goal means a small target. 0 = straight in front,

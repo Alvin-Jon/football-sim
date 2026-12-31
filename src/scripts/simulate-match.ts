@@ -4,7 +4,9 @@ import { MatchEngineService } from "../modules/football-simulation/services/matc
 import { MatchTUI } from "../tui/match-tui.js";
 import { ARSENAL, BARCELONA, BAYERN, CHELSEA, LIVERPOOL, MANCHESTER_CITY, MANCHESTER_UNITED, PSG, REAL_MADRID } from "../db/teams/index.js";
 import { createManagerSides } from "../modules/Manager-sim/manager-setup.service.js";
+import { PROFILES, type ManagerProfile } from "../modules/Manager-sim/controllers/manager-profile.js";
 import type { RefereeInstance } from "../modules/football-simulation/types/match.types.js";
+import { WOLVES } from "../db/teams/premier-league-teams.js";
 
 type Match = ReturnType<typeof MatchInitializationService.initialize>;
 type ManagerSides = ReturnType<typeof createManagerSides>;
@@ -25,6 +27,36 @@ const referee: RefereeInstance = {
 
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+type ProfileName = keyof typeof PROFILES;
+
+function isProfileName(value: string): value is ProfileName {
+  return Object.hasOwn(PROFILES, value);
+}
+
+function getManagerChoices(args: string[]) {
+  if (args.length > 2) {
+    throw new Error("Usage: npm run simulate -- [home-profile] [away-profile]");
+  }
+
+  const resolveProfile = (
+    name: string | undefined,
+    side: "home" | "away",
+  ): ManagerProfile => {
+    const profileName = name ?? "pragmatist";
+    if (!isProfileName(profileName)) {
+      throw new Error(
+        `Unknown ${side} manager profile "${profileName}". Choose from: ${Object.keys(PROFILES).join(", ")}`,
+      );
+    }
+    return PROFILES[profileName];
+  };
+
+  return {
+    home: { profile: resolveProfile(args[0], "home") },
+    away: { profile: resolveProfile(args[1], "away") },
+  };
+}
 
 async function runManagerDecisions(
   match: Match,
@@ -133,16 +165,19 @@ async function runHalf(
 }
 
 async function simulateMatch() {
+  const managerChoices = getManagerChoices(process.argv.slice(2));
   const tui = new MatchTUI();
 
   try {
     const neutralVenue = false;
-    const Home = BARCELONA;
-    const Away = LIVERPOOL;
+    const Home = WOLVES;
+    const Away = REAL_MADRID;
     const managers = createManagerSides(
       Home, Home.squadName!,
       Away, Away.squadName!,
       neutralVenue,
+      undefined,
+      managerChoices,
     );
     const homeTeam = managers.home.team;
     const awayTeam = managers.away.team;

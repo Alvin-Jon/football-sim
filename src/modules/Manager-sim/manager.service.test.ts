@@ -7,20 +7,85 @@ import { FormationCoordinatesService } from "../football-simulation/services/for
 import { MatchEngineService } from "../football-simulation/services/match-engine.service.js";
 import { MatchInitializationService } from "../football-simulation/services/match-initialization.service.js";
 import { PitchService } from "../football-simulation/services/pitch.service.js";
+import { AIManager } from "./controllers/ai-manager.js";
+import {
+  confidenceIn,
+  fitBonus,
+  PROFILES,
+} from "./controllers/manager-profile.js";
 import { createManagerSides } from "./manager-setup.service.js";
-import { RuleManager } from "./rule-manager.js";
 
-test("manager setup loads Bayern from its imported club label", () => {
+test("balanced profile has no player-fit preference but retains confidence", () => {
+  const player = CLUB_TEAMS[0]?.players[0];
+  assert.ok(player);
+  const rated = {
+    naturalPosition: "CB" as const,
+    ratings: { CB: 90 },
+    attributes: player.attributes,
+    traits: player.traits,
+  };
+
+  assert.equal(fitBonus(PROFILES.balanced, rated), 0);
+  assert.ok(confidenceIn(PROFILES.balanced, rated, 80) > 0);
+});
+
+test("counterattacker profile enables its offside trap", () => {
   const managers = createManagerSides(
     CHELSEA,
     CHELSEA.squadName!,
     BAYERN,
     BAYERN.squadName!,
     true,
+    undefined,
+    {
+      home: { profile: PROFILES.counterattacker },
+      away: { profile: PROFILES.pragmatist },
+    },
+  );
+
+  assert.equal(managers.home.team.tactics.offsideTrap, true);
+});
+
+test("manager setup loads Bayern from its imported club label", async () => {
+  const managers = createManagerSides(
+    CHELSEA,
+    CHELSEA.squadName!,
+    BAYERN,
+    BAYERN.squadName!,
+    true,
+    undefined,
+    {
+      home: { profile: PROFILES.pragmatist, ask: async () => "[]" },
+      away: { profile: PROFILES.idealist },
+    },
   );
 
   assert.equal(managers.home.team.players.length, 11);
   assert.equal(managers.away.team.players.length, 11);
+  assert.equal(new Set(managers.away.team.players.map((player) => player.id)).size, 11);
+  assert.ok(managers.home.brain instanceof AIManager);
+
+  const match = MatchInitializationService.initialize(
+    "manager-ai-validation-test",
+    managers.home.team,
+    managers.away.team,
+  );
+  const view = managers.home.seat.view(match);
+  let fallbackCalls = 0;
+  const fallback = {
+    decide: async () => {
+      fallbackCalls++;
+      return [];
+    },
+  };
+  const ai = new AIManager(
+    PROFILES.pragmatist,
+    async () => '[{"type":"SET_TACTICS","tactics":{"mentality":"INVALID"}}]',
+    fallback,
+  );
+
+  assert.deepEqual(await ai.decide(view), []);
+  assert.equal(fallbackCalls, 1);
 });
 
 test("halftime manager changes position players for the upcoming half", () => {
@@ -133,9 +198,10 @@ test("poor-form substitutions require 30 played minutes, but fatigue does not", 
   match.status = "HALF_TIME";
   match.clock.minute = 60;
 
-  const target = managers.home.team.players.find((player) =>
+  const initialView = managers.home.seat.view(match);
+  const target = initialView.onPitch.find((player) =>
     player.position !== "GK" &&
-    managers.home.seat.view(match).bench.some(
+    initialView.bench.some(
       (candidate) => candidate.ratings[player.position] !== undefined,
     ),
   );
@@ -165,7 +231,7 @@ test("poor-form substitutions require 30 played minutes, but fatigue does not", 
         : player,
     );
 
-    const actions = await new RuleManager({}, view.formation).decide(view);
+    const actions = await managers.home.brain.decide(view);
     return actions.flatMap((action) =>
       action.type === "MAKE_CHANGES" ? action.subs : [],
     );

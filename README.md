@@ -87,15 +87,25 @@ small club/player lookup example.
 
 ### Match managers
 
-`src/modules/Manager-sim/` contains the manager seat and rule-based manager.
-The seat exposes match and opponent statistics, validates tactical changes,
-substitutions, and formation changes, and records every action and result in
-its log. The rule manager selects the strongest XI across the supplied
-formations, chooses opening tactics from relative squad ratings, adapts to the
-opponent's defensive setup and the score, and reorganises after red cards. It
-can make situational and fatigue-based substitutions, up to the five-sub limit.
-`npm run simulate` demonstrates two managers for Real Madrid and Arsenal,
-including their imported benches and away-side nerves.
+`src/modules/Manager-sim/` contains the manager seat, manager profiles, and
+rule-based and optional AI-backed managers. Profiles influence squad selection,
+formation preferences, tactics, player valuation, and substitution thresholds.
+`createManagerSides` uses the Pragmatist profile by default; callers can supply
+different profiles or an `AskModel` callback for AI decisions. Invalid AI
+responses fall back to the profile's rule manager. Poor-form substitutions are
+only considered after that player has accumulated 30 minutes on the pitch.
+The profile's confidence dial scales how much a player's natural-position
+rating and manager fit affect poor-form decisions and substitution value.
+The manager seat validates tactical, substitution, and formation changes and
+records every action and result in its log.
+`npm run simulate` demonstrates two managers for Barcelona and Liverpool,
+including their imported benches and away-side nerves. Pass profile names after
+`--` to choose each side's manager, for example
+`npm run simulate -- idealist firebrand`; either side defaults to Pragmatist.
+The `balanced` profile is a baseline without attribute or trait preferences,
+while retaining confidence-based valuation and profile substitution behavior.
+The `counterattacker` profile favors pace, agility, shooting, Workhorse and
+Creator traits, and prefers 4-2-3-1 (CM) or 4-4-2.
 
 ### Server scaffold
 
@@ -149,7 +159,8 @@ Install dependencies with `npm install`, then use:
 npm run dev       # Start the Fastify server in watch mode
 npm run build     # Type-check and compile TypeScript into dist/
 npm start         # Start the compiled server
-npm run simulate  # Run the scripted two-half match simulation
+npm run simulate  # Run the scripted match (optional home/away profiles)
+npm run simulate -- idealist firebrand
 npm run simulate-h # Run the headless multi-match simulation
 npm run season -- 1 2 season-results.json
                   # Seed, legs (1 or 2), and output JSON path
@@ -177,11 +188,18 @@ At the end of the season, the runner prints and saves:
 - top 5 goalkeepers
 - a 4-3-3 team of the season
 
-`src/scripts/simulate-match.ts` creates a TUI match between Real Madrid and
-Arsenal, selects each team's strongest XI and bench, runs both rule-based
-managers at kickoff, halftime, and periodic stoppages, advances two halves, and
-checks the match lifecycle. The headless script accepts match count and seed
-arguments, for example:
+`src/scripts/simulate-match.ts` creates a TUI match between Barcelona and
+Liverpool, selects each team's strongest XI and bench, and runs each selected
+rule-based manager at kickoff, halftime, and periodic stoppages. It accepts
+optional home and away profile names (`pragmatist`, `idealist`, `firebrand`,
+`guardian`, `balanced`, or `counterattacker`), in that order; omitted profiles
+default to `pragmatist`. For example:
+
+```sh
+npm run simulate -- idealist firebrand
+```
+
+The headless script accepts match count and seed arguments, for example:
 
 ```sh
 npm run simulate-h -- 3 1
