@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { MatchInitializationService } from "../modules/football-simulation/services/match-initialization.service.js";
 import { MatchEngineService } from "../modules/football-simulation/services/match-engine.service.js";
 import { MatchTUI } from "../tui/match-tui.js";
-import { ARSENAL, REAL_MADRID } from "../db/teams/index.js";
+import { ARSENAL, BARCELONA, BAYERN, CHELSEA, LIVERPOOL, MANCHESTER_CITY, MANCHESTER_UNITED, PSG, REAL_MADRID } from "../db/teams/index.js";
 import { createManagerSides } from "../modules/Manager-sim/manager-setup.service.js";
 import type { RefereeInstance } from "../modules/football-simulation/types/match.types.js";
 
@@ -50,9 +50,15 @@ function updateTui(
 }
 
 function countSentOff(match: Match): number {
-  return [match.homeTeamState, match.awayTeamState]
-    .flatMap((state) => Object.values(state.playerStates))
-    .filter((state) => state.sentOff).length;
+  const sides = [
+    [match.homeTeam, match.homeTeamState],
+    [match.awayTeam, match.awayTeamState],
+  ] as const;
+  return sides.reduce(
+    (total, [team, state]) =>
+      total + team.players.filter((player) => state.playerStates[player.id]?.sentOff).length,
+    0,
+  );
 }
 
 async function runHalf(
@@ -131,11 +137,11 @@ async function simulateMatch() {
 
   try {
     const neutralVenue = false;
+    const Home = BARCELONA;
+    const Away = LIVERPOOL;
     const managers = createManagerSides(
-      REAL_MADRID,
-      "Real Madrid",
-      ARSENAL,
-      "Arsenal",
+      Home, Home.squadName!,
+      Away, Away.squadName!,
       neutralVenue,
     );
     const homeTeam = managers.home.team;

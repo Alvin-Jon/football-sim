@@ -174,8 +174,9 @@ export class RuleManager implements ManagerBrain {
       noKeeper && (view.subsLeft === 0 || !bench.some((b) => b.naturalPosition === "GK"));
 
     // A poor performer should be moved to a different job if it is cheap.
-    const poor = view.minute < 35 ? undefined : view.onPitch
-      .filter((p) => !p.sentOff && p.position !== "GK" && p.form !== null &&
+    const poor = view.onPitch
+      .filter((p) => !p.sentOff && p.position !== "GK" && p.minutesPlayed >= 30 &&
+        p.form !== null &&
         p.form < POOR_FORM && !this.adjusted.has(p.id))
       .sort((a, b) => a.form! - b.form!)[0];
 
@@ -184,7 +185,8 @@ export class RuleManager implements ManagerBrain {
       if (rating === undefined) return null;
       let total = rating;
       if ("stamina" in p) {
-        total -= Math.max(0, TIRED + 5 - p.stamina) * 0.4;
+        const stamina = p.stamina - (p.yellowCards > 0 ? 10 : 0);
+        total -= Math.max(0, TIRED + 5 - stamina);
         if (p.form !== null) total += (p.form - 6) * 3;
         if (p.position !== slot) total -= MOVE_COST;
         if (p.id === poor?.id && (slot === p.position || slot === MIRROR[p.position])) total -= 8;
@@ -217,7 +219,7 @@ export class RuleManager implements ManagerBrain {
     // Why would this player come off? null means he stays.
     const reason = (p: Candidate): SubReason | null => {
       if (!("stamina" in p)) return null; // only just picked to come on
-      if (noKeeper && !emergencyGoal) return "FORCED";
+      if (!emergencyGoal && !players.some((q) => q.naturalPosition === "GK")) return "FORCED";
       const stamina = p.stamina - (p.yellowCards > 0 ? 10 : 0);
       const limit = p.form !== null && p.form >= IN_FORM ? EXHAUSTED : TIRED;
       if (view.minute >= 55 && stamina < limit) return "FATIGUE";

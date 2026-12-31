@@ -1,0 +1,203 @@
+[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"} reason=opponent is using a high defensive line
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"}}
+[manager Bayern Munich] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line
+[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
+[manager Chelsea] minute=7 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=7 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=14 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=14 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=20 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=20 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=25 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=25 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=30 decision=SUBSTITUTE off=R. James(238074) on=M. Gusto(259307) reason=POOR_FORM: form=5.3, threshold=5.5; gain=8.1; formation=4-4-2 Diamond->4-4-2 Diamond
+[manager Chelsea] minute=30 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond reason=1 substitution(s) selected
+[manager home] minute=30 tick=36041 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"238074","onId":"259307"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238616":"ST","239231":"LB","247090":"CM","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","273018":"CM"}}
+[manager Bayern Munich] minute=30 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=36 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=36 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=41 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=41 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=46 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=46 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=53 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=53 decision=SUBSTITUTE off=J. Musiala(256790) on=N. Jackson(259197) reason=POOR_FORM: form=5.4, threshold=5.5; gain=6.8; formation=4-4-2->4-4-2
+[manager Bayern Munich] minute=53 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=53 tick=63600 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"256790","onId":"259197"}],"formation":"4-4-2","positions":{"167495":"GK","202126":"ST","209658":"CM","212622":"CM","213331":"CB","225375":"RB","229558":"CB","234396":"LB","241084":"LAM","247827":"RAM","259197":"ST"}}
+[manager Chelsea] minute=50 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=50 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=58 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=58 decision=SUBSTITUTE off=L. Goretzka(209658) on=R. Guerreiro(209889) reason=FATIGUE: stamina=54, adjusted=44, threshold=65; gain=19.1; formation=4-4-2->4-4-2
+[manager Bayern Munich] minute=58 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=58 tick=80056 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"209658","onId":"209889"}],"formation":"4-4-2","positions":{"167495":"GK","202126":"ST","209889":"CM","212622":"CM","213331":"CB","225375":"RB","229558":"CB","234396":"LB","241084":"LAM","247827":"RAM","259197":"ST"}}
+[manager Chelsea] minute=63 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=63 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=68 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"HIGH"} reason=opponent is using a high defensive line; chasing the score
+[manager home] minute=68 tick=91352 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"HIGH"}}
+[manager Bayern Munich] minute=68 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=73 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=73 decision=SUBSTITUTE off=J. Kimmich(212622) on=T. Bischof(263765) reason=FATIGUE: stamina=57, adjusted=57, threshold=65; gain=2.8; formation=4-4-2->4-4-2
+[manager Bayern Munich] minute=73 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=73 tick=98138 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"212622","onId":"263765"}],"formation":"4-4-2","positions":{"167495":"GK","202126":"ST","209889":"CM","213331":"CB","225375":"RB","229558":"CB","234396":"LB","241084":"LAM","247827":"RAM","259197":"ST","263765":"CM"}}
+[manager Chelsea] minute=78 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Bayern Munich] minute=78 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; protecting a late lead
+[manager away] minute=78 tick=103448 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
+[manager Chelsea] minute=86 decision=SET_TACTICS tactics={"style":"POSSESSION","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=trailing against a deep opponent; chasing the score late
+[manager Chelsea] minute=86 decision=SUBSTITUTE off=E. Fernández(247090) on=R. Lavia(263620) reason=FATIGUE: stamina=56, adjusted=56, threshold=65; gain=0.4; formation=4-4-2 Diamond->4-4-2 Diamond
+[manager Chelsea] minute=86 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond reason=1 substitution(s) selected
+[manager home] minute=86 tick=113134 applied=true action={"type":"SET_TACTICS","tactics":{"style":"POSSESSION","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager home] minute=86 tick=113134 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247090","onId":"263620"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238616":"ST","239231":"LB","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","263620":"CM","273018":"CM"}}
+[manager Bayern Munich] minute=86 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=92 decision=SET_TACTICS tactics={"style":"POSSESSION","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"} reason=opening game plan
+[manager home] minute=92 tick=120477 applied=true action={"type":"SET_TACTICS","tactics":{"style":"POSSESSION","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"}}
+[manager Bayern Munich] minute=92 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line; level score while opponent has a clear xG advantage
+[manager Bayern Munich] minute=92 decision=SUBSTITUTE off=M. Olise(247827) on=S. Gnabry(206113) reason=FATIGUE: stamina=60, adjusted=60, threshold=65; gain=2.3; formation=4-4-2->4-4-2
+[manager Bayern Munich] minute=92 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=92 tick=120477 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
+[manager away] minute=92 tick=120477 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247827","onId":"206113"}],"formation":"4-4-2","positions":{"167495":"GK","202126":"ST","206113":"RAM","209889":"CM","213331":"CB","225375":"RB","229558":"CB","234396":"LB","241084":"LAM","259197":"ST","263765":"CM"}}
+[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"} reason=opponent is using a high defensive line
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"}}
+[manager Bayern Munich] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line
+[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
+[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"} reason=opponent is using a high defensive line
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Paris Saint-Germain] minute=0 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=7 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Paris Saint-Germain] minute=7 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=14 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Paris Saint-Germain] minute=14 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=20 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Paris Saint-Germain] minute=20 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=26 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Paris Saint-Germain] minute=26 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=33 decision=SUBSTITUTE off=R. James(238074) on=M. Gusto(259307) reason=POOR_FORM: form=5.2, threshold=5.5; gain=8.4; formation=4-4-2 Diamond->4-4-2 Diamond
+[manager Chelsea] minute=33 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond reason=1 substitution(s) selected
+[manager home] minute=33 tick=40216 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"238074","onId":"259307"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238616":"ST","239231":"LB","247090":"CM","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","273018":"CM"}}
+[manager Paris Saint-Germain] minute=33 decision=SUBSTITUTE off=K. Kvaratskhelia(247635) on=B. Barcola(264652) reason=POOR_FORM: form=4.9, threshold=5.5; gain=8.3; formation=4-3-3->4-3-3
+[manager Paris Saint-Germain] minute=33 decision=MAKE_CHANGES formation=4-3-3->4-3-3 reason=1 substitution(s) selected
+[manager away] minute=33 tick=40216 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247635","onId":"264652"}],"formation":"4-3-3","positions":{"207865":"CB","226271":"CM","231443":"ST","235212":"RB","251752":"GK","252145":"LB","255253":"CM","256196":"CB","264652":"LW","271421":"RW","272834":"CM"}}
+[manager Chelsea] minute=52 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Paris Saint-Germain] minute=52 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=51 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Paris Saint-Germain] minute=51 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=56 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Paris Saint-Germain] minute=56 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=61 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Paris Saint-Germain] minute=61 decision=SUBSTITUTE off=Marquinhos(207865) on=L. Hernández(220814) reason=POOR_FORM: form=5.3, threshold=5.5; gain=4.1; formation=4-3-3->4-3-3
+[manager Paris Saint-Germain] minute=61 decision=MAKE_CHANGES formation=4-3-3->4-3-3 reason=1 substitution(s) selected
+[manager away] minute=61 tick=82357 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"207865","onId":"220814"}],"formation":"4-3-3","positions":{"220814":"CB","226271":"CM","231443":"ST","235212":"RB","251752":"GK","252145":"LB","255253":"CM","256196":"CB","264652":"LW","271421":"RW","272834":"CM"}}
+[manager Chelsea] minute=67 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; chasing the score
+[manager home] minute=67 tick=89084 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Paris Saint-Germain] minute=67 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=77 decision=SUBSTITUTE off=Andrey Santos(273018) on=R. Lavia(263620) reason=FATIGUE: stamina=59, adjusted=59, threshold=65; gain=15.1; formation=4-4-2 Diamond->4-4-2 Diamond
+[manager Chelsea] minute=77 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond reason=1 substitution(s) selected
+[manager home] minute=77 tick=101083 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238616":"ST","239231":"LB","247090":"CM","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","263620":"CM"}}
+[manager Paris Saint-Germain] minute=77 decision=SET_TACTICS tactics={"style":"POSSESSION","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=protecting a late lead
+[manager away] minute=77 tick=101083 applied=true action={"type":"SET_TACTICS","tactics":{"style":"POSSESSION","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
+[manager Chelsea] minute=85 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=trailing against a deep opponent; chasing the score late
+[manager Chelsea] minute=85 decision=SUBSTITUTE off=E. Fernández(247090) on=R. Sterling(202652) reason=FATIGUE: stamina=61, adjusted=61, threshold=65; gain=1.0; formation=4-4-2 Diamond->4-2-3-1 (DM)
+[manager Chelsea] minute=85 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-2-3-1 (DM) reason=1 substitution(s) selected; best-fit player positions; best-fit formation
+[manager home] minute=85 tick=110953 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager home] minute=85 tick=110953 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247090","onId":"202652"}],"formation":"4-2-3-1 (DM)","positions":{"202652":"LW","228789":"GK","230918":"CB","238616":"RW","239231":"LB","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","263620":"DM"}}
+[manager Paris Saint-Germain] minute=85 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; protecting a late lead
+[manager Paris Saint-Germain] minute=85 decision=SUBSTITUTE off=Vitinha(255253) on=W. Zaïre-Emery(270673) reason=FATIGUE: stamina=53, adjusted=53, threshold=65; gain=5.7; formation=4-3-3->4-1-2-3
+[manager Paris Saint-Germain] minute=85 decision=MAKE_CHANGES formation=4-3-3->4-1-2-3 reason=1 substitution(s) selected; best-fit formation
+[manager away] minute=85 tick=110953 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
+[manager away] minute=85 tick=110953 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"255253","onId":"270673"}],"formation":"4-1-2-3","positions":{"220814":"CB","226271":"CM","231443":"ST","235212":"RB","251752":"GK","252145":"LB","256196":"CB","264652":"LW","270673":"DM","271421":"RW","272834":"CM"}}
+[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"} reason=opponent is using a high defensive line
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Liverpool] minute=0 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=5 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=5 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=10 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=10 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=17 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=17 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=26 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=26 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=35 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=35 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=41 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=41 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=49 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=49 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=52 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=52 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=50 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=50 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Chelsea] minute=71 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; chasing the score
+[manager home] minute=71 tick=94076 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Liverpool] minute=71 decision=SUBSTITUTE off=C. Gakpo(242516) on=A. Robertson(216267) reason=FATIGUE: stamina=54, adjusted=54, threshold=65; gain=6.7; formation=4-4-2->4-4-2
+[manager Liverpool] minute=71 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=71 tick=94076 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"242516","onId":"216267"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","216267":"LAM","233731":"ST","237678":"CB","239837":"CM","246104":"CM","253149":"RB","256630":"ST","260908":"LB"}}
+[manager Chelsea] minute=78 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
+[manager Liverpool] minute=78 decision=SET_TACTICS tactics={"style":"POSSESSION","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=protecting a late lead
+[manager away] minute=78 tick=102432 applied=true action={"type":"SET_TACTICS","tactics":{"style":"POSSESSION","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
+[manager Chelsea] minute=84 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=trailing against a deep opponent; chasing the score late
+[manager Chelsea] minute=84 decision=SUBSTITUTE off=Andrey Santos(273018) on=R. Lavia(263620) reason=FATIGUE: stamina=55, adjusted=55, threshold=65; gain=4.8; formation=4-4-2 Diamond->4-4-2 Diamond
+[manager Chelsea] minute=84 decision=SUBSTITUTE off=E. Fernández(247090) on=R. Sterling(202652) reason=FATIGUE: stamina=63, adjusted=63, threshold=65; gain=3.3; formation=4-4-2 Diamond->4-2-3-1 (DM)
+[manager Chelsea] minute=84 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-2-3-1 (DM) reason=2 substitution(s) selected; best-fit player positions; best-fit formation
+[manager home] minute=84 tick=109500 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager home] minute=84 tick=109500 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"},{"offId":"247090","onId":"202652"}],"formation":"4-2-3-1 (DM)","positions":{"202652":"LW","228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","252042":"ST","256079":"DM","257534":"AM","262859":"CB","263620":"DM"}}
+[manager Liverpool] minute=84 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; protecting a late lead
+[manager Liverpool] minute=84 decision=SUBSTITUTE off=R. Gravenberch(246104) on=D. Szoboszlai(236772) reason=FATIGUE: stamina=42, adjusted=42, threshold=45; gain=21.2; formation=4-4-2->4-4-2
+[manager Liverpool] minute=84 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=84 tick=109500 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
+[manager away] minute=84 tick=109500 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"246104","onId":"236772"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","216267":"LAM","233731":"ST","236772":"CM","237678":"CB","239837":"CM","253149":"RB","256630":"ST","260908":"LB"}}
+[manager Chelsea] minute=89 decision=NO_ACTION formation=4-2-3-1 (DM) reason=no tactical or lineup changes selected
+[manager Liverpool] minute=89 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
+[manager Liverpool] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=opponent is using a high defensive line
+[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Barcelona] minute=7 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=7 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=13 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=13 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=19 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=19 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=28 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=28 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=34 decision=SUBSTITUTE off=Raphinha(233419) on=M. Rashford(231677) reason=POOR_FORM: form=5.1, threshold=5.5; gain=1.7; formation=4-4-2->4-4-2
+[manager Barcelona] minute=34 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager home] minute=34 tick=41003 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"233419","onId":"231677"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","228702":"CM","231677":"LAM","241486":"RB","244260":"ST","251854":"CM","253163":"CB","263578":"LB","277643":"RAM","278046":"CB"}}
+[manager Liverpool] minute=34 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=39 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=39 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=44 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=44 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=51 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=51 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=53 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=53 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=60 decision=SUBSTITUTE off=F. de Jong(228702) on=Gavi(264240) reason=FATIGUE: stamina=59, adjusted=59, threshold=65; gain=3.7; formation=4-4-2->4-4-2
+[manager Barcelona] minute=60 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager home] minute=60 tick=80068 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"228702","onId":"264240"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","231677":"LAM","241486":"RB","244260":"ST","251854":"CM","253163":"CB","263578":"LB","264240":"CM","277643":"RAM","278046":"CB"}}
+[manager Liverpool] minute=60 decision=SUBSTITUTE off=R. Gravenberch(246104) on=D. Szoboszlai(236772) reason=FATIGUE: stamina=53, adjusted=53, threshold=65; gain=12.0; formation=4-4-2->4-4-2
+[manager Liverpool] minute=60 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=60 tick=80068 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"246104","onId":"236772"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","233731":"ST","236772":"CM","237678":"CB","239837":"CM","242516":"LAM","253149":"RB","256630":"ST","260908":"LB"}}
+[manager Barcelona] minute=65 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line; chasing the score
+[manager home] minute=65 tick=85661 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
+[manager Liverpool] minute=65 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=70 decision=SUBSTITUTE off=Pedri(251854) on=Fermín(277179) reason=FATIGUE: stamina=54, adjusted=54, threshold=65; gain=3.3; formation=4-4-2->4-4-2
+[manager Barcelona] minute=70 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager home] minute=70 tick=91200 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"251854","onId":"277179"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","231677":"LAM","241486":"RB","244260":"ST","253163":"CB","263578":"LB","264240":"CM","277179":"CM","277643":"RAM","278046":"CB"}}
+[manager Liverpool] minute=70 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Barcelona] minute=75 decision=SUBSTITUTE off=Dani Olmo(244260) on=Ferran Torres(241461) reason=FATIGUE: stamina=64, adjusted=64, threshold=65; gain=2.8; formation=4-4-2->4-4-2
+[manager Barcelona] minute=75 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager home] minute=75 tick=97200 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"244260","onId":"241461"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","231677":"LAM","241461":"ST","241486":"RB","253163":"CB","263578":"LB","264240":"CM","277179":"CM","277643":"RAM","278046":"CB"}}
+[manager Liverpool] minute=75 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; protecting a late lead
+[manager Liverpool] minute=75 decision=SUBSTITUTE off=I. Konaté(237678) on=J. Gomez(225100) reason=FATIGUE: stamina=71, adjusted=61, threshold=65; gain=0.2; formation=4-4-2->4-4-2
+[manager Liverpool] minute=75 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=75 tick=97200 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
+[manager away] minute=75 tick=97200 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"237678","onId":"225100"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","225100":"CB","233731":"ST","236772":"CM","239837":"CM","242516":"LAM","253149":"RB","256630":"ST","260908":"LB"}}
+[manager Barcelona] minute=84 decision=SET_TACTICS tactics={"style":"TIKI_TAKA","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=trailing against a deep opponent; chasing the score late
+[manager Barcelona] minute=84 decision=SUBSTITUTE off=Lamine Yamal(277643) on=Eric García(245037) reason=FATIGUE: stamina=52, adjusted=52, threshold=65; gain=3.7; formation=4-4-2->4-4-2
+[manager Barcelona] minute=84 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager home] minute=84 tick=108191 applied=true action={"type":"SET_TACTICS","tactics":{"style":"TIKI_TAKA","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager home] minute=84 tick=108191 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"277643","onId":"245037"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","231677":"LAM","241461":"ST","241486":"RB","245037":"RAM","253163":"CB","263578":"LB","264240":"CM","277179":"CM","278046":"CB"}}
+[manager Liverpool] minute=84 decision=SUBSTITUTE off=C. Gakpo(242516) on=A. Robertson(216267) reason=FATIGUE: stamina=54, adjusted=54, threshold=65; gain=6.4; formation=4-4-2->4-4-2
+[manager Liverpool] minute=84 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
+[manager away] minute=84 tick=108191 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"242516","onId":"216267"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","216267":"LAM","225100":"CB","233731":"ST","236772":"CM","239837":"CM","253149":"RB","256630":"ST","260908":"LB"}}
+[manager Barcelona] minute=89 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
+[manager Liverpool] minute=89 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected

@@ -32,9 +32,15 @@ async function runManagerDecisions(
 }
 
 function countSentOff(match: Match): number {
-  return [match.homeTeamState, match.awayTeamState]
-    .flatMap((state) => Object.values(state.playerStates))
-    .filter((state) => state.sentOff).length;
+  const sides = [
+    [match.homeTeam, match.homeTeamState],
+    [match.awayTeam, match.awayTeamState],
+  ] as const;
+  return sides.reduce(
+    (total, [team, state]) =>
+      total + team.players.filter((player) => state.playerStates[player.id]?.sentOff).length,
+    0,
+  );
 }
 
 async function runHalf(

@@ -65,6 +65,7 @@ export interface PitchSpot {
 export interface SquadView extends PlayerProfile {
   position: PlayerPosition; // the slot he is playing now
   spot: PitchSpot;
+  minutesPlayed: number;
   stamina: number;
   yellowCards: number;
   sentOff: boolean;
@@ -203,6 +204,7 @@ export class ManagerSeat<P extends SquadPlayer> {
           ...this.profile(p as P),
           position: p.position,
           spot: spot(s?.position, direction),
+          minutesPlayed: match.statistics.players[p.id]?.minutesPlayed ?? 0,
           stamina: Math.round(s?.stamina ?? 0),
           yellowCards: s?.yellowCards ?? 0,
           sentOff: s?.sentOff ?? false,
@@ -392,6 +394,10 @@ export class ManagerSeat<P extends SquadPlayer> {
 
   private lineUp(match: MatchState): void {
     const { team, state, direction } = this.sides(match);
+    const lineupDirection =
+      match.status === "HALF_TIME"
+        ? direction === "LEFT_TO_RIGHT" ? "RIGHT_TO_LEFT" : "LEFT_TO_RIGHT"
+        : direction;
 
     for (const player of team.players) {
       const playerState = state.playerStates[player.id];
@@ -404,7 +410,7 @@ export class ManagerSeat<P extends SquadPlayer> {
 
       playerState.position = PitchService.transformPosition(
         FormationCoordinatesService.toPitch(slot.defensivePosition),
-        direction,
+        lineupDirection,
       );
       playerState.targetPosition = null;
       playerState.velocity = { x: 0, y: 0 };
