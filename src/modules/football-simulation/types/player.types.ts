@@ -72,11 +72,17 @@ export interface PlayerAttributes {
 export interface Player {
   id: string;
   name: string;
-
   position: PlayerPosition;
   personality: PlayerPersonality;
-
   attributes: PlayerAttributes;
-
   traits: PlayerTrait[];
+  secondaryPositions: PlayerPosition[];
+  overall: number;
+  potential: number;
+  age: number;
+  heightCm: number;
+  preferredFoot: "LEFT" | "RIGHT";
+  weakFoot: number; // 1-5
+  club: string;
+  nationality: string;
 }

@@ -1,7 +1,7 @@
 import type { Player } from "../../modules/football-simulation/types/player.types.js";
 import type { Team, TeamTactics } from "../../modules/football-simulation/types/team.types.js";
 import { getSquad } from "../real_players/load-players.js";
-import type { ImportedPlayer } from "../real_players/import-players.js";
+import type { Player as ImportedPlayer } from "../../modules/football-simulation/types/player.types.js";
 import { pickStartingXI } from "../real_players/player-selection.js";
 
 export type TeamRoster =

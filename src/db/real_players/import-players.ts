@@ -4,23 +4,11 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { parse } from "csv-parse/sync";
-import type { Player, PlayerAttributes, PlayerPersonality, PlayerPosition } from "../../modules/football-simulation/index.js";
+import type { Player as ImportedPlayer, PlayerAttributes, PlayerPersonality, PlayerPosition } from "../../modules/football-simulation/index.js";
 import type { PlayerTrait } from "../../modules/football-simulation/index.js";
 
 type Row = Record<string, string>;
 
-/** Extra CSV data your Player type doesn't hold yet. Safe to use anywhere a Player is expected. */
-export interface ImportedPlayer extends Player {
-  secondaryPositions: PlayerPosition[];
-  overall: number;
-  potential: number;
-  age: number;
-  heightCm: number;
-  preferredFoot: "LEFT" | "RIGHT";
-  weakFoot: number; // 1-5
-  club: string;
-  nationality: string;
-}
 
 const POSITIONS: Record<string, PlayerPosition> = {
   GK: "GK", CB: "CB", LB: "LB", RB: "RB", CDM: "DM", CM: "CM", CAM: "AM",

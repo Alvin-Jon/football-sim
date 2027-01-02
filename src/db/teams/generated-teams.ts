@@ -34,7 +34,7 @@ const TEAM_SEEDS: readonly {
   { id: "COASTAL", name: "Coastal City", color: "#2684a8", playerClass: "HIGH" },
   { id: "IRONHAVEN", name: "Ironhaven FC", color: "#555b66", playerClass: "HIGH" },
   { id: "EASTVALE", name: "Eastvale United", color: "#4b8b45", playerClass: "NORMAL" },
-  { id: "LAKESHORE", name: "Lakeshore FC", color: "#4361a8", playerClass: "NORMAL" },
+  { id: "LAKESHORE", name: "Lakeshore City", color: "#4361a8", playerClass: "NORMAL" },
   { id: "WESTPORT", name: "Westport Athletic", color: "#b7792b", playerClass: "ELITE" },
 ];
 

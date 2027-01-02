@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { MatchInitializationService } from "../modules/football-simulation/services/match-initialization.service.js";
 import { MatchEngineService } from "../modules/football-simulation/services/match-engine.service.js";
 import { MatchTUI } from "../tui/match-tui.js";
-import { ARSENAL, BARCELONA, BAYERN, CHELSEA, LIVERPOOL, MANCHESTER_CITY, MANCHESTER_UNITED, PSG, REAL_MADRID } from "../db/teams/index.js";
+import { ARSENAL, BARCELONA, BAYERN, BAYVIEW, CHELSEA, LIVERPOOL,
+   MANCHESTER_CITY, MANCHESTER_UNITED, PSG, REAL_MADRID,
+  MANFIELD, WESTPORT, NORTHBRIDGE
+  } from "../db/teams/index.js";
 import { createManagerSides } from "../modules/Manager-sim/manager-setup.service.js";
 import { PROFILES, type ManagerProfile } from "../modules/Manager-sim/controllers/manager-profile.js";
 import type { RefereeInstance } from "../modules/football-simulation/types/match.types.js";
@@ -170,8 +173,8 @@ async function simulateMatch() {
 
   try {
     const neutralVenue = false;
-    const Home = WOLVES;
-    const Away = REAL_MADRID;
+    const Home = WESTPORT;
+    const Away = BAYVIEW;
     const managers = createManagerSides(
       Home, Home.squadName!,
       Away, Away.squadName!,

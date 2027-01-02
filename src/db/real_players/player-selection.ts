@@ -1,7 +1,6 @@
 import type { FormationDefinition } from "../../modules/football-simulation/types/formation.types.js";
 import type { PlayerPosition } from "../../modules/football-simulation/types/player.types.js";
-import type { ImportedPlayer } from "./import-players.js";
-
+import type { Player as ImportedPlayer } from "../../modules/football-simulation/types/player.types.js";
 const COVER: Record<PlayerPosition, Partial<Record<PlayerPosition, number>>> = {
   GK: {},
   CB: { DM: 8, RB: 8, LB: 8 },

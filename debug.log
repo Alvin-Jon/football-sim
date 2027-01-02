@@ -1,460 +1,250 @@
-[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"} reason=opponent is using a high defensive line
-[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"}}
-[manager Bayern Munich] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
-[manager Chelsea] minute=7 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=7 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=14 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=14 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=20 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=20 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=25 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=25 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=30 decision=SUBSTITUTE off=R. James(238074) on=M. Gusto(259307) reason=POOR_FORM: form=5.3, threshold=5.5; gain=8.1; formation=4-4-2 Diamond->4-4-2 Diamond
-[manager Chelsea] minute=30 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond reason=1 substitution(s) selected
-[manager home] minute=30 tick=36041 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"238074","onId":"259307"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238616":"ST","239231":"LB","247090":"CM","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","273018":"CM"}}
-[manager Bayern Munich] minute=30 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=36 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=36 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=41 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=41 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=46 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=46 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=53 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=53 decision=SUBSTITUTE off=J. Musiala(256790) on=N. Jackson(259197) reason=POOR_FORM: form=5.4, threshold=5.5; gain=6.8; formation=4-4-2->4-4-2
-[manager Bayern Munich] minute=53 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=53 tick=63600 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"256790","onId":"259197"}],"formation":"4-4-2","positions":{"167495":"GK","202126":"ST","209658":"CM","212622":"CM","213331":"CB","225375":"RB","229558":"CB","234396":"LB","241084":"LAM","247827":"RAM","259197":"ST"}}
-[manager Chelsea] minute=50 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=50 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=58 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=58 decision=SUBSTITUTE off=L. Goretzka(209658) on=R. Guerreiro(209889) reason=FATIGUE: stamina=54, adjusted=44, threshold=65; gain=19.1; formation=4-4-2->4-4-2
-[manager Bayern Munich] minute=58 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=58 tick=80056 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"209658","onId":"209889"}],"formation":"4-4-2","positions":{"167495":"GK","202126":"ST","209889":"CM","212622":"CM","213331":"CB","225375":"RB","229558":"CB","234396":"LB","241084":"LAM","247827":"RAM","259197":"ST"}}
-[manager Chelsea] minute=63 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=63 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=68 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"HIGH"} reason=opponent is using a high defensive line; chasing the score
-[manager home] minute=68 tick=91352 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"HIGH"}}
-[manager Bayern Munich] minute=68 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=73 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=73 decision=SUBSTITUTE off=J. Kimmich(212622) on=T. Bischof(263765) reason=FATIGUE: stamina=57, adjusted=57, threshold=65; gain=2.8; formation=4-4-2->4-4-2
-[manager Bayern Munich] minute=73 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=73 tick=98138 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"212622","onId":"263765"}],"formation":"4-4-2","positions":{"167495":"GK","202126":"ST","209889":"CM","213331":"CB","225375":"RB","229558":"CB","234396":"LB","241084":"LAM","247827":"RAM","259197":"ST","263765":"CM"}}
-[manager Chelsea] minute=78 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Bayern Munich] minute=78 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; protecting a late lead
-[manager away] minute=78 tick=103448 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
-[manager Chelsea] minute=86 decision=SET_TACTICS tactics={"style":"POSSESSION","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=trailing against a deep opponent; chasing the score late
-[manager Chelsea] minute=86 decision=SUBSTITUTE off=E. Fernández(247090) on=R. Lavia(263620) reason=FATIGUE: stamina=56, adjusted=56, threshold=65; gain=0.4; formation=4-4-2 Diamond->4-4-2 Diamond
-[manager Chelsea] minute=86 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond reason=1 substitution(s) selected
-[manager home] minute=86 tick=113134 applied=true action={"type":"SET_TACTICS","tactics":{"style":"POSSESSION","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager home] minute=86 tick=113134 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247090","onId":"263620"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238616":"ST","239231":"LB","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","263620":"CM","273018":"CM"}}
-[manager Bayern Munich] minute=86 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=92 decision=SET_TACTICS tactics={"style":"POSSESSION","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"} reason=opening game plan
-[manager home] minute=92 tick=120477 applied=true action={"type":"SET_TACTICS","tactics":{"style":"POSSESSION","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"}}
-[manager Bayern Munich] minute=92 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line; level score while opponent has a clear xG advantage
-[manager Bayern Munich] minute=92 decision=SUBSTITUTE off=M. Olise(247827) on=S. Gnabry(206113) reason=FATIGUE: stamina=60, adjusted=60, threshold=65; gain=2.3; formation=4-4-2->4-4-2
-[manager Bayern Munich] minute=92 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=92 tick=120477 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
-[manager away] minute=92 tick=120477 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247827","onId":"206113"}],"formation":"4-4-2","positions":{"167495":"GK","202126":"ST","206113":"RAM","209889":"CM","213331":"CB","225375":"RB","229558":"CB","234396":"LB","241084":"LAM","259197":"ST","263765":"CM"}}
-[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"} reason=opponent is using a high defensive line
-[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"BALANCED","pressing":"MID_BLOCK","defensiveLine":"HIGH"}}
-[manager Bayern Munich] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
-[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"} reason=opponent is using a high defensive line
-[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager Paris Saint-Germain] minute=0 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=7 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Paris Saint-Germain] minute=7 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=14 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Paris Saint-Germain] minute=14 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=20 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Paris Saint-Germain] minute=20 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=26 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Paris Saint-Germain] minute=26 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=33 decision=SUBSTITUTE off=R. James(238074) on=M. Gusto(259307) reason=POOR_FORM: form=5.2, threshold=5.5; gain=8.4; formation=4-4-2 Diamond->4-4-2 Diamond
-[manager Chelsea] minute=33 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond reason=1 substitution(s) selected
-[manager home] minute=33 tick=40216 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"238074","onId":"259307"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238616":"ST","239231":"LB","247090":"CM","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","273018":"CM"}}
-[manager Paris Saint-Germain] minute=33 decision=SUBSTITUTE off=K. Kvaratskhelia(247635) on=B. Barcola(264652) reason=POOR_FORM: form=4.9, threshold=5.5; gain=8.3; formation=4-3-3->4-3-3
-[manager Paris Saint-Germain] minute=33 decision=MAKE_CHANGES formation=4-3-3->4-3-3 reason=1 substitution(s) selected
-[manager away] minute=33 tick=40216 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247635","onId":"264652"}],"formation":"4-3-3","positions":{"207865":"CB","226271":"CM","231443":"ST","235212":"RB","251752":"GK","252145":"LB","255253":"CM","256196":"CB","264652":"LW","271421":"RW","272834":"CM"}}
-[manager Chelsea] minute=52 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Paris Saint-Germain] minute=52 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=51 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Paris Saint-Germain] minute=51 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=56 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Paris Saint-Germain] minute=56 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=61 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Paris Saint-Germain] minute=61 decision=SUBSTITUTE off=Marquinhos(207865) on=L. Hernández(220814) reason=POOR_FORM: form=5.3, threshold=5.5; gain=4.1; formation=4-3-3->4-3-3
-[manager Paris Saint-Germain] minute=61 decision=MAKE_CHANGES formation=4-3-3->4-3-3 reason=1 substitution(s) selected
-[manager away] minute=61 tick=82357 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"207865","onId":"220814"}],"formation":"4-3-3","positions":{"220814":"CB","226271":"CM","231443":"ST","235212":"RB","251752":"GK","252145":"LB","255253":"CM","256196":"CB","264652":"LW","271421":"RW","272834":"CM"}}
-[manager Chelsea] minute=67 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; chasing the score
-[manager home] minute=67 tick=89084 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager Paris Saint-Germain] minute=67 decision=NO_ACTION formation=4-3-3 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=77 decision=SUBSTITUTE off=Andrey Santos(273018) on=R. Lavia(263620) reason=FATIGUE: stamina=59, adjusted=59, threshold=65; gain=15.1; formation=4-4-2 Diamond->4-4-2 Diamond
-[manager Chelsea] minute=77 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond reason=1 substitution(s) selected
-[manager home] minute=77 tick=101083 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238616":"ST","239231":"LB","247090":"CM","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","263620":"CM"}}
-[manager Paris Saint-Germain] minute=77 decision=SET_TACTICS tactics={"style":"POSSESSION","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=protecting a late lead
-[manager away] minute=77 tick=101083 applied=true action={"type":"SET_TACTICS","tactics":{"style":"POSSESSION","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
-[manager Chelsea] minute=85 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=trailing against a deep opponent; chasing the score late
-[manager Chelsea] minute=85 decision=SUBSTITUTE off=E. Fernández(247090) on=R. Sterling(202652) reason=FATIGUE: stamina=61, adjusted=61, threshold=65; gain=1.0; formation=4-4-2 Diamond->4-2-3-1 (DM)
-[manager Chelsea] minute=85 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-2-3-1 (DM) reason=1 substitution(s) selected; best-fit player positions; best-fit formation
-[manager home] minute=85 tick=110953 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager home] minute=85 tick=110953 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247090","onId":"202652"}],"formation":"4-2-3-1 (DM)","positions":{"202652":"LW","228789":"GK","230918":"CB","238616":"RW","239231":"LB","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","263620":"DM"}}
-[manager Paris Saint-Germain] minute=85 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; protecting a late lead
-[manager Paris Saint-Germain] minute=85 decision=SUBSTITUTE off=Vitinha(255253) on=W. Zaïre-Emery(270673) reason=FATIGUE: stamina=53, adjusted=53, threshold=65; gain=5.7; formation=4-3-3->4-1-2-3
-[manager Paris Saint-Germain] minute=85 decision=MAKE_CHANGES formation=4-3-3->4-1-2-3 reason=1 substitution(s) selected; best-fit formation
-[manager away] minute=85 tick=110953 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
-[manager away] minute=85 tick=110953 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"255253","onId":"270673"}],"formation":"4-1-2-3","positions":{"220814":"CB","226271":"CM","231443":"ST","235212":"RB","251752":"GK","252145":"LB","256196":"CB","264652":"LW","270673":"DM","271421":"RW","272834":"CM"}}
-[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"} reason=opponent is using a high defensive line
-[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager Liverpool] minute=0 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=5 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=5 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=10 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=10 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=17 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=17 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=26 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=26 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=35 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=35 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=41 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=41 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=49 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=49 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=52 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=52 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=50 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=50 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Chelsea] minute=71 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; chasing the score
-[manager home] minute=71 tick=94076 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager Liverpool] minute=71 decision=SUBSTITUTE off=C. Gakpo(242516) on=A. Robertson(216267) reason=FATIGUE: stamina=54, adjusted=54, threshold=65; gain=6.7; formation=4-4-2->4-4-2
-[manager Liverpool] minute=71 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=71 tick=94076 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"242516","onId":"216267"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","216267":"LAM","233731":"ST","237678":"CB","239837":"CM","246104":"CM","253149":"RB","256630":"ST","260908":"LB"}}
-[manager Chelsea] minute=78 decision=NO_ACTION formation=4-4-2 Diamond reason=no tactical or lineup changes selected
-[manager Liverpool] minute=78 decision=SET_TACTICS tactics={"style":"POSSESSION","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=protecting a late lead
-[manager away] minute=78 tick=102432 applied=true action={"type":"SET_TACTICS","tactics":{"style":"POSSESSION","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
-[manager Chelsea] minute=84 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=trailing against a deep opponent; chasing the score late
-[manager Chelsea] minute=84 decision=SUBSTITUTE off=Andrey Santos(273018) on=R. Lavia(263620) reason=FATIGUE: stamina=55, adjusted=55, threshold=65; gain=4.8; formation=4-4-2 Diamond->4-4-2 Diamond
-[manager Chelsea] minute=84 decision=SUBSTITUTE off=E. Fernández(247090) on=R. Sterling(202652) reason=FATIGUE: stamina=63, adjusted=63, threshold=65; gain=3.3; formation=4-4-2 Diamond->4-2-3-1 (DM)
-[manager Chelsea] minute=84 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-2-3-1 (DM) reason=2 substitution(s) selected; best-fit player positions; best-fit formation
-[manager home] minute=84 tick=109500 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager home] minute=84 tick=109500 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"},{"offId":"247090","onId":"202652"}],"formation":"4-2-3-1 (DM)","positions":{"202652":"LW","228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","252042":"ST","256079":"DM","257534":"AM","262859":"CB","263620":"DM"}}
-[manager Liverpool] minute=84 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; protecting a late lead
-[manager Liverpool] minute=84 decision=SUBSTITUTE off=R. Gravenberch(246104) on=D. Szoboszlai(236772) reason=FATIGUE: stamina=42, adjusted=42, threshold=45; gain=21.2; formation=4-4-2->4-4-2
-[manager Liverpool] minute=84 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=84 tick=109500 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
-[manager away] minute=84 tick=109500 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"246104","onId":"236772"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","216267":"LAM","233731":"ST","236772":"CM","237678":"CB","239837":"CM","253149":"RB","256630":"ST","260908":"LB"}}
-[manager Chelsea] minute=89 decision=NO_ACTION formation=4-2-3-1 (DM) reason=no tactical or lineup changes selected
-[manager Liverpool] minute=89 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line
-[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
-[manager Liverpool] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=opponent is using a high defensive line
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager Barcelona] minute=7 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=7 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=13 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=13 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=19 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=19 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=28 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=28 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=34 decision=SUBSTITUTE off=Raphinha(233419) on=M. Rashford(231677) reason=POOR_FORM: form=5.1, threshold=5.5; gain=1.7; formation=4-4-2->4-4-2
-[manager Barcelona] minute=34 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager home] minute=34 tick=41003 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"233419","onId":"231677"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","228702":"CM","231677":"LAM","241486":"RB","244260":"ST","251854":"CM","253163":"CB","263578":"LB","277643":"RAM","278046":"CB"}}
-[manager Liverpool] minute=34 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=39 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=39 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=44 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=44 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=51 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=51 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=53 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=53 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=60 decision=SUBSTITUTE off=F. de Jong(228702) on=Gavi(264240) reason=FATIGUE: stamina=59, adjusted=59, threshold=65; gain=3.7; formation=4-4-2->4-4-2
-[manager Barcelona] minute=60 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager home] minute=60 tick=80068 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"228702","onId":"264240"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","231677":"LAM","241486":"RB","244260":"ST","251854":"CM","253163":"CB","263578":"LB","264240":"CM","277643":"RAM","278046":"CB"}}
-[manager Liverpool] minute=60 decision=SUBSTITUTE off=R. Gravenberch(246104) on=D. Szoboszlai(236772) reason=FATIGUE: stamina=53, adjusted=53, threshold=65; gain=12.0; formation=4-4-2->4-4-2
-[manager Liverpool] minute=60 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=60 tick=80068 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"246104","onId":"236772"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","233731":"ST","236772":"CM","237678":"CB","239837":"CM","242516":"LAM","253149":"RB","256630":"ST","260908":"LB"}}
-[manager Barcelona] minute=65 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"} reason=opponent is using a high defensive line; chasing the score
-[manager home] minute=65 tick=85661 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"VERY_HIGH"}}
-[manager Liverpool] minute=65 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=70 decision=SUBSTITUTE off=Pedri(251854) on=Fermín(277179) reason=FATIGUE: stamina=54, adjusted=54, threshold=65; gain=3.3; formation=4-4-2->4-4-2
-[manager Barcelona] minute=70 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager home] minute=70 tick=91200 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"251854","onId":"277179"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","231677":"LAM","241486":"RB","244260":"ST","253163":"CB","263578":"LB","264240":"CM","277179":"CM","277643":"RAM","278046":"CB"}}
-[manager Liverpool] minute=70 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Barcelona] minute=75 decision=SUBSTITUTE off=Dani Olmo(244260) on=Ferran Torres(241461) reason=FATIGUE: stamina=64, adjusted=64, threshold=65; gain=2.8; formation=4-4-2->4-4-2
-[manager Barcelona] minute=75 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager home] minute=75 tick=97200 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"244260","onId":"241461"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","231677":"LAM","241461":"ST","241486":"RB","253163":"CB","263578":"LB","264240":"CM","277179":"CM","277643":"RAM","278046":"CB"}}
-[manager Liverpool] minute=75 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"} reason=opponent is using a high defensive line; protecting a late lead
-[manager Liverpool] minute=75 decision=SUBSTITUTE off=I. Konaté(237678) on=J. Gomez(225100) reason=FATIGUE: stamina=71, adjusted=61, threshold=65; gain=0.2; formation=4-4-2->4-4-2
-[manager Liverpool] minute=75 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=75 tick=97200 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"DEEP"}}
-[manager away] minute=75 tick=97200 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"237678","onId":"225100"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","225100":"CB","233731":"ST","236772":"CM","239837":"CM","242516":"LAM","253149":"RB","256630":"ST","260908":"LB"}}
-[manager Barcelona] minute=84 decision=SET_TACTICS tactics={"style":"TIKI_TAKA","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"} reason=trailing against a deep opponent; chasing the score late
-[manager Barcelona] minute=84 decision=SUBSTITUTE off=Lamine Yamal(277643) on=Eric García(245037) reason=FATIGUE: stamina=52, adjusted=52, threshold=65; gain=3.7; formation=4-4-2->4-4-2
-[manager Barcelona] minute=84 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager home] minute=84 tick=108191 applied=true action={"type":"SET_TACTICS","tactics":{"style":"TIKI_TAKA","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager home] minute=84 tick=108191 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"277643","onId":"245037"}],"formation":"4-4-2","positions":{"188545":"ST","192448":"GK","231677":"LAM","241461":"ST","241486":"RB","245037":"RAM","253163":"CB","263578":"LB","264240":"CM","277179":"CM","278046":"CB"}}
-[manager Liverpool] minute=84 decision=SUBSTITUTE off=C. Gakpo(242516) on=A. Robertson(216267) reason=FATIGUE: stamina=54, adjusted=54, threshold=65; gain=6.4; formation=4-4-2->4-4-2
-[manager Liverpool] minute=84 decision=MAKE_CHANGES formation=4-4-2->4-4-2 reason=1 substitution(s) selected
-[manager away] minute=84 tick=108191 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"242516","onId":"216267"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","216267":"LAM","225100":"CB","233731":"ST","236772":"CM","239837":"CM","253149":"RB","256630":"ST","260908":"LB"}}
-[manager Barcelona] minute=89 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=89 decision=NO_ACTION formation=4-4-2 reason=no tactical or lineup changes selected
-[manager Liverpool] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Chelsea] minute=33 decision=SUBSTITUTE off=T. Chalobah on=W. Fofana reason=POOR_FORM stamina=84 form=5.9 confidence=-0.23 gain=8.4
-[manager Chelsea] minute=33 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=33 tick=40548 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"230918","onId":"248695"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","238616":"RW","239231":"LB","247090":"CM","248695":"CB","256079":"DM","257534":"ST","259307":"RB","262859":"CB","273018":"CM"}}
-[manager Chelsea] minute=42 decision=SUBSTITUTE off=M. Gusto on=R. James reason=POOR_FORM stamina=75 form=6 confidence=0.04 gain=6.4
-[manager Chelsea] minute=42 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=42 tick=51020 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"259307","onId":"238074"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","238074":"RB","238616":"RW","239231":"LB","247090":"CM","248695":"CB","256079":"DM","257534":"ST","262859":"CB","273018":"CM"}}
-[manager Chelsea] minute=55 decision=SUBSTITUTE off=Andrey Santos on=R. Lavia reason=FATIGUE stamina=63 form=6.6 confidence=0.10 gain=-0.7
-[manager Chelsea] minute=55 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=55 tick=69600 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","238074":"RB","238616":"RW","239231":"LB","247090":"CM","248695":"CB","256079":"DM","257534":"ST","262859":"CB","263620":"CM"}}
-[manager Liverpool] minute=72 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager Liverpool] minute=72 decision=SUBSTITUTE off=F. Wirtz on=R. Gravenberch reason=FATIGUE stamina=60 form=7.2 confidence=0.35 gain=1.5
-[manager Liverpool] minute=72 decision=MAKE_CHANGES formation=4-4-2->4-4-2
-[manager away] minute=72 tick=90426 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager away] minute=72 tick=90426 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"256630","onId":"246104"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","233731":"ST","237678":"CB","239837":"CM","242516":"LAM","246104":"CM","253149":"RB","257289":"ST","260908":"LB"}}
-[manager Liverpool] minute=77 decision=SUBSTITUTE off=C. Gakpo on=F. Chiesa reason=FATIGUE stamina=59 form=6.4 confidence=-0.17 gain=2.8
-[manager Liverpool] minute=77 decision=MAKE_CHANGES formation=4-4-2->4-4-2
-[manager away] minute=77 tick=96538 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"242516","onId":"235805"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","233731":"ST","235805":"LAM","237678":"CB","239837":"CM","246104":"CM","253149":"RB","257289":"ST","260908":"LB"}}
-[manager Chelsea] minute=87 decision=SUBSTITUTE off=R. Sterling on=J. Gittens reason=FATIGUE stamina=63 form=7.2 confidence=-0.40 gain=6.4
-[manager Chelsea] minute=87 decision=SUBSTITUTE off=R. Lavia on=João Pedro reason=FATIGUE stamina=66 form=6.4 confidence=-0.29 gain=2.6
-[manager Chelsea] minute=87 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=87 tick=108240 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"202652","onId":"266032"},{"offId":"263620","onId":"252042"}],"formation":"4-1-2-3","positions":{"228789":"GK","238074":"RB","238616":"RW","239231":"LB","247090":"CM","248695":"CB","252042":"ST","256079":"DM","257534":"CM","262859":"CB","266032":"LW"}}
-[manager Liverpool] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Chelsea] minute=35 decision=SUBSTITUTE off=R. Sterling on=J. Gittens reason=POOR_FORM stamina=78 form=5.9 confidence=-0.40 gain=5.3
-[manager Chelsea] minute=35 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=35 tick=42844 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"202652","onId":"266032"}],"formation":"4-1-2-3","positions":{"228789":"GK","230918":"CB","238616":"RW","239231":"LB","247090":"CM","256079":"DM","257534":"ST","259307":"RB","262859":"CB","266032":"LW","273018":"CM"}}
-[manager Chelsea] minute=41 decision=SUBSTITUTE off=T. Chalobah on=W. Fofana reason=POOR_FORM stamina=71 form=5.8 confidence=-0.23 gain=14.6
-[manager Chelsea] minute=41 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=41 tick=50113 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"230918","onId":"248695"}],"formation":"4-1-2-3","positions":{"228789":"GK","238616":"RW","239231":"LB","247090":"CM","248695":"CB","256079":"DM","257534":"ST","259307":"RB","262859":"CB","266032":"LW","273018":"CM"}}
-[manager Chelsea] minute=56 decision=SUBSTITUTE off=Andrey Santos on=R. Lavia reason=FATIGUE stamina=62 form=6.8 confidence=0.10 gain=-0.4
-[manager Chelsea] minute=56 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=56 tick=76333 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"}],"formation":"4-1-2-3","positions":{"228789":"GK","238616":"RW","239231":"LB","247090":"CM","248695":"CB","256079":"DM","257534":"ST","259307":"RB","262859":"CB","263620":"CM","266032":"LW"}}
-[manager Liverpool] minute=68 decision=SUBSTITUTE off=F. Wirtz on=R. Gravenberch reason=FATIGUE stamina=60 form=6.1 confidence=0.35 gain=4.1
-[manager Liverpool] minute=68 decision=MAKE_CHANGES formation=4-4-2->4-4-2
-[manager away] minute=68 tick=91144 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"256630","onId":"246104"}],"formation":"4-4-2","positions":{"203376":"CB","209331":"RAM","212831":"GK","233731":"ST","237678":"CB","239837":"CM","242516":"LAM","246104":"CM","253149":"RB","257289":"ST","260908":"LB"}}
-[manager Chelsea] minute=75 decision=SUBSTITUTE off=Pedro Neto on=Estêvão reason=FATIGUE stamina=71 form=6.6 confidence=-0.22 gain=0.7
-[manager Chelsea] minute=75 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=75 tick=98593 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"238616","onId":"76687"}],"formation":"4-1-2-3","positions":{"76687":"RW","228789":"GK","239231":"LB","247090":"CM","248695":"CB","256079":"DM","257534":"ST","259307":"RB","262859":"CB","263620":"CM","266032":"LW"}}
-[manager Chelsea] minute=82 decision=SUBSTITUTE off=R. Lavia on=João Pedro reason=FATIGUE stamina=70 form=6.1 confidence=-0.29 gain=-0.3
-[manager Chelsea] minute=82 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=82 tick=107855 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"263620","onId":"252042"}],"formation":"4-1-2-3","positions":{"76687":"RW","228789":"GK","239231":"LB","247090":"CM","248695":"CB","252042":"ST","256079":"DM","257534":"CM","259307":"RB","262859":"CB","266032":"LW"}}
-[manager Liverpool] minute=82 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=82 tick=107855 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
+[manager Real Madrid] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"STANDARD","offsideTrap":true}
+[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"STANDARD","offsideTrap":true}}
+[manager Real Madrid] minute=23 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP","offsideTrap":true}
+[manager Real Madrid] minute=23 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
+[manager away] minute=23 tick=28126 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP","offsideTrap":true}}
+[manager away] minute=23 tick=28126 applied=true action={"type":"MAKE_CHANGES","subs":[],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","243812":"RW","248243":"CM","252371":"AM"}}
+[manager Paris Saint-Germain] minute=52 decision=SUBSTITUTE off=D. Doué on=B. Barcola reason=POOR_FORM stamina=75 form=6.1 confidence=-0.17 gain=3.8
+[manager Paris Saint-Germain] minute=52 decision=SUBSTITUTE off=Fabián Ruiz on=Lee Kang In reason=SHAPE stamina=69 form=6.5 confidence=-0.13 gain=4.9
+[manager Paris Saint-Germain] minute=52 decision=MAKE_CHANGES formation=4-1-2-3->4-3-3
+[manager home] minute=52 tick=62710 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"271421","onId":"264652"},{"offId":"226271","onId":"243780"}],"formation":"4-3-3","positions":{"207865":"CB","231443":"ST","235212":"RB","243780":"CM","247635":"LW","251752":"GK","252145":"LB","255253":"CM","256196":"CB","264652":"RW","272834":"CM"}}
+[manager Real Madrid] minute=52 decision=SUBSTITUTE off=Rodrygo on=D. Alaba reason=SHAPE stamina=75 form=6.4 confidence=-0.11 gain=52.9
+[manager Real Madrid] minute=52 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
+[manager away] minute=52 tick=62710 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"243812","onId":"197445"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","197445":"CB","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","248243":"CM","252371":"AM"}}
+[manager Paris Saint-Germain] minute=56 decision=SUBSTITUTE off=João Neves on=L. Hernández reason=FATIGUE stamina=62 form=7.4 confidence=0.12 gain=14.2
+[manager Paris Saint-Germain] minute=56 decision=MAKE_CHANGES formation=4-3-3->3-4-3
+[manager home] minute=56 tick=77214 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"272834","onId":"220814"}],"formation":"3-4-3","positions":{"207865":"CB","220814":"CB","231443":"ST","235212":"RAM","243780":"CM","247635":"LW","251752":"GK","252145":"LAM","255253":"CM","256196":"CB","264652":"RW"}}
+[manager Paris Saint-Germain] minute=61 decision=SET_TACTICS tactics={"style":"GEGENPRESS","mentality":"BALANCED","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager home] minute=61 tick=83979 applied=true action={"type":"SET_TACTICS","tactics":{"style":"GEGENPRESS","mentality":"BALANCED","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Real Madrid] minute=61 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"BALANCED","pressing":"OWN_HALF","defensiveLine":"DEEP","offsideTrap":true}
+[manager away] minute=61 tick=83979 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"BALANCED","pressing":"OWN_HALF","defensiveLine":"DEEP","offsideTrap":true}}
+[manager Paris Saint-Germain] minute=73 decision=SUBSTITUTE off=Nuno Mendes on=W. Zaïre-Emery reason=FATIGUE stamina=70 form=6.5 confidence=-0.07 gain=4.0
+[manager Paris Saint-Germain] minute=73 decision=MAKE_CHANGES formation=3-4-3->4-1-2-3
+[manager home] minute=73 tick=97610 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252145","onId":"270673"}],"formation":"4-1-2-3","positions":{"207865":"CB","220814":"LB","231443":"ST","235212":"RB","243780":"CM","247635":"LW","251752":"GK","255253":"CM","256196":"CB","264652":"RW","270673":"DM"}}
+[manager Paris Saint-Germain] minute=83 decision=SET_TACTICS tactics={"style":"GEGENPRESS","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager Paris Saint-Germain] minute=83 decision=SUBSTITUTE off=A. Hakimi on=I. Zabarnyi reason=FATIGUE stamina=54 form=6.8 confidence=0.35 gain=5.9
+[manager Paris Saint-Germain] minute=83 decision=MAKE_CHANGES formation=4-1-2-3->3-4-3
+[manager home] minute=83 tick=110340 applied=true action={"type":"SET_TACTICS","tactics":{"style":"GEGENPRESS","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager home] minute=83 tick=110340 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"235212","onId":"258781"}],"formation":"3-4-3","positions":{"207865":"CB","220814":"LAM","231443":"ST","243780":"RAM","247635":"LW","251752":"GK","255253":"CM","256196":"CB","258781":"CB","264652":"RW","270673":"CM"}}
+[manager Real Madrid] minute=83 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP","offsideTrap":true}
+[manager Real Madrid] minute=83 decision=SUBSTITUTE off=F. Valverde on=A. Tchouaméni reason=FATIGUE stamina=54 form=6.5 confidence=0.29 gain=0.5
+[manager Real Madrid] minute=83 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (DM)
+[manager away] minute=83 tick=110340 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP","offsideTrap":true}}
+[manager away] minute=83 tick=110340 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"241637"}],"formation":"4-2-3-1 (DM)","positions":{"192119":"GK","197445":"CB","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","241637":"DM","248243":"DM","252371":"AM"}}
+[manager Paris Saint-Germain] minute=93 decision=MAKE_CHANGES formation=3-4-3->3-4-3
+[manager home] minute=93 tick=121531 applied=true action={"type":"MAKE_CHANGES","subs":[],"formation":"3-4-3","positions":{"220814":"CB","231443":"ST","243780":"RAM","247635":"LW","251752":"GK","255253":"CM","256196":"CB","258781":"CB","264652":"LAM","270673":"CM"}}
+[manager Real Madrid] minute=93 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"STANDARD","offsideTrap":true}
+[manager Real Madrid] minute=93 decision=MAKE_CHANGES formation=4-2-3-1 (DM)->4-2-3-1 (CM)
+[manager away] minute=93 tick=121531 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"STANDARD","offsideTrap":true}}
+[manager away] minute=93 tick=121531 applied=true action={"type":"MAKE_CHANGES","subs":[],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","197445":"CB","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","241637":"CM","248243":"CM","252371":"AM"}}
 [manager Real Madrid] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
 [manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Real Madrid] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Chelsea] minute=59 decision=SUBSTITUTE off=T. Chalobah on=W. Fofana reason=POOR_FORM stamina=83 form=6.1 confidence=-0.23 gain=7.6
-[manager Chelsea] minute=59 decision=SUBSTITUTE off=Andrey Santos on=R. Lavia reason=FATIGUE stamina=58 form=7.4 confidence=0.10 gain=1.3
-[manager Chelsea] minute=59 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=59 tick=77053 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"230918","onId":"248695"},{"offId":"273018","onId":"263620"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","238616":"RW","239231":"LB","247090":"CM","248695":"CB","256079":"DM","257534":"ST","259307":"RB","262859":"CB","263620":"CM"}}
-[manager Chelsea] minute=64 decision=SUBSTITUTE off=E. Fernández on=João Pedro reason=FATIGUE stamina=60 form=6.7 confidence=0.32 gain=1.2
-[manager Chelsea] minute=64 decision=MAKE_CHANGES formation=4-1-2-3->4-2-3-1 (DM)
-[manager home] minute=64 tick=82800 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247090","onId":"252042"}],"formation":"4-2-3-1 (DM)","positions":{"202652":"LW","228789":"GK","238616":"RW","239231":"LB","248695":"CB","252042":"ST","256079":"DM","257534":"AM","259307":"RB","262859":"CB","263620":"DM"}}
-[manager Chelsea] minute=75 decision=SET_TACTICS tactics={"style":"GEGENPRESS","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
-[manager Chelsea] minute=75 decision=SUBSTITUTE off=M. Gusto on=R. James reason=FATIGUE stamina=70 form=6 confidence=0.04 gain=11.4
-[manager Chelsea] minute=75 decision=MAKE_CHANGES formation=4-2-3-1 (DM)->4-2-3-1 (DM)
-[manager home] minute=75 tick=96191 applied=true action={"type":"SET_TACTICS","tactics":{"style":"GEGENPRESS","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager home] minute=75 tick=96191 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"259307","onId":"238074"}],"formation":"4-2-3-1 (DM)","positions":{"202652":"LW","228789":"GK","238074":"RB","238616":"RW","239231":"LB","248695":"CB","252042":"ST","256079":"DM","257534":"AM","262859":"CB","263620":"DM"}}
-[manager Real Madrid] minute=75 decision=SUBSTITUTE off=E. Camavinga on=A. Güler reason=FATIGUE stamina=53 form=8.3 confidence=-0.34 gain=18.1
-[manager Real Madrid] minute=75 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=75 tick=96191 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"248243","onId":"264309"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","252371":"AM","264309":"CM"}}
-[manager Real Madrid] minute=81 decision=SUBSTITUTE off=J. Bellingham on=Brahim reason=FATIGUE stamina=49 form=7.4 confidence=0.36 gain=0.5
-[manager Real Madrid] minute=81 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=81 tick=103722 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"231410"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231410":"AM","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","264309":"CM"}}
-[manager Chelsea] minute=86 decision=SUBSTITUTE off=Marc Cucurella on=J. Hato reason=FATIGUE stamina=59 form=7 confidence=0.32 gain=0.9
-[manager Chelsea] minute=86 decision=MAKE_CHANGES formation=4-2-3-1 (DM)->4-2-3-1 (DM)
-[manager home] minute=86 tick=109879 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239231","onId":"272978"}],"formation":"4-2-3-1 (DM)","positions":{"202652":"LW","228789":"GK","238074":"RB","238616":"RW","248695":"CB","252042":"ST","256079":"DM","257534":"AM","262859":"CB","263620":"DM","272978":"LB"}}
-[manager Real Madrid] minute=92 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=41 form=7.7 confidence=0.29 gain=9.0
-[manager Real Madrid] minute=92 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=92 tick=117128 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"222509"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231410":"AM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","264309":"CM"}}
-[manager Real Madrid] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Chelsea] minute=34 decision=SUBSTITUTE off=C. Palmer on=João Pedro reason=POOR_FORM stamina=85 form=5.3 confidence=0.20 gain=4.3
-[manager Chelsea] minute=34 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=34 tick=41009 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"257534","onId":"252042"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","230918":"CB","238616":"RW","239231":"LB","247090":"CM","252042":"ST","256079":"DM","259307":"RB","262859":"CB","273018":"CM"}}
-[manager Chelsea] minute=41 decision=SUBSTITUTE off=M. Gusto on=R. James reason=POOR_FORM stamina=76 form=6 confidence=0.04 gain=5.4
-[manager Chelsea] minute=41 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=41 tick=50180 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"259307","onId":"238074"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","252042":"ST","256079":"DM","262859":"CB","273018":"CM"}}
-[manager Chelsea] minute=46 decision=SUBSTITUTE off=R. Sterling on=J. Gittens reason=POOR_FORM stamina=76 form=6.4 confidence=-0.40 gain=4.3
-[manager Chelsea] minute=46 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=46 tick=55472 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"202652","onId":"266032"}],"formation":"4-1-2-3","positions":{"228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","252042":"ST","256079":"DM","262859":"CB","266032":"LW","273018":"CM"}}
-[manager Chelsea] minute=60 decision=SUBSTITUTE off=Andrey Santos on=R. Lavia reason=FATIGUE stamina=61 form=6.4 confidence=0.10 gain=2.0
-[manager Chelsea] minute=60 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=60 tick=75317 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"}],"formation":"4-1-2-3","positions":{"228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","252042":"ST","256079":"DM","262859":"CB","263620":"CM","266032":"LW"}}
-[manager Real Madrid] minute=71 decision=SUBSTITUTE off=E. Camavinga on=A. Güler reason=FATIGUE stamina=62 form=7.3 confidence=-0.34 gain=1.4
-[manager Real Madrid] minute=71 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=71 tick=88641 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"248243","onId":"264309"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","252371":"AM","264309":"CM"}}
-[manager Real Madrid] minute=83 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=50 form=7.2 confidence=0.29 gain=1.2
-[manager Real Madrid] minute=83 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=83 tick=103045 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"222509"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231747":"ST","238794":"LW","240130":"CB","243812":"RW","252371":"AM","264309":"CM"}}
-[manager Chelsea] minute=90 decision=SUBSTITUTE off=R. James on=W. Fofana reason=FATIGUE stamina=67 form=6.1 confidence=-0.12 gain=7.0
-[manager Chelsea] minute=90 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=90 tick=110955 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"238074","onId":"248695"}],"formation":"4-1-2-3","positions":{"228789":"GK","230918":"RB","238616":"RW","239231":"LB","247090":"CM","248695":"CB","252042":"ST","256079":"DM","262859":"CB","263620":"CM","266032":"LW"}}
-[manager Real Madrid] minute=90 decision=SUBSTITUTE off=J. Bellingham on=Brahim reason=FATIGUE stamina=48 form=6.7 confidence=0.36 gain=3.1
-[manager Real Madrid] minute=90 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=90 tick=110955 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"231410"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231410":"AM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","264309":"CM"}}
-[manager Real Madrid] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Chelsea] minute=36 decision=SUBSTITUTE off=M. Gusto on=R. James reason=POOR_FORM stamina=81 form=6 confidence=0.04 gain=4.6
-[manager Chelsea] minute=36 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=36 tick=43937 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"259307","onId":"238074"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","256079":"DM","257534":"ST","262859":"CB","273018":"CM"}}
-[manager Chelsea] minute=76 decision=SUBSTITUTE off=Andrey Santos on=R. Lavia reason=FATIGUE stamina=51 form=8.5 confidence=0.10 gain=4.3
-[manager Chelsea] minute=76 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=76 tick=96128 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","256079":"DM","257534":"ST","262859":"CB","263620":"CM"}}
-[manager Real Madrid] minute=76 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager Real Madrid] minute=76 decision=SUBSTITUTE off=E. Camavinga on=A. Güler reason=FATIGUE stamina=61 form=7 confidence=-0.34 gain=3.1
-[manager Real Madrid] minute=76 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=76 tick=96128 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager away] minute=76 tick=96128 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"248243","onId":"264309"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","252371":"AM","264309":"CM"}}
-[manager Chelsea] minute=83 decision=SUBSTITUTE off=T. Chalobah on=W. Fofana reason=FATIGUE stamina=68 form=7.3 confidence=-0.23 gain=4.1
-[manager Chelsea] minute=83 decision=SUBSTITUTE off=Marc Cucurella on=J. Hato reason=FATIGUE stamina=59 form=6.5 confidence=0.32 gain=2.8
-[manager Chelsea] minute=83 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=83 tick=104852 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"230918","onId":"248695"},{"offId":"239231","onId":"272978"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","238074":"RB","238616":"RW","247090":"CM","248695":"CB","256079":"DM","257534":"ST","262859":"CB","263620":"CM","272978":"LB"}}
-[manager Real Madrid] minute=83 decision=SUBSTITUTE off=J. Bellingham on=Brahim reason=FATIGUE stamina=50 form=6.8 confidence=0.36 gain=0.9
-[manager Real Madrid] minute=83 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=83 tick=104852 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"231410"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231410":"AM","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","264309":"CM"}}
-[manager Real Madrid] minute=88 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=88 tick=111092 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Chelsea] minute=95 decision=SUBSTITUTE off=E. Fernández on=João Pedro reason=FATIGUE stamina=47 form=7.2 confidence=0.32 gain=1.4
-[manager Chelsea] minute=95 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=95 tick=119104 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"247090","onId":"252042"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","238074":"RB","238616":"RW","248695":"CB","252042":"ST","256079":"DM","257534":"CM","262859":"CB","263620":"CM","272978":"LB"}}
-[manager Real Madrid] minute=95 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager Real Madrid] minute=95 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=47 form=7.1 confidence=0.29 gain=4.4
+[manager Westport Athletic] minute=37 decision=SUBSTITUTE off=Matthews Andre on=Liam Doyle reason=POOR_FORM stamina=79 form=5.9 confidence=-0.36 gain=4.0
+[manager Westport Athletic] minute=37 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=37 tick=45149 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"andre","onId":"liam-doyle"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","liam-doyle":"LB","daniel":"RB","thomas":"DM","elias":"CM","eric":"CM","D-brandt":"LW","sebastian":"ST","Alonso":"RW"}}
+[manager Westport Athletic] minute=57 decision=SUBSTITUTE off=Elias on=Mateo Silva reason=FATIGUE stamina=59 form=6.9 confidence=0.18 gain=9.2
+[manager Westport Athletic] minute=57 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=57 tick=74145 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"elias","onId":"mateo-silva"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","liam-doyle":"LB","daniel":"RB","thomas":"DM","mateo-silva":"CM","eric":"CM","D-brandt":"LW","sebastian":"ST","Alonso":"RW"}}
+[manager Real Madrid] minute=57 decision=SUBSTITUTE off=E. Camavinga on=A. Güler reason=FATIGUE stamina=72 form=6.5 confidence=-0.34 gain=3.3
+[manager Real Madrid] minute=57 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
+[manager away] minute=57 tick=74145 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"248243","onId":"264309"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","252371":"AM","264309":"CM"}}
+[manager Real Madrid] minute=72 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
+[manager away] minute=72 tick=91381 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
+[manager Westport Athletic] minute=88 decision=SUBSTITUTE off=Liam Doyle on=Kofi Mensah reason=FATIGUE stamina=68 form=6.5 confidence=-0.45 gain=0.0
+[manager Westport Athletic] minute=88 decision=SUBSTITUTE off=Eric Jones on=Noah Lind reason=FATIGUE stamina=50 form=7.1 confidence=0.23 gain=-0.3
+[manager Westport Athletic] minute=88 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=88 tick=111577 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"liam-doyle","onId":"kofi-mensah"},{"offId":"eric","onId":"noah-lind"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","kofi-mensah":"LB","daniel":"RB","thomas":"CM","mateo-silva":"CM","noah-lind":"DM","D-brandt":"LW","sebastian":"ST","Alonso":"RW"}}
+[manager Real Madrid] minute=88 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=44 form=7.8 confidence=0.29 gain=5.8
+[manager Real Madrid] minute=88 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
+[manager away] minute=88 tick=111577 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"222509"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231747":"ST","238794":"LW","240130":"CB","243812":"RW","252371":"AM","264309":"CM"}}
+[manager Real Madrid] minute=95 decision=SUBSTITUTE off=K. Mbappé on=Brahim reason=FATIGUE stamina=48 form=6.6 confidence=0.44 gain=4.1
+[manager Real Madrid] minute=95 decision=SUBSTITUTE off=F. Mendy on=Álvaro Carreras reason=FATIGUE stamina=62 form=7 confidence=-0.29 gain=3.9
 [manager Real Madrid] minute=95 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=95 tick=119104 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager away] minute=95 tick=119104 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"222509"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231410":"AM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","264309":"CM"}}
-[manager Chelsea] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager away] minute=95 tick=119510 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"231747","onId":"231410"},{"offId":"228618","onId":"268889"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","231281":"RB","231410":"RW","238794":"LW","240130":"CB","243812":"ST","252371":"AM","264309":"CM","268889":"LB"}}
+[manager Real Madrid] minute=34 decision=SUBSTITUTE off=Éder Militão on=D. Alaba reason=POOR_FORM stamina=83 form=5.9 confidence=0.02 gain=0.0
+[manager Real Madrid] minute=34 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=34 tick=41517 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"240130","onId":"197445"}],"formation":"4-1-2-3","positions":{"192119":"GK","197445":"CB","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","241637":"DM","243812":"RW","252371":"CM"}}
+[manager Westport Athletic] minute=39 decision=SUBSTITUTE off=Alonso on=Kenji Sato reason=POOR_FORM stamina=80 form=5.3 confidence=-0.27 gain=5.8
+[manager Westport Athletic] minute=39 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=39 tick=47751 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"Alonso","onId":"kenji-sato"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","andre":"LB","daniel":"RB","thomas":"DM","elias":"CM","eric":"CM","D-brandt":"LW","sebastian":"ST","kenji-sato":"RW"}}
+[manager Real Madrid] minute=39 decision=SUBSTITUTE off=A. Tchouaméni on=E. Camavinga reason=POOR_FORM stamina=79 form=6.2 confidence=-0.21 gain=2.0
+[manager Real Madrid] minute=39 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=39 tick=47751 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"241637","onId":"248243"}],"formation":"4-1-2-3","positions":{"192119":"GK","197445":"CB","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","243812":"RW","248243":"DM","252371":"CM"}}
+[manager Westport Athletic] minute=46 decision=SUBSTITUTE off=Elias on=Mateo Silva reason=POOR_FORM stamina=56 form=5.8 confidence=0.18 gain=24.3
+[manager Westport Athletic] minute=46 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=46 tick=56005 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"elias","onId":"mateo-silva"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","andre":"LB","daniel":"RB","thomas":"DM","mateo-silva":"CM","eric":"CM","D-brandt":"LW","sebastian":"ST","kenji-sato":"RW"}}
+[manager Westport Athletic] minute=48 decision=SUBSTITUTE off=Matthews Andre on=Liam Doyle reason=POOR_FORM stamina=77 form=6.3 confidence=-0.36 gain=2.5
+[manager Westport Athletic] minute=48 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=48 tick=57600 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"andre","onId":"liam-doyle"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","liam-doyle":"LB","daniel":"RB","thomas":"DM","mateo-silva":"CM","eric":"CM","D-brandt":"LW","sebastian":"ST","kenji-sato":"RW"}}
+[manager Westport Athletic] minute=67 decision=MAKE_CHANGES formation=4-1-2-3->4-4-2 Diamond
+[manager home] minute=67 tick=84390 applied=true action={"type":"MAKE_CHANGES","subs":[],"formation":"4-4-2 Diamond","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","liam-doyle":"LB","daniel":"RB","thomas":"DM","mateo-silva":"CM","eric":"CM","D-brandt":"ST","sebastian":"ST","kenji-sato":"AM"}}
+[manager Westport Athletic] minute=74 decision=SET_TACTICS tactics={"style":"GEGENPRESS","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager home] minute=74 tick=92861 applied=true action={"type":"SET_TACTICS","tactics":{"style":"GEGENPRESS","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Real Madrid] minute=79 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=57 form=7.3 confidence=0.30 gain=-0.2
+[manager Real Madrid] minute=79 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=79 tick=98400 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"222509"}],"formation":"4-1-2-3","positions":{"192119":"GK","197445":"CB","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231747":"ST","238794":"LW","243812":"RW","248243":"DM","252371":"CM"}}
+[manager Westport Athletic] minute=93 decision=SUBSTITUTE off=Mateo Silva on=Noah Lind reason=FATIGUE stamina=61 form=7 confidence=-0.25 gain=-0.7
+[manager Westport Athletic] minute=93 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond
+[manager home] minute=93 tick=115371 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"mateo-silva","onId":"noah-lind"}],"formation":"4-4-2 Diamond","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","liam-doyle":"LB","daniel":"RB","thomas":"CM","noah-lind":"DM","eric":"CM","D-brandt":"ST","sebastian":"ST","kenji-sato":"AM"}}
+[manager Real Madrid] minute=93 decision=SUBSTITUTE off=J. Bellingham on=A. Güler reason=FATIGUE stamina=42 form=10 confidence=0.36 gain=1.9
+[manager Real Madrid] minute=93 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=93 tick=115371 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"264309"}],"formation":"4-1-2-3","positions":{"192119":"GK","197445":"CB","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231747":"ST","238794":"LW","243812":"RW","248243":"DM","264309":"CM"}}
+[manager Westport Athletic] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
 [manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager Chelsea] minute=44 decision=SUBSTITUTE off=Andrey Santos on=R. Lavia reason=POOR_FORM stamina=64 form=4.7 confidence=-0.11 gain=11.3
-[manager Chelsea] minute=44 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond
-[manager home] minute=44 tick=53469 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"}],"formation":"4-4-2 Diamond","positions":{"228789":"GK","230918":"CB","238074":"RB","239231":"LB","247090":"CM","252042":"ST","256079":"DM","257534":"AM","259031":"ST","262859":"CB","263620":"CM"}}
-[manager Real Madrid] minute=60 decision=SUBSTITUTE off=E. Camavinga on=A. Güler reason=FATIGUE stamina=73 form=6.2 confidence=-0.34 gain=3.0
-[manager Real Madrid] minute=60 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=60 tick=76067 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"248243","onId":"264309"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","252371":"AM","264309":"CM"}}
-[manager Chelsea] minute=70 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
-[manager home] minute=70 tick=88556 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager Chelsea] minute=82 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
-[manager Chelsea] minute=82 decision=SUBSTITUTE off=R. Lavia on=J. Gittens reason=POOR_FORM stamina=66 form=5.3 confidence=-0.26 gain=6.2
-[manager Chelsea] minute=82 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2
-[manager home] minute=82 tick=102963 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager home] minute=82 tick=102963 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"263620","onId":"266032"}],"formation":"4-4-2","positions":{"228789":"GK","230918":"CB","238074":"RB","239231":"LB","247090":"CM","252042":"ST","256079":"CM","257534":"RAM","259031":"ST","262859":"CB","266032":"LAM"}}
-[manager Real Madrid] minute=82 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=82 tick=102963 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Real Madrid] minute=87 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=43 form=7.6 confidence=0.29 gain=7.3
-[manager Real Madrid] minute=87 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=87 tick=108080 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"222509"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231747":"ST","238794":"LW","240130":"CB","243812":"RW","252371":"AM","264309":"CM"}}
-[manager Real Madrid] minute=93 decision=SUBSTITUTE off=J. Bellingham on=Brahim reason=FATIGUE stamina=44 form=7.9 confidence=0.36 gain=4.3
-[manager Real Madrid] minute=93 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=93 tick=115434 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"231410"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231410":"AM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","264309":"CM"}}
-[manager Real Madrid] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Chelsea] minute=31 decision=SUBSTITUTE off=M. Gusto on=R. James reason=POOR_FORM stamina=83 form=5.8 confidence=0.04 gain=5.3
-[manager Chelsea] minute=31 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=31 tick=37200 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"259307","onId":"238074"}],"formation":"4-1-2-3","positions":{"202652":"LW","228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","256079":"DM","257534":"ST","262859":"CB","273018":"CM"}}
-[manager Chelsea] minute=36 decision=SUBSTITUTE off=R. Sterling on=J. Gittens reason=POOR_FORM stamina=84 form=5.9 confidence=-0.40 gain=5.3
-[manager Chelsea] minute=36 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=36 tick=44319 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"202652","onId":"266032"}],"formation":"4-1-2-3","positions":{"228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","256079":"DM","257534":"ST","262859":"CB","266032":"LW","273018":"CM"}}
-[manager Chelsea] minute=47 decision=SUBSTITUTE off=C. Palmer on=João Pedro reason=POOR_FORM stamina=82 form=5.8 confidence=0.20 gain=2.4
-[manager Chelsea] minute=47 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=47 tick=56815 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"257534","onId":"252042"}],"formation":"4-1-2-3","positions":{"228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","252042":"ST","256079":"DM","262859":"CB","266032":"LW","273018":"CM"}}
-[manager Chelsea] minute=59 decision=SUBSTITUTE off=Andrey Santos on=R. Lavia reason=FATIGUE stamina=61 form=6.3 confidence=0.10 gain=2.4
-[manager Chelsea] minute=59 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=59 tick=78762 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"273018","onId":"263620"}],"formation":"4-1-2-3","positions":{"228789":"GK","230918":"CB","238074":"RB","238616":"RW","239231":"LB","247090":"CM","252042":"ST","256079":"DM","262859":"CB","263620":"CM","266032":"LW"}}
-[manager Real Madrid] minute=59 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP","offsideTrap":true}
-[manager Real Madrid] minute=59 decision=SUBSTITUTE off=Rodrygo on=A. Tchouaméni reason=SHAPE stamina=88 form=6.5 confidence=-0.11 gain=5.2
-[manager Real Madrid] minute=59 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (DM)
-[manager away] minute=59 tick=78762 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP","offsideTrap":true}}
-[manager away] minute=59 tick=78762 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"243812","onId":"241637"}],"formation":"4-2-3-1 (DM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"DM","240130":"CB","241637":"DM","252371":"AM"}}
-[manager Chelsea] minute=64 decision=SUBSTITUTE off=J. Gittens on=Estêvão reason=POOR_FORM stamina=93 form=5.4 confidence=-0.36 gain=15.2
-[manager Chelsea] minute=64 decision=MAKE_CHANGES formation=4-1-2-3->4-4-2 Diamond
-[manager home] minute=64 tick=84498 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"266032","onId":"76687"}],"formation":"4-4-2 Diamond","positions":{"76687":"AM","228789":"GK","230918":"CB","238074":"RB","238616":"ST","239231":"LB","247090":"CM","252042":"ST","256079":"DM","262859":"CB","263620":"CM"}}
-[manager Wolves] minute=33 decision=SUBSTITUTE off=Hwang Hee Chan on=J. Larsen reason=POOR_FORM stamina=82 form=5 confidence=-0.18 gain=5.3
-[manager Wolves] minute=33 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=33 tick=39751 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"226380","onId":"238756"}],"formation":"4-1-2-3","positions":{"74866":"DM","212442":"GK","235432":"CM","238756":"LW","241602":"RW","252064":"CB","258575":"CB","258911":"ST","261224":"LB","262937":"RB","273463":"CM"}}
-[manager Wolves] minute=47 decision=SUBSTITUTE off=L. Krejčí on=S. Bueno reason=POOR_FORM stamina=85 form=5.9 confidence=0.11 gain=4.9
-[manager Wolves] minute=47 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=47 tick=56983 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252064","onId":"237658"}],"formation":"4-1-2-3","positions":{"74866":"DM","212442":"GK","235432":"CM","237658":"CB","238756":"LW","241602":"RW","258575":"CB","258911":"ST","261224":"LB","262937":"RB","273463":"CM"}}
-[manager Wolves] minute=52 decision=SUBSTITUTE off=T. Arokodare on=Fer López reason=POOR_FORM stamina=81 form=5.7 confidence=0.05 gain=3.3
-[manager Wolves] minute=52 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=52 tick=63242 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"258911","onId":"75628"}],"formation":"4-1-2-3","positions":{"74866":"DM","75628":"RW","212442":"GK","235432":"CM","237658":"CB","238756":"ST","241602":"LW","258575":"CB","261224":"LB","262937":"RB","273463":"CM"}}
-[manager Wolves] minute=53 decision=SUBSTITUTE off=André on=J. Bellegarde reason=POOR_FORM stamina=84 form=5.8 confidence=0.08 gain=0.6
-[manager Wolves] minute=53 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=53 tick=63600 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"74866","onId":"235456"}],"formation":"4-1-2-3","positions":{"75628":"RW","212442":"GK","235432":"CM","235456":"CM","237658":"CB","238756":"ST","241602":"LW","258575":"CB","261224":"LB","262937":"RB","273463":"DM"}}
-[manager Wolves] minute=54 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
-[manager home] minute=54 tick=74961 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager Wolves] minute=70 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
-[manager Wolves] minute=70 decision=SUBSTITUTE off=M. Munetsi on=Toti reason=FATIGUE stamina=62 form=6.7 confidence=0.22 gain=12.5
-[manager Wolves] minute=70 decision=MAKE_CHANGES formation=4-1-2-3->3-4-3
-[manager home] minute=70 tick=94749 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager home] minute=70 tick=94749 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"235432","onId":"258607"}],"formation":"3-4-3","positions":{"75628":"RW","212442":"GK","235456":"CM","237658":"CB","238756":"ST","241602":"LW","258575":"CB","258607":"CB","261224":"LAM","262937":"RAM","273463":"CM"}}
-[manager Real Madrid] minute=70 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=70 tick=94749 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Real Madrid] minute=76 decision=SUBSTITUTE off=F. Valverde on=A. Güler reason=FATIGUE stamina=50 form=7 confidence=0.29 gain=2.8
-[manager Real Madrid] minute=76 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=76 tick=101977 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"264309"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","240130":"CB","243812":"RW","248243":"CM","252371":"AM","264309":"CM"}}
-[manager Real Madrid] minute=87 decision=SUBSTITUTE off=J. Bellingham on=Brahim reason=FATIGUE stamina=43 form=8.5 confidence=0.36 gain=3.9
-[manager Real Madrid] minute=87 decision=SUBSTITUTE off=F. Mendy on=Álvaro Carreras reason=FATIGUE stamina=63 form=7.2 confidence=-0.29 gain=2.4
-[manager Real Madrid] minute=87 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=87 tick=115070 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"231410"},{"offId":"228618","onId":"268889"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","231281":"RB","231410":"AM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","248243":"CM","264309":"CM","268889":"LB"}}
-[manager Real Madrid] minute=92 decision=SUBSTITUTE off=E. Camavinga on=Dani Ceballos reason=FATIGUE stamina=44 form=10 confidence=-0.34 gain=12.0
-[manager Real Madrid] minute=92 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=92 tick=120000 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"248243","onId":"222509"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","222509":"CM","231281":"RB","231410":"AM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","264309":"CM","268889":"LB"}}
-[manager Real Madrid] minute=97 decision=SUBSTITUTE off=T. Alexander-Arnold on=Carvajal reason=FATIGUE stamina=60 form=6.9 confidence=0.07 gain=1.5
-[manager Real Madrid] minute=97 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=97 tick=126000 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"231281","onId":"204963"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","204963":"RB","205452":"CB","222509":"CM","231410":"AM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","264309":"CM","268889":"LB"}}
-[manager Wolves] minute=33 decision=SUBSTITUTE off=M. Munetsi on=J. Bellegarde reason=POOR_FORM stamina=76 form=5.4 confidence=0.22 gain=-0.1
-[manager Wolves] minute=33 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=33 tick=39870 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"235432","onId":"235456"}],"formation":"4-1-2-3","positions":{"74866":"DM","212442":"GK","226380":"LW","235456":"CM","241602":"RW","252064":"CB","258575":"CB","258911":"ST","261224":"LB","262937":"RB","273463":"CM"}}
-[manager Wolves] minute=45 decision=SUBSTITUTE off=Hwang Hee Chan on=J. Larsen reason=POOR_FORM stamina=78 form=4.5 confidence=-0.18 gain=7.2
-[manager Wolves] minute=45 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=45 tick=54502 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"226380","onId":"238756"}],"formation":"4-1-2-3","positions":{"74866":"DM","212442":"GK","235456":"CM","238756":"LW","241602":"RW","252064":"CB","258575":"CB","258911":"ST","261224":"LB","262937":"RB","273463":"CM"}}
-[manager Wolves] minute=50 decision=SUBSTITUTE off=J. Arias on=Fer López reason=POOR_FORM stamina=98 form=6 confidence=0.02 gain=-0.1
-[manager Wolves] minute=50 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
-[manager home] minute=50 tick=61247 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"241602","onId":"75628"}],"formation":"4-1-2-3","positions":{"74866":"DM","75628":"RW","212442":"GK","235456":"CM","238756":"LW","252064":"CB","258575":"CB","258911":"ST","261224":"LB","262937":"RB","273463":"CM"}}
-[manager Wolves] minute=64 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
-[manager Wolves] minute=64 decision=SUBSTITUTE off=J. Bellegarde on=S. Bueno reason=POOR_FORM stamina=86 form=6.1 confidence=-0.11 gain=12.2
-[manager Wolves] minute=64 decision=MAKE_CHANGES formation=4-1-2-3->3-4-3
-[manager home] minute=64 tick=79122 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager home] minute=64 tick=79122 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"235456","onId":"237658"}],"formation":"3-4-3","positions":{"74866":"CM","75628":"RW","212442":"GK","237658":"CB","238756":"LW","252064":"CB","258575":"CB","258911":"ST","261224":"LAM","262937":"RAM","273463":"CM"}}
-[manager Wolves] minute=72 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
-[manager home] minute=72 tick=88556 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager Real Madrid] minute=72 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager away] minute=72 tick=88556 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager Real Madrid] minute=87 decision=SUBSTITUTE off=F. Valverde on=A. Güler reason=FATIGUE stamina=51 form=6.9 confidence=0.29 gain=2.1
-[manager Real Madrid] minute=87 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=87 tick=105623 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"264309"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","240130":"CB","243812":"RW","248243":"CM","252371":"AM","264309":"CM"}}
-[manager Wolves] minute=54 decision=SUBSTITUTE off=J. Larsen on=Hwang Hee Chan reason=POOR_FORM stamina=97 form=5 confidence=0.16 gain=6.2
-[manager Wolves] minute=54 decision=MAKE_CHANGES formation=4-4-2->4-4-2
-[manager home] minute=54 tick=69418 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"238756","onId":"226380"}],"formation":"4-4-2","positions":{"74866":"CM","212442":"GK","226380":"ST","235432":"CM","241602":"RAM","246763":"RB","252064":"CB","258575":"CB","258911":"ST","261224":"LAM","262135":"LB"}}
-[manager Wolves] minute=73 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
-[manager Wolves] minute=73 decision=SUBSTITUTE off=D. Wolfe on=J. Bellegarde reason=SHAPE stamina=92 form=6.1 confidence=-0.37 gain=19.8
-[manager Wolves] minute=73 decision=MAKE_CHANGES formation=4-4-2->4-4-2 Diamond
-[manager home] minute=73 tick=91555 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
-[manager home] minute=73 tick=91555 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"262135","onId":"235456"}],"formation":"4-4-2 Diamond","positions":{"74866":"DM","212442":"GK","226380":"ST","235432":"CM","235456":"CM","241602":"AM","246763":"RB","252064":"CB","258575":"CB","258911":"ST","261224":"LB"}}
-[manager Wolves] minute=96 decision=SET_TACTICS tactics={"style":"COUNTER_ATTACKING","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
-[manager home] minute=96 tick=119036 applied=true action={"type":"SET_TACTICS","tactics":{"style":"COUNTER_ATTACKING","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
-[manager Real Madrid] minute=96 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}
-[manager Real Madrid] minute=96 decision=SUBSTITUTE off=F. Valverde on=A. Güler reason=FATIGUE stamina=40 form=9 confidence=0.29 gain=8.2
-[manager Real Madrid] minute=96 decision=SUBSTITUTE off=J. Bellingham on=Brahim reason=FATIGUE stamina=42 form=9.1 confidence=0.36 gain=3.6
-[manager Real Madrid] minute=96 decision=MAKE_CHANGES formation=4-2-3-1 (CM)->4-2-3-1 (CM)
-[manager away] minute=96 tick=119036 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH","offsideTrap":true}}
-[manager away] minute=96 tick=119036 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"264309"},{"offId":"252371","onId":"231410"}],"formation":"4-2-3-1 (CM)","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231410":"AM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","248243":"CM","264309":"CM"}}
-[ai manager Eric Jones] using rules: Error: Model returned invalid manager actions
-[manager home] minute=0 tick=0 applied=true action={"type":"MAKE_CHANGES","subs":[],"formation":"4-2-3-1 (DM)","positions":{"207421":"LW","220901":"GK","222665":"AM","231936":"RB","232580":"CB","234378":"DM","241651":"ST","243715":"CB","246669":"RW","248148":"DM","256197":"LB"}}
-[manager Arsenal] minute=60 decision=SUBSTITUTE off=W. Saliba on=J. Timber reason=POOR_FORM stamina=100 form=3 confidence=0.08 gain=6.5
-[manager Arsenal] minute=60 decision=MAKE_CHANGES formation=4-2-3-1 (DM)->4-2-3-1 (DM)
-[manager Arsenal] minute=60 decision=SUBSTITUTE off=W. Saliba on=J. Timber reason=FATIGUE stamina=30 form=3 confidence=0.08 gain=40.1
-[manager Arsenal] minute=60 decision=MAKE_CHANGES formation=4-2-3-1 (DM)->4-2-3-1 (DM)
-[ai manager Eric Jones] using rules: Error: Model returned invalid manager actions
-[manager home] minute=0 tick=0 applied=true action={"type":"MAKE_CHANGES","subs":[],"formation":"4-2-3-1 (DM)","positions":{"207421":"LW","220901":"GK","222665":"AM","231936":"RB","232580":"CB","234378":"DM","241651":"ST","243715":"CB","246669":"RW","248148":"DM","256197":"LB"}}
-[manager Arsenal] minute=60 decision=SUBSTITUTE off=W. Saliba on=J. Timber reason=POOR_FORM stamina=100 form=3 confidence=0.08 gain=6.5
-[manager Arsenal] minute=60 decision=MAKE_CHANGES formation=4-2-3-1 (DM)->4-2-3-1 (DM)
-[manager Arsenal] minute=60 decision=SUBSTITUTE off=W. Saliba on=J. Timber reason=FATIGUE stamina=30 form=3 confidence=0.08 gain=40.1
-[manager Arsenal] minute=60 decision=MAKE_CHANGES formation=4-2-3-1 (DM)->4-2-3-1 (DM)
+[manager Westport Athletic] minute=42 decision=SUBSTITUTE off=Alonso on=Kenji Sato reason=POOR_FORM stamina=79 form=5.6 confidence=-0.32 gain=4.1
+[manager Westport Athletic] minute=42 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=42 tick=50521 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"Alonso","onId":"kenji-sato"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","andre":"LB","daniel":"RB","thomas":"DM","elias":"CM","eric":"CM","D-brandt":"LW","sebastian":"ST","kenji-sato":"RW"}}
+[manager Real Madrid] minute=42 decision=SUBSTITUTE off=A. Tchouaméni on=E. Camavinga reason=POOR_FORM stamina=74 form=6.2 confidence=-0.21 gain=4.9
+[manager Real Madrid] minute=42 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=42 tick=50521 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"241637","onId":"248243"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","248243":"DM","252371":"CM"}}
+[manager Real Madrid] minute=61 decision=SUBSTITUTE off=J. Bellingham on=Dani Ceballos reason=FATIGUE stamina=60 form=6.9 confidence=0.36 gain=1.1
+[manager Real Madrid] minute=61 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=61 tick=81136 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"222509"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","248243":"DM"}}
+[manager Westport Athletic] minute=74 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager Westport Athletic] minute=74 decision=SUBSTITUTE off=Elias on=Mateo Silva reason=FATIGUE stamina=56 form=6.5 confidence=0.26 gain=1.2
+[manager Westport Athletic] minute=74 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=74 tick=96878 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager home] minute=74 tick=96878 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"elias","onId":"mateo-silva"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","andre":"LB","daniel":"RB","thomas":"DM","mateo-silva":"CM","eric":"CM","D-brandt":"LW","sebastian":"ST","kenji-sato":"RW"}}
+[manager Real Madrid] minute=74 decision=SUBSTITUTE off=F. Valverde on=A. Güler reason=FATIGUE stamina=54 form=6.7 confidence=0.30 gain=-0.8
+[manager Real Madrid] minute=74 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=74 tick=96878 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"264309"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231747":"ST","238794":"LW","240130":"CB","243812":"RW","248243":"DM","264309":"CM"}}
+[manager Westport Athletic] minute=81 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager home] minute=81 tick=105037 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Real Madrid] minute=81 decision=SUBSTITUTE off=F. Mendy on=Álvaro Carreras reason=FATIGUE stamina=71 form=7.1 confidence=-0.15 gain=0.6
+[manager Real Madrid] minute=81 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=81 tick=105037 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"228618","onId":"268889"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","222509":"CM","231281":"RB","231747":"ST","238794":"LW","240130":"CB","243812":"RW","248243":"DM","264309":"CM","268889":"LB"}}
+[manager Westport Athletic] minute=87 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=87 tick=112635 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=87 decision=SUBSTITUTE off=T. Alexander-Arnold on=Carvajal reason=FATIGUE stamina=66 form=6.8 confidence=0.13 gain=1.8
+[manager Real Madrid] minute=87 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=87 tick=112635 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"231281","onId":"204963"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","222509":"CM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","248243":"DM","264309":"CM","268889":"LB"}}
+[manager Westport Athletic] minute=93 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager home] minute=93 tick=119440 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Northbridge FC] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=34 decision=SUBSTITUTE off=Rodrygo on=Brahim reason=POOR_FORM stamina=84 form=6 confidence=-0.26 gain=-0.2
+[manager Real Madrid] minute=34 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=34 tick=41306 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"243812","onId":"231410"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231410":"RW","231747":"ST","238794":"LW","239053":"CM","240130":"CB","241637":"DM","252371":"CM"}}
+[manager Real Madrid] minute=56 decision=SUBSTITUTE off=F. Mendy on=Álvaro Carreras reason=POOR_FORM stamina=83 form=6.2 confidence=-0.15 gain=6.0
+[manager Real Madrid] minute=56 decision=SUBSTITUTE off=F. Valverde on=E. Camavinga reason=FATIGUE stamina=64 form=6.3 confidence=0.30 gain=-0.5
+[manager Real Madrid] minute=56 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=56 tick=72867 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"228618","onId":"268889"},{"offId":"239053","onId":"248243"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","231281":"RB","231410":"RW","231747":"ST","238794":"LW","240130":"CB","241637":"DM","248243":"CM","252371":"CM","268889":"LB"}}
+[manager Northbridge FC] minute=68 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=68 tick=86874 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=68 decision=SUBSTITUTE off=Brahim on=A. Güler reason=POOR_FORM stamina=87 form=6.2 confidence=-0.45 gain=6.7
+[manager Real Madrid] minute=68 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=68 tick=86874 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"231410","onId":"264309"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","231281":"RB","231747":"ST","238794":"LW","240130":"CB","241637":"DM","248243":"CM","252371":"CM","264309":"RW","268889":"LB"}}
+[manager Northbridge FC] minute=74 decision=SUBSTITUTE off=Pitrarch on=D. Martínez reason=FATIGUE stamina=55 form=7.1 confidence=0.21 gain=0.2
+[manager Northbridge FC] minute=74 decision=MAKE_CHANGES formation=4-4-2 Diamond->4-4-2 Diamond
+[manager home] minute=74 tick=94518 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"pitrarch","onId":"diego-martinez"}],"formation":"4-4-2 Diamond","positions":{"marco-bellini":"GK","tomas-lindqvist":"LB","andre-kovac":"CB","viktor-strand":"CB","rafael-costa":"RB","ruben-vos":"DM","diego-martinez":"CM","sam-whitfield":"CM","elias-berg":"AM","henry-okafor":"ST","luca-mancini":"ST"}}
+[manager Real Madrid] minute=74 decision=SUBSTITUTE off=J. Bellingham on=Dani Ceballos reason=FATIGUE stamina=48 form=7.9 confidence=0.36 gain=9.4
+[manager Real Madrid] minute=74 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=74 tick=94518 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"222509"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","222509":"CM","231281":"RB","231747":"ST","238794":"LW","240130":"CB","241637":"DM","248243":"CM","264309":"RW","268889":"LB"}}
+[manager Northbridge FC] minute=85 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager home] minute=85 tick=107484 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Manfield United] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=30 decision=SUBSTITUTE off=T. Alexander-Arnold on=Carvajal reason=POOR_FORM stamina=81 form=5.7 confidence=0.13 gain=3.0
+[manager Real Madrid] minute=30 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=30 tick=36113 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"231281","onId":"204963"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","228618":"LB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","241637":"DM","243812":"RW","252371":"CM"}}
+[manager Manfield United] minute=44 decision=SUBSTITUTE off=Neto on=Brain Allen reason=POOR_FORM stamina=93 form=5.7 confidence=-0.25 gain=7.5
+[manager Manfield United] minute=44 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=44 tick=53438 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"neto","onId":"brain-allen"}],"formation":"4-1-2-3","positions":{"harold-c":"GK","brain-allen":"CB","gavi":"CB","alvin-j":"LB","xavier":"RB","yusuf-adeyemi":"DM","oscar-nunez":"CM","diego-lopez":"CM","ahmed-lucas":"LW","a-gomez":"ST","rodrigo":"RW"}}
+[manager Real Madrid] minute=62 decision=SUBSTITUTE off=J. Bellingham on=E. Camavinga reason=FATIGUE stamina=63 form=6.6 confidence=0.36 gain=2.1
+[manager Real Madrid] minute=62 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=62 tick=84050 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"248243"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","228618":"LB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","241637":"DM","243812":"RW","248243":"CM"}}
+[manager Manfield United] minute=70 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=70 tick=94225 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=76 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=46 form=8.5 confidence=0.30 gain=6.4
+[manager Real Madrid] minute=76 decision=SUBSTITUTE off=F. Mendy on=Álvaro Carreras reason=FATIGUE stamina=71 form=7 confidence=-0.15 gain=0.9
+[manager Real Madrid] minute=76 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=76 tick=101787 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"239053","onId":"222509"},{"offId":"228618","onId":"268889"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","222509":"CM","231747":"ST","238794":"LW","240130":"CB","241637":"DM","243812":"RW","248243":"CM","268889":"LB"}}
+[manager Manfield United] minute=81 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager home] minute=81 tick=107725 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Manfield United] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Manfield United] minute=42 decision=SUBSTITUTE off=Alvin.J on=Marko Babić reason=POOR_FORM stamina=76 form=5.1 confidence=0.11 gain=0.3
+[manager Manfield United] minute=42 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=42 tick=51017 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"alvin-j","onId":"marko-babic"}],"formation":"4-1-2-3","positions":{"harold-c":"GK","neto":"CB","gavi":"CB","marko-babic":"LB","xavier":"RB","yusuf-adeyemi":"DM","oscar-nunez":"CM","diego-lopez":"CM","ahmed-lucas":"LW","a-gomez":"ST","rodrigo":"RW"}}
+[manager Manfield United] minute=52 decision=SUBSTITUTE off=Gavi on=Brain Allen reason=POOR_FORM stamina=92 form=5.4 confidence=0.04 gain=3.2
+[manager Manfield United] minute=52 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=52 tick=62400 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"gavi","onId":"brain-allen"}],"formation":"4-1-2-3","positions":{"harold-c":"GK","neto":"CB","brain-allen":"CB","marko-babic":"LB","xavier":"RB","yusuf-adeyemi":"DM","oscar-nunez":"CM","diego-lopez":"CM","ahmed-lucas":"LW","a-gomez":"ST","rodrigo":"RW"}}
+[manager Manfield United] minute=68 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=68 tick=91037 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=68 decision=SUBSTITUTE off=J. Bellingham on=E. Camavinga reason=FATIGUE stamina=57 form=7 confidence=0.36 gain=6.7
+[manager Real Madrid] minute=68 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=56 form=6.7 confidence=0.30 gain=3.1
+[manager Real Madrid] minute=68 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=68 tick=91037 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"248243"},{"offId":"239053","onId":"222509"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","222509":"CM","228618":"LB","231281":"RB","231747":"ST","238794":"LW","240130":"CB","241637":"DM","243812":"RW","248243":"CM"}}
+[manager Manfield United] minute=86 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager home] minute=86 tick=112499 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Real Madrid] minute=86 decision=SUBSTITUTE off=F. Mendy on=Álvaro Carreras reason=FATIGUE stamina=70 form=6.8 confidence=-0.15 gain=2.7
+[manager Real Madrid] minute=86 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=86 tick=112499 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"228618","onId":"268889"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","222509":"CM","231281":"RB","231747":"ST","238794":"LW","240130":"CB","241637":"DM","243812":"RW","248243":"CM","268889":"LB"}}
+[manager Bayview Athletic] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=31 decision=SUBSTITUTE off=Rodrygo on=Brahim reason=POOR_FORM stamina=85 form=5.8 confidence=-0.26 gain=0.6
+[manager Real Madrid] minute=31 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=31 tick=37780 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"243812","onId":"231410"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","228618":"LB","231281":"RB","231410":"RW","231747":"ST","238794":"LW","239053":"CM","240130":"CB","241637":"DM","252371":"CM"}}
+[manager Real Madrid] minute=38 decision=SUBSTITUTE off=F. Mendy on=Álvaro Carreras reason=POOR_FORM stamina=81 form=6.1 confidence=-0.15 gain=6.4
+[manager Real Madrid] minute=38 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=38 tick=46176 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"228618","onId":"268889"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","231281":"RB","231410":"RW","231747":"ST","238794":"LW","239053":"CM","240130":"CB","241637":"DM","252371":"CM","268889":"LB"}}
+[manager Bayview Athletic] minute=55 decision=SUBSTITUTE off=Rapheal on=Caio Ferreira reason=POOR_FORM stamina=78 form=5.4 confidence=0.03 gain=2.0
+[manager Bayview Athletic] minute=55 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=55 tick=66000 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"rapheal","onId":"caio-ferreira"}],"formation":"4-1-2-3","positions":{"giddy-l":"GK","jonas-weber":"CB","ramos":"CB","xavi":"LB","trent-a":"RB","pierre-laurent":"DM","d-wright":"CM","bischhof":"CM","caio-ferreira":"LW","p-coleman":"ST","A-Esteban":"RW"}}
+[manager Real Madrid] minute=55 decision=SUBSTITUTE off=J. Bellingham on=E. Camavinga reason=FATIGUE stamina=50 form=6.3 confidence=0.36 gain=16.2
+[manager Real Madrid] minute=55 decision=SUBSTITUTE off=F. Valverde on=Dani Ceballos reason=FATIGUE stamina=55 form=6.9 confidence=0.30 gain=3.3
+[manager Real Madrid] minute=55 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=55 tick=66000 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"248243"},{"offId":"239053","onId":"222509"}],"formation":"4-1-2-3","positions":{"192119":"GK","205452":"CB","222509":"CM","231281":"RB","231410":"RW","231747":"ST","238794":"LW","240130":"CB","241637":"DM","248243":"CM","268889":"LB"}}
+[manager Bayview Athletic] minute=70 decision=SUBSTITUTE off=D. Wright on=Jason Todd reason=FATIGUE stamina=65 form=6.4 confidence=0.18 gain=0.9
+[manager Bayview Athletic] minute=70 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=70 tick=96366 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"d-wright","onId":"jason-todd"}],"formation":"4-1-2-3","positions":{"giddy-l":"GK","jonas-weber":"CB","ramos":"CB","xavi":"LB","trent-a":"RB","pierre-laurent":"DM","jason-todd":"CM","bischhof":"CM","caio-ferreira":"LW","p-coleman":"ST","A-Esteban":"RW"}}
+[manager Real Madrid] minute=87 decision=SUBSTITUTE off=T. Alexander-Arnold on=Carvajal reason=FATIGUE stamina=68 form=6.4 confidence=0.13 gain=1.2
+[manager Real Madrid] minute=87 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=87 tick=116785 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"231281","onId":"204963"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","222509":"CM","231410":"RW","231747":"ST","238794":"LW","240130":"CB","241637":"DM","248243":"CM","268889":"LB"}}
+[manager Bayview Athletic] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=36 decision=SUBSTITUTE off=T. Alexander-Arnold on=Carvajal reason=POOR_FORM stamina=78 form=5.9 confidence=0.13 gain=2.2
+[manager Real Madrid] minute=36 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=36 tick=43424 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"231281","onId":"204963"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","228618":"LB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","241637":"DM","243812":"RW","252371":"CM"}}
+[manager Bayview Athletic] minute=45 decision=SUBSTITUTE off=Pierre Laurent on=Jason Todd reason=POOR_FORM stamina=80 form=5.2 confidence=-0.40 gain=3.8
+[manager Bayview Athletic] minute=45 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=45 tick=54331 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"pierre-laurent","onId":"jason-todd"}],"formation":"4-1-2-3","positions":{"giddy-l":"GK","jonas-weber":"CB","ramos":"CB","xavi":"LB","trent-a":"RB","jason-todd":"DM","d-wright":"CM","bischhof":"CM","rapheal":"LW","p-coleman":"ST","A-Esteban":"RW"}}
+[manager Real Madrid] minute=45 decision=SUBSTITUTE off=A. Tchouaméni on=E. Camavinga reason=POOR_FORM stamina=70 form=5.9 confidence=-0.21 gain=10.0
+[manager Real Madrid] minute=45 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=45 tick=54331 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"241637","onId":"248243"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","228618":"LB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","248243":"DM","252371":"CM"}}
+[manager Bayview Athletic] minute=53 decision=SUBSTITUTE off=Trent.A on=Tariq Hassan reason=POOR_FORM stamina=97 form=5.4 confidence=0.03 gain=0.7
+[manager Bayview Athletic] minute=53 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=53 tick=67762 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"trent-a","onId":"tariq-hassan"}],"formation":"4-1-2-3","positions":{"giddy-l":"GK","jonas-weber":"CB","ramos":"CB","xavi":"LB","tariq-hassan":"RB","jason-todd":"DM","d-wright":"CM","bischhof":"CM","rapheal":"LW","p-coleman":"ST","A-Esteban":"RW"}}
+[manager Bayview Athletic] minute=68 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager Bayview Athletic] minute=68 decision=SUBSTITUTE off=Jonas Weber on=Cuburasi reason=POOR_FORM stamina=98 form=5.8 confidence=-0.55 gain=6.5
+[manager Bayview Athletic] minute=68 decision=SUBSTITUTE off=Jason Todd on=Milan Petrović reason=SHAPE stamina=89 form=n/a confidence=-0.55 gain=7.0
+[manager Bayview Athletic] minute=68 decision=MAKE_CHANGES formation=4-1-2-3->4-2-3-1 (CM)
+[manager home] minute=68 tick=85469 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager home] minute=68 tick=85469 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"jonas-weber","onId":"cuburasi"},{"offId":"jason-todd","onId":"milan-petrovic"}],"formation":"4-2-3-1 (CM)","positions":{"giddy-l":"GK","cuburasi":"CB","ramos":"CB","xavi":"LB","tariq-hassan":"RB","milan-petrovic":"AM","d-wright":"CM","bischhof":"CM","rapheal":"LW","p-coleman":"ST","A-Esteban":"RW"}}
+[manager Real Madrid] minute=68 decision=SUBSTITUTE off=J. Bellingham on=Dani Ceballos reason=FATIGUE stamina=54 form=7 confidence=0.36 gain=6.7
+[manager Real Madrid] minute=68 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=68 tick=85469 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"252371","onId":"222509"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","222509":"CM","228618":"LB","231747":"ST","238794":"LW","239053":"CM","240130":"CB","243812":"RW","248243":"DM"}}
+[manager Bayview Athletic] minute=77 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}
+[manager home] minute=77 tick=97128 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"OWN_HALF","defensiveLine":"DEEP"}}
+[manager Real Madrid] minute=84 decision=SUBSTITUTE off=F. Mendy on=Álvaro Carreras reason=FATIGUE stamina=67 form=7.2 confidence=-0.15 gain=4.2
+[manager Real Madrid] minute=84 decision=SUBSTITUTE off=F. Valverde on=A. Güler reason=FATIGUE stamina=47 form=7.5 confidence=0.30 gain=3.3
+[manager Real Madrid] minute=84 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=84 tick=105551 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"228618","onId":"268889"},{"offId":"239053","onId":"264309"}],"formation":"4-1-2-3","positions":{"192119":"GK","204963":"RB","205452":"CB","222509":"CM","231747":"ST","238794":"LW","240130":"CB","243812":"RW","248243":"DM","264309":"CM","268889":"LB"}}
+[manager Bayview Athletic] minute=0 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"STANDARD"}
+[manager away] minute=0 tick=0 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"ATTACKING","pressing":"MID_BLOCK","defensiveLine":"STANDARD"}}
+[manager Bayview Athletic] minute=45 decision=SUBSTITUTE off=Pierre Laurent on=Jason Todd reason=POOR_FORM stamina=77 form=5.8 confidence=-0.40 gain=2.0
+[manager Bayview Athletic] minute=45 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=45 tick=54030 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"pierre-laurent","onId":"jason-todd"}],"formation":"4-1-2-3","positions":{"giddy-l":"GK","jonas-weber":"CB","ramos":"CB","xavi":"LB","trent-a":"RB","jason-todd":"DM","d-wright":"CM","bischhof":"CM","rapheal":"LW","p-coleman":"ST","A-Esteban":"RW"}}
+[manager Westport Athletic] minute=74 decision=SUBSTITUTE off=Elias on=Mateo Silva reason=FATIGUE stamina=55 form=6.5 confidence=0.26 gain=2.2
+[manager Westport Athletic] minute=74 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager home] minute=74 tick=95394 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"elias","onId":"mateo-silva"}],"formation":"4-1-2-3","positions":{"marcus":"GK","victor":"CB","gabriel":"CB","andre":"LB","daniel":"RB","thomas":"DM","mateo-silva":"CM","eric":"CM","D-brandt":"LW","sebastian":"ST","Alonso":"RW"}}
+[manager Bayview Athletic] minute=74 decision=SUBSTITUTE off=Trent.A on=Tariq Hassan reason=POOR_FORM stamina=82 form=5.4 confidence=0.03 gain=0.7
+[manager Bayview Athletic] minute=74 decision=MAKE_CHANGES formation=4-1-2-3->4-1-2-3
+[manager away] minute=74 tick=95394 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"trent-a","onId":"tariq-hassan"}],"formation":"4-1-2-3","positions":{"giddy-l":"GK","jonas-weber":"CB","ramos":"CB","xavi":"LB","tariq-hassan":"RB","jason-todd":"DM","d-wright":"CM","bischhof":"CM","rapheal":"LW","p-coleman":"ST","A-Esteban":"RW"}}
+[manager Bayview Athletic] minute=79 decision=SET_TACTICS tactics={"style":"DIRECT","mentality":"DEFENSIVE","pressing":"MID_BLOCK","defensiveLine":"DEEP"}
+[manager away] minute=79 tick=100800 applied=true action={"type":"SET_TACTICS","tactics":{"style":"DIRECT","mentality":"DEFENSIVE","pressing":"MID_BLOCK","defensiveLine":"DEEP"}}
+[manager Westport Athletic] minute=84 decision=SET_TACTICS tactics={"style":"WING_PLAY","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}
+[manager home] minute=84 tick=106800 applied=true action={"type":"SET_TACTICS","tactics":{"style":"WING_PLAY","mentality":"VERY_ATTACKING","pressing":"ALL_OVER_PITCH","defensiveLine":"HIGH"}}
+[manager Bayview Athletic] minute=84 decision=SUBSTITUTE off=D. Wright on=Milan Petrović reason=FATIGUE stamina=53 form=6.7 confidence=0.18 gain=0.8
+[manager Bayview Athletic] minute=84 decision=MAKE_CHANGES formation=4-1-2-3->4-2-3-1 (DM)
+[manager away] minute=84 tick=106800 applied=true action={"type":"MAKE_CHANGES","subs":[{"offId":"d-wright","onId":"milan-petrovic"}],"formation":"4-2-3-1 (DM)","positions":{"giddy-l":"GK","jonas-weber":"CB","ramos":"CB","xavi":"LB","tariq-hassan":"RB","jason-todd":"DM","milan-petrovic":"AM","bischhof":"DM","rapheal":"LW","p-coleman":"ST","A-Esteban":"RW"}}
